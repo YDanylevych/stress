@@ -2,7 +2,58 @@
   <img src="images/tobi.svg" alt="Tobi the turtle" width="140">
 </p>
 
-# Stress 🐢
+# Stress — Secondary-School Adaptation
+
+## About this fork
+
+This repository is a fork of
+[filipotocnik/stress](https://github.com/filipotocnik/stress), prepared for the
+university assignment **Management and Upgrade**. The goal is to extend the
+existing English-learning application and adapt it for Slovenian secondary-school
+students while keeping its React, TypeScript, Vite, and Firebase stack.
+
+- **Original project:** [filipotocnik/stress](https://github.com/filipotocnik/stress).
+- **This fork:** [YDanylevych/stress](https://github.com/YDanylevych/stress).
+- **Starting point:** upstream commit `b044614`.
+- **Current status:** planning and initial code review. The upgrades listed below
+  are planned; they have not been implemented yet. Local setup and runtime
+  verification are still pending.
+
+The original project provides reusable lessons, game components, authentication,
+and saved learning progress. These make it a useful foundation for extending the
+learning content and adapting the experience to a different age group.
+
+## Planned improvements
+
+1. **Interface for secondary-school students:** a more restrained visual style,
+   clearer navigation, and a dashboard that makes learning progress easy to read.
+2. **Four new learning modules:** Technology, Travel, Future Careers, and School
+   and Exams, with more advanced vocabulary and grammar than the original lessons.
+3. **Reading comprehension:** short texts followed by questions and explanations
+   of the correct answers.
+4. **Personal mistake review:** save incorrectly answered words and questions and
+   use them to create focused revision exercises.
+
+The design goals are to make the content relevant to older learners, support
+independent study, and show useful progress. The project reports will explain how
+the change of audience affects learner motivation and UI/UX decisions.
+
+## Planned milestones
+
+| Target date       | Deliverable                                                                                    |
+| ----------------- | ---------------------------------------------------------------------------------------------- |
+| 2 December 2026   | Establish the fork and document the scope in this README.                                      |
+| 3–4 December 2026 | Run the original application locally and document its architecture and existing functionality. |
+| 5–7 December 2026 | Implement the interface changes and four new learning modules.                                 |
+| 8–9 December 2026 | Implement reading comprehension and personal mistake review.                                   |
+| 10 December 2026  | Verify the changes and prepare the group report and individual technical reports.              |
+| 11 December 2026  | Complete the final review and submit by 14:00, Europe/Ljubljana.                               |
+
+Work allocation will be recorded once the team responsibilities are agreed.
+The group report will track shared decisions and milestones; each individual
+technical report will describe that member's actual contribution.
+
+## Original application
 
 Stress is a web application that helps Slovenian primary-school pupils,
 particularly around Grade 4, learn English through vocabulary games and
