@@ -1,0 +1,20 @@
+services:
+    app:
+        build: .
+        container_name: stress-dev
+        ports:
+            - "5173:5173" # aplikacija (Vite)
+            - "4000:4000" # Firebase Emulator UI
+            - "9099:9099" # Auth emulator
+            - "8080:8080" # Firestore emulator
+            - "4400:4400" # emulator hub
+            - "4500:4500" # emulator logging
+            - "9150:9150" # Firestore websocket (za Emulator UI)
+        volumes:
+            - .:/app # koda z vašega računalnika -> spremembe se takoj vidijo
+            - /app/node_modules # node_modules ostanejo iz slike (Linux), ne iz Windows
+        environment:
+            - VITE_POLLING=true # hot reload deluje tudi na Windows bind mountu
+        init: true
+        stop_signal: SIGINT # emulatorji ob ustavitvi shranijo podatke
+        stop_grace_period: 30s
