@@ -10,6 +10,84 @@
 }
 
 /* ---------- Zemljevid ---------- */
+.lesson-search {
+	position: relative;
+	z-index: 1;
+	margin-bottom: 20px;
+	padding: 18px;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	background: var(--paper);
+}
+
+.lesson-search label {
+	display: block;
+	margin-bottom: 10px;
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.lesson-search__controls {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.lesson-search input {
+	flex: 1 1 180px;
+	min-width: 0;
+	min-height: 44px;
+	padding: 10px 12px;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	background: var(--paper);
+	color: var(--ink);
+	font-size: 16px;
+}
+
+.lesson-search button,
+.lesson-search__empty button {
+	min-height: 44px;
+	padding: 10px 14px;
+	border: 1px solid var(--sea);
+	border-radius: 10px;
+	background: var(--paper);
+	color: var(--sea);
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.lesson-search :is(input, button):focus-visible,
+.lesson-search__empty button:focus-visible {
+	outline: 3px solid var(--sun);
+	outline-offset: 3px;
+}
+
+.lesson-search__count {
+	margin: 10px 0 0;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.lesson-search__empty {
+	position: relative;
+	padding: 36px 16px;
+	text-align: center;
+}
+
+.lesson-search__empty h2 {
+	font-size: 22px;
+	margin: 0 0 12px;
+}
+
+.lesson-search__empty p {
+	color: var(--muted);
+	font-size: 16px;
+	line-height: 1.6;
+}
+
 .roadmap__map {
 	position: relative; /* da se pot (svg) postavi čez zemljevid */
 	background: var(--sea-soft);

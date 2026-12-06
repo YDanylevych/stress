@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRoutePath } from "../../hooks/useRoutePath";
 import { levels, wordsById } from "../../data";
 import type { Lesson } from "../../models/lesson";
@@ -20,6 +20,14 @@ interface RoadmapProps {
 // Vzorec cik-cak: levo, sredina, desno, sredina, levo ...
 const SIDES = ["left", "center", "right", "center"] as const;
 
+function normalizeTitle(value: string) {
+	return value
+		.normalize("NFD")
+		.replace(/[\u0300-\u036f]/g, "")
+		.trim()
+		.toLowerCase();
+}
+
 function Roadmap({
 	lessons,
 	progress,
@@ -30,7 +38,20 @@ function Roadmap({
 	// Naključno izbiro naredimo samo enkrat, ob prikazu strani
 	const [messageChoice] = useState(() => Math.random());
 	const [wordChoice] = useState(() => Math.random());
+	const [search, setSearch] = useState("");
+	const searchInput = useRef<HTMLInputElement>(null);
 	const progression = getLessonProgression(lessons, progress);
+	const query = normalizeTitle(search);
+	const visibleProgression = progression.filter(({ lesson }) =>
+		[lesson.title, lesson.titleSl].some((title) =>
+			normalizeTitle(title).includes(query),
+		),
+	);
+
+	function clearSearch() {
+		setSearch("");
+		searchInput.current?.focus();
+	}
 
 	// Koliko lekcij je že končanih (za vrstico napredka)
 	const doneCount = progression.filter(
@@ -61,36 +82,82 @@ function Roadmap({
 				className="roadmap__map"
 				aria-label="Pot učenja"
 			>
-				<svg className="roadmap__route" aria-hidden="true">
+				<form
+					className="lesson-search"
+					role="search"
+					aria-label="Find a lesson"
+					onSubmit={(event) => event.preventDefault()}
+				>
+					<label htmlFor="lesson-search">Search lessons</label>
+					<div className="lesson-search__controls">
+						<input
+							ref={searchInput}
+							id="lesson-search"
+							type="search"
+							placeholder="English or Slovene title"
+							autoComplete="off"
+							aria-controls="lesson-search-results"
+							value={search}
+							onChange={(event) => setSearch(event.target.value)}
+						/>
+						{search !== "" && (
+							<button type="button" onClick={clearSearch}>
+								Clear search
+							</button>
+						)}
+					</div>
+					<p className="lesson-search__count" role="status">
+						{visibleProgression.length} of {progression.length}{" "}
+						{progression.length === 1 ? "lesson" : "lessons"}
+					</p>
+				</form>
+
+				<svg
+					className="roadmap__route"
+					aria-hidden="true"
+					style={{ display: query ? "none" : undefined }}
+				>
 					<path d={path} />
 				</svg>
 
-				{progression.map(({ lesson, status }, index) => {
-					const lessonProgress = progress[lesson.id];
-					// Naslov nivoja pokažemo pred prvo lekcijo vsakega nivoja
-					const isFirstInLevel =
-						index === 0 ||
-						progression[index - 1].lesson.level !== lesson.level;
-					const level = levels.find((l) => l.id === lesson.level);
-
-					return (
-						<div key={lesson.id} className="roadmap__row">
-							{isFirstInLevel && (
-								<h2 className="roadmap__level">
-									Nivo {lesson.level}
-									{level && ` · ${level.titleSl}`}
-								</h2>
-							)}
-							<RoadmapStop
-								lesson={lesson}
-								status={status}
-								stars={lessonProgress?.stars ?? 0}
-								side={SIDES[index % SIDES.length]}
-								onSelect={onSelectLesson}
-							/>
+				<div id="lesson-search-results">
+					{visibleProgression.length === 0 && (
+						<div className="lesson-search__empty">
+							<h2>No lessons found</h2>
+							<p>Try another English or Slovene title.</p>
+							<button type="button" onClick={clearSearch}>
+								Show all lessons
+							</button>
 						</div>
-					);
-				})}
+					)}
+					{visibleProgression.map(({ lesson, status }, index) => {
+						const lessonProgress = progress[lesson.id];
+						// Naslov nivoja pokažemo pred prvo lekcijo vsakega nivoja
+						const isFirstInLevel =
+							index === 0 ||
+							visibleProgression[index - 1].lesson.level !==
+								lesson.level;
+						const level = levels.find((l) => l.id === lesson.level);
+
+						return (
+							<div key={lesson.id} className="roadmap__row">
+								{isFirstInLevel && (
+									<h2 className="roadmap__level">
+										Nivo {lesson.level}
+										{level && ` · ${level.titleSl}`}
+									</h2>
+								)}
+								<RoadmapStop
+									lesson={lesson}
+									status={status}
+									stars={lessonProgress?.stars ?? 0}
+									side={SIDES[index % SIDES.length]}
+									onSelect={onSelectLesson}
+								/>
+							</div>
+						);
+					})}
+				</div>
 			</section>
 
 			<aside className="roadmap__side">
