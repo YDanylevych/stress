@@ -20,6 +20,12 @@ interface RoadmapProps {
 // Vzorec cik-cak: levo, sredina, desno, sredina, levo ...
 const SIDES = ["left", "center", "right", "center"] as const;
 
+const STATUS_FILTERS = [
+	{ id: "all", label: "All lessons" },
+	{ id: "available", label: "Available" },
+	{ id: "completed", label: "Completed" },
+] as const;
+
 function normalizeTitle(value: string) {
 	return value
 		.normalize("NFD")
@@ -39,18 +45,37 @@ function Roadmap({
 	const [messageChoice] = useState(() => Math.random());
 	const [wordChoice] = useState(() => Math.random());
 	const [search, setSearch] = useState("");
+	const [statusFilter, setStatusFilter] =
+		useState<(typeof STATUS_FILTERS)[number]["id"]>("all");
 	const searchInput = useRef<HTMLInputElement>(null);
 	const progression = getLessonProgression(lessons, progress);
 	const query = normalizeTitle(search);
-	const visibleProgression = progression.filter(({ lesson }) =>
-		[lesson.title, lesson.titleSl].some((title) =>
-			normalizeTitle(title).includes(query),
-		),
+	const hasFilters = query !== "" || statusFilter !== "all";
+	const visibleProgression = progression.filter(
+		({ lesson, status }) =>
+			(statusFilter === "all" ||
+				(statusFilter === "available" && status !== "locked") ||
+				(statusFilter === "completed" && status === "done")) &&
+			[lesson.title, lesson.titleSl].some((title) =>
+				normalizeTitle(title).includes(query),
+			),
 	);
+	const emptyMessage = query
+		? "Try another title or choose a different lesson status."
+		: statusFilter === "completed"
+			? "Complete a lesson to see it here."
+			: statusFilter === "available"
+				? "No lessons are available yet. Choose All lessons to see the full learning path."
+				: "There are no lessons to show yet.";
 
 	function clearSearch() {
 		setSearch("");
 		searchInput.current?.focus();
+	}
+
+	function resetFilters() {
+		setStatusFilter("all");
+		clearSearch();
 	}
 
 	// Koliko lekcij je že končanih (za vrstico napredka)
@@ -106,6 +131,23 @@ function Roadmap({
 							</button>
 						)}
 					</div>
+					<div
+						className="lesson-search__filters"
+						role="group"
+						aria-label="Lesson status"
+					>
+						{STATUS_FILTERS.map((filter) => (
+							<button
+								key={filter.id}
+								type="button"
+								aria-pressed={statusFilter === filter.id}
+								aria-controls="lesson-search-results"
+								onClick={() => setStatusFilter(filter.id)}
+							>
+								{filter.label}
+							</button>
+						))}
+					</div>
 					<p className="lesson-search__count" role="status">
 						{visibleProgression.length} of {progression.length}{" "}
 						{progression.length === 1 ? "lesson" : "lessons"}
@@ -115,7 +157,7 @@ function Roadmap({
 				<svg
 					className="roadmap__route"
 					aria-hidden="true"
-					style={{ display: query ? "none" : undefined }}
+					style={{ display: hasFilters ? "none" : undefined }}
 				>
 					<path d={path} />
 				</svg>
@@ -124,10 +166,12 @@ function Roadmap({
 					{visibleProgression.length === 0 && (
 						<div className="lesson-search__empty">
 							<h2>No lessons found</h2>
-							<p>Try another English or Slovene title.</p>
-							<button type="button" onClick={clearSearch}>
-								Show all lessons
-							</button>
+							<p>{emptyMessage}</p>
+							{hasFilters && (
+								<button type="button" onClick={resetFilters}>
+									Reset filters
+								</button>
+							)}
 						</div>
 					)}
 					{visibleProgression.map(({ lesson, status }, index) => {

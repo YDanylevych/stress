@@ -71,6 +71,29 @@
 	font-size: 14px;
 }
 
+.lesson-search__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 14px;
+}
+
+.lesson-search__filters button {
+	border-color: var(--line);
+	color: var(--muted);
+}
+
+.lesson-search__filters button:hover {
+	border-color: var(--sea);
+	color: var(--sea);
+}
+
+.lesson-search__filters button[aria-pressed="true"] {
+	background: var(--sea);
+	border-color: var(--sea);
+	color: var(--paper);
+}
+
 .lesson-search__empty {
 	position: relative;
 	padding: 36px 16px;
