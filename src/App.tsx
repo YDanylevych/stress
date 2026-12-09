@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import type { User as AuthUser } from "firebase/auth";
 import {
 	Navigate,
@@ -17,23 +17,25 @@ import Navbar from "./components/navbar/Navbar";
 import Footer from "./components/footer/Footer";
 import AuthPage, { type AuthFormValues } from "./pages/auth/AuthPage";
 import "./pages/auth/AuthPage.css";
-import FillGame from "./pages/games/FillGame";
-import ListeningGame from "./pages/games/ListeningGame";
-import MatchGame from "./pages/games/MatchGame";
 import Roadmap from "./pages/home/Roadmap";
-import LessonPage from "./pages/lesson/LessonPage";
-import EditProfile from "./pages/profile/EditProfile";
-import Profile from "./pages/profile/Profile";
-import Rewards from "./pages/rewards/Rewards";
-import MistakesPage from "./pages/mistakes/MistakesPage";
-import MistakeReview from "./pages/mistakes/MistakeReview";
-import ReadingsPage from "./pages/reading/ReadingsPage";
-import ReadingPage from "./pages/reading/ReadingPage";
 import { lessons } from "./data";
 import { DEFAULT_THEME, getShopItem } from "./data/shop";
 import { ProgressProvider } from "./progress/ProgressProvider";
 import { useProgress } from "./hooks/useProgress";
-import MemoryGame from "./pages/games/MemoryGame";
+
+// Strani se naložijo šele, ko jih uporabnik odpre, zato je prvi prenos manjši
+const FillGame = lazy(() => import("./pages/games/FillGame"));
+const ListeningGame = lazy(() => import("./pages/games/ListeningGame"));
+const MatchGame = lazy(() => import("./pages/games/MatchGame"));
+const LessonPage = lazy(() => import("./pages/lesson/LessonPage"));
+const EditProfile = lazy(() => import("./pages/profile/EditProfile"));
+const Profile = lazy(() => import("./pages/profile/Profile"));
+const Rewards = lazy(() => import("./pages/rewards/Rewards"));
+const MistakesPage = lazy(() => import("./pages/mistakes/MistakesPage"));
+const MistakeReview = lazy(() => import("./pages/mistakes/MistakeReview"));
+const ReadingsPage = lazy(() => import("./pages/reading/ReadingsPage"));
+const ReadingPage = lazy(() => import("./pages/reading/ReadingPage"));
+const MemoryGame = lazy(() => import("./pages/games/MemoryGame"));
 
 function App() {
 	useUiAudio();
@@ -209,7 +211,11 @@ function AppLayout() {
 							</section>
 						)}
 						{loading && <p role="status">Osveževanje napredka…</p>}
-						<Outlet />
+						<Suspense
+							fallback={<p role="status">Nalaganje strani…</p>}
+						>
+							<Outlet />
+						</Suspense>
 					</>
 				)}
 			</div>
