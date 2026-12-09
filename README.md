@@ -114,6 +114,23 @@ the app in one terminal. Stop with Ctrl+C; emulator data is saved for next time.
 - **Emulator UI:** http://127.0.0.1:4000
 - **Reset data:** stop the app and delete `.firebase/emulator-data/`.
 
+### 🐳 Docker
+
+Alternatively, run everything in Docker (no local Node.js or Java needed):
+
+```sh
+docker compose up --build
+```
+
+- **App:** http://localhost:5173
+- **Emulator UI:** http://localhost:4000
+- **Stop:** Ctrl+C or `docker compose down` (emulator data is saved).
+- **After dependency changes:** `docker compose up --build -V`
+
+The container uses `firebase.docker.json`, which binds the emulators to
+`0.0.0.0` so they are reachable from the host. Source files are mounted,
+so code changes reload automatically.
+
 ### 🔥 Firebase environment
 
 `.env.development` selects local emulators; `.env.production` selects live
