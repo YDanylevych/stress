@@ -11,6 +11,7 @@ import {
 	type Firestore,
 } from "firebase/firestore";
 import { lessonsById, wordsById } from "../data";
+import { readingsById } from "../data/readings";
 import {
 	getMistakeId,
 	type Mistake,
@@ -18,7 +19,15 @@ import {
 	type MistakeKind,
 } from "../models/mistake";
 
-const GAMES = ["memory", "matching", "grammar", "listening", "review"] as const;
+const GAMES = [
+	"memory",
+	"matching",
+	"grammar",
+	"listening",
+	"review",
+	"reading",
+] as const;
+const KINDS = ["word", "grammar", "reading"] as const;
 
 // Napaka obstaja le, če beseda ali vaja še obstaja v vsebini aplikacije
 export function isKnownMistakeItem(
@@ -26,6 +35,15 @@ export function isKnownMistakeItem(
 	itemId: string,
 	lessonId: string,
 ): boolean {
+	if (kind === "reading") {
+		const reading = readingsById.get(lessonId);
+		return (
+			reading !== undefined &&
+			reading.questions.some(
+				(question) => `${reading.id}.${question.id}` === itemId,
+			)
+		);
+	}
 	const lesson = lessonsById.get(lessonId);
 	if (!lesson) return false;
 	return kind === "word"
@@ -36,7 +54,7 @@ export function isKnownMistakeItem(
 function parseMistake(id: string, data: DocumentData): Mistake | null {
 	const { kind, itemId, lessonId, count, lastGame, lastWrongAt } = data;
 	if (
-		(kind !== "word" && kind !== "grammar") ||
+		!KINDS.includes(kind) ||
 		typeof itemId !== "string" ||
 		typeof lessonId !== "string" ||
 		!Number.isInteger(count) ||

@@ -4,12 +4,13 @@ import { getMistakeDetails, type MistakeDetails } from "../../game/mistakes";
 import { useProgress } from "../../hooks/useProgress";
 import "./Mistakes.css";
 
-type Filter = "all" | "word" | "grammar";
+type Filter = "all" | "word" | "grammar" | "reading";
 
 const FILTERS: { id: Filter; label: string }[] = [
 	{ id: "all", label: "Vse" },
 	{ id: "word", label: "Besede" },
 	{ id: "grammar", label: "Slovnica" },
+	{ id: "reading", label: "Branje" },
 ];
 
 function formatDate(iso: string | null): string {
@@ -18,6 +19,33 @@ function formatDate(iso: string | null): string {
 		day: "numeric",
 		month: "numeric",
 	});
+}
+
+function renderMistake(item: MistakeDetails) {
+	if (item.kind === "word") {
+		return (
+			<>
+				<strong lang="en">{item.word.en}</strong>{" "}
+				<span className="mistakes__muted">{item.word.sl}</span>
+			</>
+		);
+	}
+	const sentence =
+		item.kind === "grammar"
+			? item.question.sentence.replace("___", "…")
+			: item.question.question;
+	const answer =
+		item.kind === "grammar"
+			? item.question.correctAnswer
+			: item.question.options[item.question.correctIndex];
+	return (
+		<>
+			<span lang="en">{sentence}</span>{" "}
+			<span className="mistakes__muted">
+				pravilno: <strong lang="en">{answer}</strong>
+			</span>
+		</>
+	);
 }
 
 // Seznam besed in vaj, pri katerih se je učenec zmotil
@@ -78,8 +106,8 @@ function MistakesPage() {
 		);
 	}
 
-	const wordCount = items.filter((item) => item.kind === "word").length;
-	const grammarCount = items.length - wordCount;
+	const countOf = (kind: Filter) =>
+		items.filter((item) => item.kind === kind).length;
 	const visible =
 		filter === "all" ? items : items.filter((item) => item.kind === filter);
 
@@ -111,18 +139,23 @@ function MistakesPage() {
 				</div>
 				<div>
 					<dt>Besede</dt>
-					<dd>{wordCount}</dd>
+					<dd>{countOf("word")}</dd>
 				</div>
 				<div>
 					<dt>Slovnica</dt>
-					<dd>{grammarCount}</dd>
+					<dd>{countOf("grammar")}</dd>
+				</div>
+				<div>
+					<dt>Branje</dt>
+					<dd>{countOf("reading")}</dd>
 				</div>
 			</dl>
 
 			{items.length === 0 ? (
 				<p className="mistakes__empty">
 					Trenutno nimaš napak. Napačni odgovori iz iger Poveži
-					besede, Poslušaj in Dopolni stavek se bodo prikazali tukaj.
+					besede, Poslušaj, Dopolni stavek in iz bralnih nalog se bodo
+					prikazali tukaj.
 				</p>
 			) : (
 				<>
@@ -148,7 +181,7 @@ function MistakesPage() {
 						<thead>
 							<tr>
 								<th scope="col">Napaka</th>
-								<th scope="col">Lekcija</th>
+								<th scope="col">Vir</th>
 								<th scope="col">Napačno</th>
 								<th scope="col">Zadnjič</th>
 							</tr>
@@ -156,37 +189,8 @@ function MistakesPage() {
 						<tbody>
 							{visible.map((item) => (
 								<tr key={item.mistake.id}>
-									<td>
-										{item.kind === "word" ? (
-											<>
-												<strong lang="en">
-													{item.word.en}
-												</strong>{" "}
-												<span className="mistakes__muted">
-													{item.word.sl}
-												</span>
-											</>
-										) : (
-											<>
-												<span lang="en">
-													{item.question.sentence.replace(
-														"___",
-														"…",
-													)}
-												</span>{" "}
-												<span className="mistakes__muted">
-													pravilno:{" "}
-													<strong lang="en">
-														{
-															item.question
-																.correctAnswer
-														}
-													</strong>
-												</span>
-											</>
-										)}
-									</td>
-									<td>{item.lesson.titleSl}</td>
+									<td>{renderMistake(item)}</td>
+									<td>{item.sourceTitleSl}</td>
 									<td>{item.mistake.count}×</td>
 									<td>
 										{formatDate(item.mistake.lastWrongAt)}

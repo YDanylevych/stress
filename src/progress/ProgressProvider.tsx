@@ -18,6 +18,10 @@ import {
 	resolveMistake as resolveMistakeInDb,
 } from "../services/mistakes";
 import { saveFinishedGame } from "../services/progress";
+import {
+	loadReadingResults as loadReadingResultsFromDb,
+	saveReadingResult as saveReadingResultInDb,
+} from "../services/readings";
 import { ProgressContext } from "../hooks/useProgress";
 
 interface ProgressProviderProps {
@@ -115,6 +119,16 @@ function AccountProgressProvider({
 		[authUser.uid],
 	);
 
+	const loadReadingResults = useCallback(
+		() => loadReadingResultsFromDb(db, authUser.uid),
+		[authUser.uid],
+	);
+	const saveReadingResult = useCallback(
+		(readingId: string, correct: number, total: number) =>
+			saveReadingResultInDb(db, authUser.uid, readingId, correct, total),
+		[authUser.uid],
+	);
+
 	const value = useMemo(
 		() => ({
 			...state,
@@ -123,6 +137,8 @@ function AccountProgressProvider({
 			loadMistakes,
 			recordMistakes,
 			resolveMistake,
+			loadReadingResults,
+			saveReadingResult,
 		}),
 		[
 			state,
@@ -131,6 +147,8 @@ function AccountProgressProvider({
 			loadMistakes,
 			recordMistakes,
 			resolveMistake,
+			loadReadingResults,
+			saveReadingResult,
 		],
 	);
 	return <ProgressContext value={value}>{children}</ProgressContext>;

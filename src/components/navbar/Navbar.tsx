@@ -6,6 +6,7 @@ import "./Navbar.css";
 
 const LINKS = [
 	{ to: "/", label: "Učna pot" },
+	{ to: "/branje", label: "Branje" },
 	{ to: "/napake", label: "Napake" },
 	{ to: "/nagrade", label: "Nagrade" },
 ];

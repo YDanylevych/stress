@@ -1,6 +1,7 @@
 import { createContext, useContext } from "react";
 import type { GameResult } from "../models/game";
 import type { Mistake, MistakeInput } from "../models/mistake";
+import type { ReadingResult } from "../models/reading";
 import type { User } from "../models/user";
 import type { SaveGameResult } from "../services/progress";
 
@@ -17,6 +18,12 @@ export interface ProgressContextValue {
 	loadMistakes: () => Promise<Mistake[]>;
 	recordMistakes: (inputs: readonly MistakeInput[]) => Promise<void>;
 	resolveMistake: (mistakeId: string) => Promise<void>;
+	loadReadingResults: () => Promise<Record<string, ReadingResult>>;
+	saveReadingResult: (
+		readingId: string,
+		correct: number,
+		total: number,
+	) => Promise<boolean>;
 }
 
 export const ProgressContext = createContext<ProgressContextValue | null>(null);

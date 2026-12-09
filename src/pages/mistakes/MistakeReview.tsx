@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
 import GameHeader from "../../components/game/GameHeader";
 import {
+	getExpectedAnswer,
 	getReviewRound,
 	isTypedAnswerCorrect,
 	type MistakeDetails,
@@ -14,6 +15,7 @@ import { shuffle } from "../../utils/shuffle";
 import "../../components/game/Game.css";
 import "../games/FillGame.css";
 import "./Mistakes.css";
+import "../reading/Reading.css";
 
 interface Answer {
 	given: string;
@@ -120,7 +122,11 @@ function ReviewRound({ items, onReplay }: ReviewRoundProps) {
 	const nextRef = useRef<HTMLButtonElement>(null);
 	const [options] = useState(() =>
 		items.map((item) =>
-			item.kind === "grammar" ? shuffle(item.question.options) : [],
+			item.kind === "grammar"
+				? shuffle(item.question.options)
+				: item.kind === "reading"
+					? item.question.options
+					: [],
 		),
 	);
 
@@ -135,8 +141,7 @@ function ReviewRound({ items, onReplay }: ReviewRoundProps) {
 
 	function submit(given: string) {
 		if (!item || answer) return;
-		const expected =
-			item.kind === "word" ? item.word.en : item.question.correctAnswer;
+		const expected = getExpectedAnswer(item);
 		const correct =
 			item.kind === "word"
 				? isTypedAnswerCorrect(given, expected)
@@ -146,8 +151,10 @@ function ReviewRound({ items, onReplay }: ReviewRoundProps) {
 		const audioId =
 			item.kind === "word"
 				? item.word.id
-				: getGrammarAudioId(item.lesson.id, item.question.id);
-		playFeedback(correct, () => play(audioId));
+				: item.kind === "grammar"
+					? getGrammarAudioId(item.mistake.lessonId, item.question.id)
+					: null;
+		playFeedback(correct, audioId ? () => play(audioId) : undefined);
 
 		const saving = correct
 			? resolveMistake(item.mistake.id)
@@ -155,7 +162,7 @@ function ReviewRound({ items, onReplay }: ReviewRoundProps) {
 					{
 						kind: item.kind,
 						itemId: item.mistake.itemId,
-						lessonId: item.lesson.id,
+						lessonId: item.mistake.lessonId,
 						game: "review",
 					},
 				]);
@@ -235,7 +242,7 @@ function ReviewRound({ items, onReplay }: ReviewRoundProps) {
 			/>
 
 			<p className="review__meta">
-				{item.lesson.titleSl} · napačno že {item.mistake.count}×
+				{item.sourceTitleSl} · napačno že {item.mistake.count}×
 			</p>
 
 			{item.kind === "word" ? (
@@ -284,26 +291,35 @@ function ReviewRound({ items, onReplay }: ReviewRoundProps) {
 				</form>
 			) : (
 				<>
-					<p className="fill__sentence" lang="en">
-						{before}
-						<span
-							className={
-								answer?.correct
-									? "fill__blank fill__blank--done"
-									: "fill__blank"
-							}
-						>
-							{answer ? item.question.correctAnswer : "?"}
-						</span>
-						{after}
-					</p>
-					<div className="fill__options">
+					{item.kind === "reading" ? (
+						<p className="review__question" lang="en">
+							{item.question.question}
+						</p>
+					) : (
+						<p className="fill__sentence" lang="en">
+							{before}
+							<span
+								className={
+									answer?.correct
+										? "fill__blank fill__blank--done"
+										: "fill__blank"
+								}
+							>
+								{answer ? getExpectedAnswer(item) : "?"}
+							</span>
+							{after}
+						</p>
+					)}
+					<div
+						className={
+							item.kind === "reading"
+								? "fill__options review__options"
+								: "fill__options"
+						}
+					>
 						{options[index].map((option) => {
 							let className = "fill__option";
-							if (
-								answer &&
-								option === item.question.correctAnswer
-							)
+							if (answer && option === getExpectedAnswer(item))
 								className += " fill__option--correct";
 							else if (answer?.given === option)
 								className += " fill__option--wrong";
@@ -339,13 +355,16 @@ function ReviewRound({ items, onReplay }: ReviewRoundProps) {
 								<>
 									Pravilno je:{" "}
 									<strong lang="en">
-										{item.kind === "word"
-											? item.word.en
-											: item.question.correctAnswer}
+										{getExpectedAnswer(item)}
 									</strong>
 								</>
 							)}
 						</p>
+						{item.kind === "reading" && (
+							<p className="review__explanation">
+								{item.question.explanationSl}
+							</p>
+						)}
 						<button
 							ref={nextRef}
 							type="button"
