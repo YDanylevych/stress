@@ -84,6 +84,10 @@ export function getSessionSummary(state: GameSessionState) {
 	const firstTryCorrect = state.items.filter(
 		(item) => item.resolved && !item.hadError,
 	).length;
+	// Predmeti, pri katerih je bil vsaj en napačen odgovor (za pregled napak)
+	const errorItemIds = state.items
+		.filter((item) => item.hadError)
+		.map((item) => item.id);
 	const isComplete = totalCount > 0 && resolvedCount === totalCount;
 	const counts = {
 		totalItems: totalCount,
@@ -102,6 +106,7 @@ export function getSessionSummary(state: GameSessionState) {
 		isComplete,
 		...counts,
 		firstTryCorrect: attempt.firstTryCorrect,
+		errorItemIds,
 		result: isComplete ? attempt : null,
 	};
 }

@@ -44,10 +44,11 @@ function ListeningRound({ lesson, onReplay }: ListeningRoundProps) {
 	const [questions] = useState(() => createListeningQuestions(lesson));
 	const { play, stop, playingWordId, error } = useWordAudio();
 	const { play: playFeedback, stop: stopFeedback } = useFeedbackAudio();
-	const { resolvedCount, totalCount, result, dispatch } = useGameSession({
-		gameType: "listening",
-		itemIds: questions.map((question) => question.word.id),
-	});
+	const { resolvedCount, totalCount, result, errorItemIds, dispatch } =
+		useGameSession({
+			gameType: "listening",
+			itemIds: questions.map((question) => question.word.id),
+		});
 	const tobi = useTobiReaction();
 	const [index, setIndex] = useState(0);
 	const [picked, setPicked] = useState<string | null>(null);
@@ -64,6 +65,8 @@ function ListeningRound({ lesson, onReplay }: ListeningRoundProps) {
 				lessonId={lesson.id}
 				result={result}
 				onReplay={onReplay}
+				mistakeKind="word"
+				mistakeItemIds={errorItemIds}
 			/>
 		);
 	}
