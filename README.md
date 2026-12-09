@@ -15,43 +15,70 @@ students while keeping its React, TypeScript, Vite, and Firebase stack.
 - **Original project:** [filipotocnik/stress](https://github.com/filipotocnik/stress).
 - **This fork:** [YDanylevych/stress](https://github.com/YDanylevych/stress).
 - **Starting point:** upstream commit `b044614`.
-- **Current status:** planning and initial code review. The upgrades listed below
-  are planned; they have not been implemented yet. Local setup and runtime
-  verification are still pending.
+- **Current status:** in development. Docker setup, personal mistake review,
+  and reading comprehension are implemented and merged into `main`. The new
+  interface and the four new learning modules are in progress.
 
 The original project provides reusable lessons, game components, authentication,
 and saved learning progress. These make it a useful foundation for extending the
 learning content and adapting the experience to a different age group.
 
-## Planned improvements
+## Improvements
 
-1. **Interface for secondary-school students:** a more restrained visual style,
-   clearer navigation, and a dashboard that makes learning progress easy to read.
-2. **Four new learning modules:** Technology, Travel, Future Careers, and School
-   and Exams, with more advanced vocabulary and grammar than the original lessons.
-3. **Reading comprehension:** short texts followed by questions and explanations
-   of the correct answers.
-4. **Personal mistake review:** save incorrectly answered words and questions and
-   use them to create focused revision exercises.
+| Improvement                     | Status      | Owner            |
+| ------------------------------- | ----------- | ---------------- |
+| Docker development environment  | Done        | Illia Komolov    |
+| Personal mistake review         | Done        | Illia Komolov    |
+| Reading comprehension           | Done        | Illia Komolov    |
+| Faster loading (code splitting) | Done        | Illia Komolov    |
+| Interface for older students    | In progress | Yurii Danylevych |
+| Four new learning modules       | In progress | Yurii Hryshkin   |
 
-The design goals are to make the content relevant to older learners, support
-independent study, and show useful progress. The project reports will explain how
+### 📝 Personal mistake review (`/napake`)
+
+- Wrong answers in Match, Listening, and Fill in the Blank, and wrong answers in
+  reading questions, are saved to the learner's profile with a counter.
+- The page shows statistics and a table of mistakes, filtered by type
+  (words, grammar, reading).
+- **Ponovi napake** starts a revision round of up to 10 mistakes. Words are
+  typed, grammar and reading questions are multiple choice. A correct answer
+  removes the mistake; a wrong one increases its counter.
+
+### 📖 Reading comprehension (`/branje`)
+
+- Five texts at B1 and B2 level on matura topics: technology, travel, school and
+  exams, a gap year, and future careers.
+- Each text has a glossary (English–Slovene) and multiple-choice questions.
+  After checking, every question shows an explanation in Slovene that points to
+  the relevant part of the text.
+- The best result is saved; a weaker attempt does not overwrite it.
+
+### 🔒 Data and security
+
+- New Firestore collections: `users/{uid}/mistakes` and `users/{uid}/readings`.
+- Security rules allow access only to the owner, validate every field, allow
+  a mistake counter to grow by exactly 1, and allow a reading result to be
+  replaced only by a better one.
+
+### Design goals
+
+The goals are to make the content relevant to older learners, support
+independent study, and show useful progress. The project reports explain how
 the change of audience affects learner motivation and UI/UX decisions.
 
-## Planned milestones
+## Milestones
 
-| Target date       | Deliverable                                                                                    |
-| ----------------- | ---------------------------------------------------------------------------------------------- |
-| 2 December 2026   | Establish the fork and document the scope in this README.                                      |
-| 3–4 December 2026 | Run the original application locally and document its architecture and existing functionality. |
-| 5–7 December 2026 | Implement the interface changes and four new learning modules.                                 |
-| 8–9 December 2026 | Implement reading comprehension and personal mistake review.                                   |
-| 10 December 2026  | Verify the changes and prepare the group report and individual technical reports.              |
-| 11 December 2026  | Complete the final review and submit by 14:00, Europe/Ljubljana.                               |
+| Date              | Deliverable                                                                       | Status      |
+| ----------------- | --------------------------------------------------------------------------------- | ----------- |
+| 2 December 2026   | Establish the fork and document the scope in this README.                         | Done        |
+| 3–4 December 2026 | Run the original application and document its architecture and functionality.     | Done        |
+| 5–7 December 2026 | Implement the interface changes and four new learning modules.                    | In progress |
+| 8–9 December 2026 | Implement reading comprehension and personal mistake review.                      | Done        |
+| 10 December 2026  | Verify the changes and prepare the group report and individual technical reports. | Planned     |
+| 11 December 2026  | Complete the final review and submit by 14:00, Europe/Ljubljana.                  | Planned     |
 
-Work allocation will be recorded once the team responsibilities are agreed.
-The group report will track shared decisions and milestones; each individual
-technical report will describe that member's actual contribution.
+The group report tracks shared decisions and milestones; each individual
+technical report describes that member's actual contribution.
 
 ## Original application
 
@@ -76,7 +103,7 @@ and earn rewards to personalize their experience.
     - **Fill in the Blank:** complete missing words.
 - 📅 **Word of the week:** 52 weekly seasonal vocabulary entries with short
   usage examples.
-- 🔊 **Pronunciation audio:** AI-generated pronunciations for the vocabulary
+- 🔊 **Pronunciation audio:** synthesized pronunciations for the vocabulary
   used in the app.
 - ⭐ **Results and progress:** feedback after activities and star-based lesson
   results. Match, Listening, and Fill in the Blank award 1–3 stars based on
