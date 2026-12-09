@@ -92,13 +92,21 @@ service cloud.firestore {
     function validMistake(mistakeId, data) {
       return data.keys().hasOnly(['kind', 'itemId', 'lessonId', 'count', 'lastGame', 'lastWrongAt'])
         && data.keys().hasAll(['kind', 'itemId', 'lessonId', 'count', 'lastGame', 'lastWrongAt'])
-        && data.kind in ['word', 'grammar']
+        && data.kind in ['word', 'grammar', 'reading']
         && data.itemId is string && data.itemId.size() > 0 && data.itemId.size() <= 64
         && data.lessonId is string && data.lessonId.size() > 0 && data.lessonId.size() <= 64
         && mistakeId == data.kind + '_' + data.itemId
-        && data.lastGame in ['memory', 'matching', 'grammar', 'listening', 'review']
+        && data.lastGame in ['memory', 'matching', 'grammar', 'listening', 'review', 'reading']
         && data.count is int
         && data.lastWrongAt == request.time;
+    }
+
+    function validReadingResult(data) {
+      return data.keys().hasOnly(['correct', 'total', 'completedAt'])
+        && data.keys().hasAll(['correct', 'total', 'completedAt'])
+        && data.total is int && data.total > 0 && data.total <= 20
+        && data.correct is int && data.correct >= 0 && data.correct <= data.total
+        && data.completedAt == request.time;
     }
 
     match /users/{userId} {
@@ -120,6 +128,15 @@ service cloud.firestore {
           && request.resource.data.kind == resource.data.kind
           && request.resource.data.itemId == resource.data.itemId
           && request.resource.data.count == resource.data.count + 1;
+      }
+
+      // Bralno razumevanje: shrani se le boljši rezultat
+      match /readings/{readingId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && validReadingResult(request.resource.data);
+        allow update: if isOwner(userId) && validReadingResult(request.resource.data)
+          && request.resource.data.correct > resource.data.correct;
+        allow delete: if false;
       }
 
       match /progress/{lessonId} {

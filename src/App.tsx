@@ -27,6 +27,8 @@ import Profile from "./pages/profile/Profile";
 import Rewards from "./pages/rewards/Rewards";
 import MistakesPage from "./pages/mistakes/MistakesPage";
 import MistakeReview from "./pages/mistakes/MistakeReview";
+import ReadingsPage from "./pages/reading/ReadingsPage";
+import ReadingPage from "./pages/reading/ReadingPage";
 import { lessons } from "./data";
 import { DEFAULT_THEME, getShopItem } from "./data/shop";
 import { ProgressProvider } from "./progress/ProgressProvider";
@@ -103,6 +105,8 @@ function AuthenticatedRoutes({ authUser }: { authUser: AuthUser }) {
 					}
 				/>
 				<Route path="/nagrade" element={<Rewards />} />
+				<Route path="/branje" element={<ReadingsPage />} />
+				<Route path="/branje/:readingId" element={<ReadingPage />} />
 				<Route path="/napake" element={<MistakesPage />} />
 				<Route path="/napake/ponovi" element={<MistakeReview />} />
 				<Route
