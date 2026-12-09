@@ -117,6 +117,9 @@ export async function saveFinishedGame(
 					{
 						shells:
 							(userSnapshot.data()?.shells ?? 0) + shellsGained,
+						// Pravila Firestore dovolijo nove školjke le skupaj
+						// z novim potrdilom tega poskusa
+						lastAttempt: attemptId,
 					},
 					{ merge: true },
 				);

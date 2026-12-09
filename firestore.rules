@@ -109,8 +109,89 @@ service cloud.firestore {
         && data.completedAt == request.time;
     }
 
+    // Cene plačljivih izdelkov v trgovini. Morajo biti enake kot v
+    // src/data/shop.ts in src/data/outfits.ts (preveri test shopRules.test.ts).
+    function shopPrices() {
+      return {
+        'lagoon': 80, 'tropical': 100, 'coral': 100, 'sunset': 120, 'deep': 150,
+        'bubbles': 30, 'shells': 40, 'pearls': 50, 'treasure': 60, 'rainbow': 80,
+        'summer': 60, 'winter': 60, 'christmas': 80, 'pirate': 80,
+        'ninja': 100, 'captain': 100, 'astronaut': 120, 'wizard': 150
+      };
+    }
+
+    // Ena igra prinese največ 15 školjk (3 zvezdice × 5)
+    function maxShellsPerGame() {
+      return 15;
+    }
+
+    function shellsOf(data) {
+      return data.get('shells', 0);
+    }
+
+    function ownedOf(data) {
+      return data.get('ownedItems', []);
+    }
+
+    // Izbrana tema, okvir ali oblačilo mora biti brezplačno ali kupljeno
+    function usesOwnedItems(data) {
+      let owned = ownedOf(data);
+      return [data.get('activeTheme', ''), data.get('activeFrame', ''), data.get('activeOutfit', '')]
+        .toSet().intersection(shopPrices().keys().toSet())
+        .difference(owned.toSet()).size() == 0;
+    }
+
+    // Nov profil začne brez školjk in kupljenih izdelkov
+    function validNewUser(data) {
+      return shellsOf(data) == 0
+        && ownedOf(data).size() == 0
+        && !('lastAttempt' in data)
+        && usesOwnedItems(data);
+    }
+
+    // Nakup: dodan je natanko en izdelek, školjke se zmanjšajo za njegovo ceno
+    function validPurchase(before, after) {
+      let added = ownedOf(after).removeAll(ownedOf(before));
+      return ownedOf(after).size() == ownedOf(before).size() + 1
+        && ownedOf(after).hasAll(ownedOf(before))
+        && added.size() == 1
+        && added[0] in shopPrices()
+        && shellsOf(before) - shellsOf(after) == shopPrices()[added[0]];
+    }
+
+    // Školjke se povečajo le v isti transakciji kot novo potrdilo poskusa
+    // igre, in sicer natanko za školjke, zapisane v potrdilu (največ 15)
+    function validShellGain(userId, before, after) {
+      let gained = shellsOf(after) - shellsOf(before);
+      let attempt = /databases/$(database)/documents/users/$(userId)/attempts/$(after.get('lastAttempt', '-'));
+      return gained > 0 && gained <= maxShellsPerGame()
+        && ownedOf(after) == ownedOf(before)
+        && after.get('lastAttempt', null) is string
+        && after.lastAttempt != before.get('lastAttempt', null)
+        && !exists(attempt)
+        && existsAfter(attempt)
+        && getAfter(attempt).data.result.shellsGained == gained;
+    }
+
+    function validUserUpdate(userId) {
+      let before = resource.data;
+      let after = request.resource.data;
+      let shopUnchanged = shellsOf(after) == shellsOf(before)
+        && ownedOf(after) == ownedOf(before)
+        && after.get('lastAttempt', null) == before.get('lastAttempt', null);
+      return shellsOf(after) is int && shellsOf(after) >= 0
+        && ownedOf(after) is list
+        && usesOwnedItems(after)
+        && (shopUnchanged
+          || validPurchase(before, after)
+          || validShellGain(userId, before, after));
+    }
+
     match /users/{userId} {
-      allow read, write: if isOwner(userId);
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && validNewUser(request.resource.data);
+      allow update: if isOwner(userId) && validUserUpdate(userId);
+      allow delete: if false;
 
       match /attempts/{attemptId} {
         allow read, create: if isOwner(userId);
