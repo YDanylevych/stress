@@ -25,6 +25,8 @@ import LessonPage from "./pages/lesson/LessonPage";
 import EditProfile from "./pages/profile/EditProfile";
 import Profile from "./pages/profile/Profile";
 import Rewards from "./pages/rewards/Rewards";
+import MistakesPage from "./pages/mistakes/MistakesPage";
+import MistakeReview from "./pages/mistakes/MistakeReview";
 import { lessons } from "./data";
 import { DEFAULT_THEME, getShopItem } from "./data/shop";
 import { ProgressProvider } from "./progress/ProgressProvider";
@@ -101,6 +103,8 @@ function AuthenticatedRoutes({ authUser }: { authUser: AuthUser }) {
 					}
 				/>
 				<Route path="/nagrade" element={<Rewards />} />
+				<Route path="/napake" element={<MistakesPage />} />
+				<Route path="/napake/ponovi" element={<MistakeReview />} />
 				<Route
 					path="/profil"
 					element={
@@ -189,8 +193,8 @@ function AppLayout() {
 						{error && (
 							<section>
 								<p className="auth-error" role="alert">
-									Napredka ni bilo mogoče osvežiti. Prikazani so
-									zadnji naloženi podatki.
+									Napredka ni bilo mogoče osvežiti. Prikazani
+									so zadnji naloženi podatki.
 								</p>
 								<button
 									data-ui-sound

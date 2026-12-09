@@ -10,7 +10,13 @@ import type { User as AuthUser } from "firebase/auth";
 import { loadUser } from "../auth/auth";
 import { db } from "../firebase";
 import type { GameResult } from "../models/game";
+import type { MistakeInput } from "../models/mistake";
 import type { User } from "../models/user";
+import {
+	loadMistakes as loadMistakesFromDb,
+	recordMistakes as recordMistakesInDb,
+	resolveMistake as resolveMistakeInDb,
+} from "../services/mistakes";
 import { saveFinishedGame } from "../services/progress";
 import { ProgressContext } from "../hooks/useProgress";
 
@@ -95,9 +101,37 @@ function AccountProgressProvider({
 		[authUser.uid, refresh],
 	);
 
+	const loadMistakes = useCallback(
+		() => loadMistakesFromDb(db, authUser.uid),
+		[authUser.uid],
+	);
+	const recordMistakes = useCallback(
+		(inputs: readonly MistakeInput[]) =>
+			recordMistakesInDb(db, authUser.uid, inputs),
+		[authUser.uid],
+	);
+	const resolveMistake = useCallback(
+		(mistakeId: string) => resolveMistakeInDb(db, authUser.uid, mistakeId),
+		[authUser.uid],
+	);
+
 	const value = useMemo(
-		() => ({ ...state, refresh, saveGame }),
-		[state, refresh, saveGame],
+		() => ({
+			...state,
+			refresh,
+			saveGame,
+			loadMistakes,
+			recordMistakes,
+			resolveMistake,
+		}),
+		[
+			state,
+			refresh,
+			saveGame,
+			loadMistakes,
+			recordMistakes,
+			resolveMistake,
+		],
 	);
 	return <ProgressContext value={value}>{children}</ProgressContext>;
 }

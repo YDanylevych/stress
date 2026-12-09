@@ -36,10 +36,11 @@ function FillRound({ lesson, onReplay }: FillRoundProps) {
 	const { play, stop, error } = useRecordedAudio();
 	const { play: playFeedback, stop: stopFeedback } = useFeedbackAudio();
 
-	const { resolvedCount, totalCount, result, dispatch } = useGameSession({
-		gameType: "grammar",
-		itemIds: questions.map((q) => q.id),
-	});
+	const { resolvedCount, totalCount, result, errorItemIds, dispatch } =
+		useGameSession({
+			gameType: "grammar",
+			itemIds: questions.map((q) => q.id),
+		});
 
 	const tobi = useTobiReaction();
 
@@ -55,6 +56,8 @@ function FillRound({ lesson, onReplay }: FillRoundProps) {
 				lessonId={lesson.id}
 				result={result}
 				onReplay={onReplay}
+				mistakeKind="grammar"
+				mistakeItemIds={errorItemIds}
 			/>
 		);
 	}

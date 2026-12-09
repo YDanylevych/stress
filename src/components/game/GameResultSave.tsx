@@ -1,8 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import { getGameStars } from "../../game/scoring";
 import { useGameResultSave } from "../../hooks/useGameResultSave";
 import type { GameResult as GameResultData } from "../../models/game";
+import type { MistakeKind } from "../../models/mistake";
 import { useProgress } from "../../hooks/useProgress";
 import GameResult from "./GameResult";
 
@@ -12,6 +13,9 @@ interface GameResultSaveProps {
 	lessonId: string;
 	result: GameResultData;
 	onReplay: () => void;
+	// Napačno odgovorjene besede ali vaje, ki gredo v pregled napak
+	mistakeKind?: MistakeKind;
+	mistakeItemIds?: readonly string[];
 }
 
 function GameResultSave({
@@ -20,9 +24,12 @@ function GameResultSave({
 	lessonId,
 	result,
 	onReplay,
+	mistakeKind,
+	mistakeItemIds,
 }: GameResultSaveProps) {
 	const navigate = useNavigate();
-	const { saveGame } = useProgress();
+	const { saveGame, recordMistakes } = useProgress();
+	const mistakesRecorded = useRef(false);
 	const { status, savedResult, save, retry } = useGameResultSave(
 		result,
 		(attempt, attemptId) => saveGame(lessonId, attempt, attemptId),
@@ -31,6 +38,29 @@ function GameResultSave({
 	useEffect(() => {
 		void save();
 	}, [save]);
+
+	// Napake shranimo enkrat na konec igre; neuspeh ne vpliva na rezultat igre
+	useEffect(() => {
+		if (mistakesRecorded.current || !mistakeKind || !mistakeItemIds?.length)
+			return;
+		mistakesRecorded.current = true;
+		recordMistakes(
+			mistakeItemIds.map((itemId) => ({
+				kind: mistakeKind,
+				itemId,
+				lessonId,
+				game: result.gameType,
+			})),
+		).catch((error: unknown) => {
+			console.warn("Napak ni bilo mogoče shraniti.", error);
+		});
+	}, [
+		mistakeKind,
+		mistakeItemIds,
+		lessonId,
+		result.gameType,
+		recordMistakes,
+	]);
 
 	return (
 		<main className={`game-screen ${className}`}>

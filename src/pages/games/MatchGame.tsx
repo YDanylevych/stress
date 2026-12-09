@@ -43,10 +43,11 @@ function MatchRound({ lesson, onReplay }: MatchRoundProps) {
 		.map((id) => wordsById.get(id))
 		.filter((word): word is Word => word !== undefined);
 
-	const { resolvedCount, totalCount, result, dispatch } = useGameSession({
-		gameType: "matching",
-		itemIds: words.map((w) => w.id),
-	});
+	const { resolvedCount, totalCount, result, errorItemIds, dispatch } =
+		useGameSession({
+			gameType: "matching",
+			itemIds: words.map((w) => w.id),
+		});
 
 	const tobi = useTobiReaction();
 
@@ -144,6 +145,8 @@ function MatchRound({ lesson, onReplay }: MatchRoundProps) {
 				lessonId={lesson.id}
 				result={result}
 				onReplay={onReplay}
+				mistakeKind="word"
+				mistakeItemIds={errorItemIds}
 			/>
 		);
 	}

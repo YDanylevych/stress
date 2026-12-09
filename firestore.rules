@@ -89,12 +89,37 @@ service cloud.firestore {
           : after.stars == 0 || after.completedAt == request.time);
     }
 
+    function validMistake(mistakeId, data) {
+      return data.keys().hasOnly(['kind', 'itemId', 'lessonId', 'count', 'lastGame', 'lastWrongAt'])
+        && data.keys().hasAll(['kind', 'itemId', 'lessonId', 'count', 'lastGame', 'lastWrongAt'])
+        && data.kind in ['word', 'grammar']
+        && data.itemId is string && data.itemId.size() > 0 && data.itemId.size() <= 64
+        && data.lessonId is string && data.lessonId.size() > 0 && data.lessonId.size() <= 64
+        && mistakeId == data.kind + '_' + data.itemId
+        && data.lastGame in ['memory', 'matching', 'grammar', 'listening', 'review']
+        && data.count is int
+        && data.lastWrongAt == request.time;
+    }
+
     match /users/{userId} {
       allow read, write: if isOwner(userId);
 
       match /attempts/{attemptId} {
         allow read, create: if isOwner(userId);
         allow update, delete: if false;
+      }
+
+      // Pregled napak: števec se lahko le poveča za 1, pravilen odgovor napako izbriše
+      match /mistakes/{mistakeId} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && validMistake(mistakeId, request.resource.data)
+          && request.resource.data.count == 1;
+        allow update: if isOwner(userId)
+          && validMistake(mistakeId, request.resource.data)
+          && request.resource.data.kind == resource.data.kind
+          && request.resource.data.itemId == resource.data.itemId
+          && request.resource.data.count == resource.data.count + 1;
       }
 
       match /progress/{lessonId} {
