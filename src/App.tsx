@@ -38,6 +38,7 @@ const ReadingPage = lazy(() => import("./pages/reading/ReadingPage"));
 const MemoryGame = lazy(() => import("./pages/games/MemoryGame"));
 const Dashboard = lazy(() => import("./pages/home/Dashboard"));
 const StudentProgress = lazy(() => import("./pages/progress/StudentProgress"));
+const FinalTestPage = lazy(() => import("./pages/test/FinalTestPage"));
 
 function App() {
 	useUiAudio();
@@ -124,6 +125,7 @@ function AuthenticatedRoutes({ authUser }: { authUser: AuthUser }) {
 				<Route path="/nagrade" element={<Rewards />} />
 				<Route path="/branje" element={<ReadingsPage />} />
 				<Route path="/branje/:readingId" element={<ReadingPage />} />
+				<Route path="/preizkus" element={<FinalTestPage />} />
 				<Route path="/napake" element={<MistakesPage />} />
 				<Route path="/napake/ponovi" element={<MistakeReview />} />
 				<Route

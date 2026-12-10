@@ -19,6 +19,7 @@ function NavigationIcon({ name }: { name: string }) {
 			"M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3V3z M4 17h16 M8 7h8 M8 11h6",
 		reading:
 			"M12 5v16 M12 5C8 2 4 3 2 4v15c3-1 6-1 10 2 4-3 7-3 10-2V4c-2-1-6-2-10 1z",
+		test: "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2 M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z M9 12l2 2 4-4",
 		review: "M4 7a9 9 0 1 1-1 8 M4 2v5h5 M12 7v5l3 2",
 		progress: "M4 3v18h17 M8 16v-4 M13 16V8 M18 16V5",
 	};
@@ -54,12 +55,14 @@ function Navbar() {
 		"ST";
 	const section = pathname.startsWith("/lekcija/")
 		? "Lekcije"
-		: (LINKS.find((link) =>
-				link.to === "/"
-					? pathname === "/"
-					: pathname.startsWith(link.to),
-			)?.label ??
-			(pathname.startsWith("/profil") ? "Moj profil" : "Nagrade"));
+		: pathname.startsWith("/preizkus")
+			? "Preizkus B1–B2"
+			: (LINKS.find((link) =>
+					link.to === "/"
+						? pathname === "/"
+						: pathname.startsWith(link.to),
+				)?.label ??
+				(pathname.startsWith("/profil") ? "Moj profil" : "Nagrade"));
 
 	useEffect(() => {
 		if (pendingPath !== null) {
@@ -135,6 +138,16 @@ function Navbar() {
 						Več razumevanja.
 					</p>
 				</div>
+				<NavLink
+					to="/preizkus"
+					className={({ isActive }) =>
+						`student-sidebar__test-btn${isActive ? " active" : ""}`
+					}
+					onClick={(event) => handleClick(event, "/preizkus")}
+				>
+					<NavigationIcon name="test" />
+					<span>Preizkus B1–B2</span>
+				</NavLink>
 				<NavLink
 					to="/profil"
 					className="student-account"

@@ -70,8 +70,32 @@
 	font-weight: 700;
 }
 .student-sidebar__note {
-	margin: auto 12px 30px;
-	padding-top: 40px;
+	margin: auto 12px 18px;
+	padding-top: 28px;
+}
+.student-sidebar__test-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	margin: 0 6px 18px;
+	padding: 12px 14px;
+	border-radius: 10px;
+	border: 1px solid var(--student-accent);
+	background: var(--student-soft);
+	color: var(--student-accent);
+	font-size: 15px;
+	font-weight: 700;
+	text-decoration: none;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		color 0.15s ease;
+}
+.student-sidebar__test-btn:hover,
+.student-sidebar__test-btn.active {
+	background: var(--student-accent);
+	color: #fff;
 }
 .student-sidebar__note > span {
 	color: var(--student-accent);
