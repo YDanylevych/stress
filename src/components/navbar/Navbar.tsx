@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { NavLink, useLocation, useMatch, useNavigate } from "react-router";
+import { useColorMode } from "../../hooks/useColorMode";
 import { useProgress } from "../../hooks/useProgress";
 import "./Navbar.css";
 import stressSigil from "../../assets/stress-sigil.svg";
@@ -44,6 +45,7 @@ function Navbar() {
 	const navigate = useNavigate();
 	const { pathname } = useLocation();
 	const { user } = useProgress();
+	const { colorMode, toggleColorMode } = useColorMode();
 	const inLessonGame = useMatch("/lekcija/:lessonId/igra/*") !== null;
 	const inReview = useMatch("/napake/ponovi") !== null;
 	const [pendingPath, setPendingPath] = useState<string | null>(null);
@@ -167,9 +169,49 @@ function Navbar() {
 					Učni prostor <span aria-hidden="true">/</span>{" "}
 					<strong>{section}</strong>
 				</p>
-				<span className="student-topbar__tag">
-					Angleščina za srednjo šolo
-				</span>
+				<div className="student-topbar__actions">
+					<span className="student-topbar__tag">
+						Angleščina za srednjo šolo
+					</span>
+					<button
+						type="button"
+						data-ui-sound
+						className="student-topbar__theme-btn"
+						aria-pressed={colorMode === "dark"}
+						aria-label={
+							colorMode === "dark"
+								? "Preklopi na svetli način"
+								: "Preklopi na temni način"
+						}
+						onClick={toggleColorMode}
+					>
+						<svg
+							width="16"
+							height="16"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							strokeWidth="1.8"
+							strokeLinecap="round"
+							strokeLinejoin="round"
+							aria-hidden="true"
+						>
+							{colorMode === "dark" ? (
+								<>
+									<circle cx="12" cy="12" r="4" />
+									<path d="M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41" />
+								</>
+							) : (
+								<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+							)}
+						</svg>
+						<span>
+							{colorMode === "dark"
+								? "Svetli način"
+								: "Temni način"}
+						</span>
+					</button>
+				</div>
 				<NavLink
 					to="/profil"
 					className="student-topbar__profile"

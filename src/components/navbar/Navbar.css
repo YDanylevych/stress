@@ -170,9 +170,34 @@
 	font-weight: 400;
 	color: var(--student-ink);
 }
+.student-topbar__actions {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
 .student-topbar__tag {
 	font-size: 12px;
 	color: var(--student-muted);
+}
+.student-topbar__theme-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 7px 12px;
+	border-radius: 999px;
+	border: 1px solid var(--line);
+	background: var(--bg);
+	color: var(--student-ink);
+	font-size: 13px;
+	font-weight: 600;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		color 0.15s ease;
+}
+.student-topbar__theme-btn:hover {
+	border-color: var(--student-accent);
+	color: var(--student-accent);
 }
 .student-topbar__profile {
 	display: none;

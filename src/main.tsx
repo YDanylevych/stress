@@ -7,6 +7,7 @@ import "./styles/themes.css";
 import "./styles/frames.css";
 import "./styles/student.css";
 import "./styles/fantasy.css";
+import "./styles/dark.css";
 
 createRoot(document.getElementById("root")!).render(
 	<StrictMode>

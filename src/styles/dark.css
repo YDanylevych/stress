@@ -1,0 +1,423 @@
+/* Temni način (Dark Mode) za celoten srednješolski učni prostor. */
+:root[data-color-mode="dark"] {
+	color-scheme: dark;
+	--bg: #111827;
+	--paper: #192234;
+	--ink: #eef2f7;
+	--muted: #b0bdd2;
+	--line: #2d3a52;
+	--sea: #d1ad7d;
+	--sea-soft: #243049;
+	--leaf: #52b788;
+	--leaf-soft: #1a332b;
+	--sun: #e6b86a;
+	--sun-soft: #332919;
+	--berry: #f0808a;
+	--berry-soft: #3a1f26;
+	--student-ink: #eef2f7;
+	--student-muted: #b0bdd2;
+	--student-accent: #d1ad7d;
+	--student-soft: #243049;
+	--fantasy-night: #0d1424;
+	--fantasy-copper: #b8844c;
+	--fantasy-gold: #e0bd88;
+	--fantasy-line: #2d3a52;
+	--fantasy-soft: #222d44;
+}
+
+:root[data-color-mode="dark"] body {
+	background: var(--bg);
+	color: var(--ink);
+}
+
+:root[data-color-mode="dark"] .app-layout {
+	background-image: radial-gradient(
+		ellipse at 95% 0,
+		#24335466,
+		transparent 38rem
+	);
+}
+
+:root[data-color-mode="dark"] .app-layout .student-sidebar {
+	background: var(--fantasy-night);
+	border-right-color: var(--line);
+}
+
+:root[data-color-mode="dark"] .app-layout .student-topbar {
+	background: #141d2feb;
+	border-bottom-color: var(--line);
+}
+
+:root[data-color-mode="dark"] .app-layout .student-topbar__tag {
+	color: var(--fantasy-gold);
+}
+
+/* Glavne bele kartice in površine na vseh straneh */
+:root[data-color-mode="dark"]
+	:is(
+		.dashboard-metric,
+		.dashboard-path,
+		.dashboard-path--reading,
+		.dashboard-module,
+		.catalogue-summary,
+		.catalogue-search__input,
+		.catalogue-card,
+		.catalogue-empty,
+		.word-card,
+		.word-card__say,
+		.lesson__rule,
+		.game-card,
+		.game-card__play,
+		.game-screen,
+		.game-retry,
+		.game-result__back,
+		.fill__option,
+		.listening__option,
+		.match__item,
+		.memory__front,
+		.progress-overview,
+		.progress-lessons,
+		.progress-readings,
+		.profile__identity,
+		.profile__edit,
+		.profile__stat,
+		.profile__completion,
+		.profile__info,
+		.profile__customization,
+		.profile__logout,
+		.edit-profile,
+		.edit-profile__field input,
+		.edit-profile__cancel,
+		.reading .reading__library-stat,
+		.reading .reading__notice,
+		.reading .reading__filter,
+		.reading .reading-card,
+		.reading .reading__button,
+		.reading .reading__text,
+		.reading .reading-question,
+		.mistakes .mistakes__button,
+		.mistakes .mistakes__stats > div,
+		.mistakes .mistakes__state,
+		.mistakes .mistakes__filter,
+		.mistakes .mistakes__table-wrap,
+		.mistakes .review__card,
+		.mistakes .review__input,
+		.mistakes .review__option,
+		.mistakes .review__summary
+	) {
+	background: var(--paper);
+	color: var(--ink);
+	border-color: var(--line);
+}
+
+/* Sekundarne / poudarjene površine (hero, tabele, vrstice, opombe) */
+:root[data-color-mode="dark"]
+	:is(
+		.app-layout .student-dashboard__hero,
+		.dashboard-reading,
+		.dashboard-reading__art > span,
+		.dashboard-path__icon,
+		.dashboard-path--reading .dashboard-path__icon,
+		.dashboard-module__cefr,
+		.catalogue-card--locked,
+		.catalogue-card__symbol,
+		.catalogue-card--current .catalogue-card__symbol,
+		.catalogue-card--available .catalogue-card__symbol,
+		.catalogue-card--locked .catalogue-card__symbol,
+		.catalogue-card > button:disabled,
+		.catalogue-card__cefr,
+		.catalogue-reading-note,
+		.catalogue-level > header > span,
+		.fill__sentence,
+		.memory__back,
+		.lesson__related-reading,
+		.progress-overview__main,
+		.progress-welcome,
+		.progress-welcome > span,
+		.progress-lessons__table thead,
+		.progress-reading-level,
+		.app-layout .progress-review,
+		.edit-profile__email,
+		.mistakes .mistakes__table th,
+		.mistakes .review__source,
+		.reading .reading__summary
+	) {
+	background: var(--fantasy-soft);
+	color: var(--ink);
+	border-color: var(--line);
+}
+
+:root[data-color-mode="dark"] .app-layout .student-dashboard__hero {
+	box-shadow: inset 0 1px #ffffff12;
+}
+
+:root[data-color-mode="dark"] .app-layout .dashboard-next {
+	background: #1e2940f2;
+	border-color: #344461;
+	box-shadow: 0 9px 24px #00000040;
+}
+
+:root[data-color-mode="dark"]
+	.app-layout
+	:is(.dashboard-module:hover, .catalogue-card--current) {
+	background: #202c44;
+	border-color: var(--fantasy-gold);
+}
+
+:root[data-color-mode="dark"] .app-layout .dashboard-module__status {
+	color: var(--fantasy-gold);
+}
+
+:root[data-color-mode="dark"]
+	:is(
+		.dashboard-metric__label,
+		.dashboard-metric > span:last-child,
+		.dashboard-metric strong small,
+		.dashboard-path .eyebrow,
+		.dashboard-path > p:not(.eyebrow),
+		.dashboard-path__meta,
+		.dashboard-module p,
+		.dashboard-module__meta,
+		.dashboard-reading p
+	) {
+	color: var(--student-muted);
+}
+
+:root[data-color-mode="dark"]
+	:is(
+		.dashboard-metric strong,
+		.dashboard-path h3,
+		.dashboard-module h3,
+		.dashboard-reading h3
+	) {
+	color: var(--student-ink);
+}
+
+:root[data-color-mode="dark"] .dashboard-path__meta {
+	border-top-color: var(--line);
+}
+
+:root[data-color-mode="dark"] .dashboard-path__icon {
+	color: var(--fantasy-gold);
+}
+
+/* Vrstice napredka (track) */
+:root[data-color-mode="dark"]
+	:is(
+		.game-header__progress,
+		.catalogue-summary__bar,
+		.catalogue-card__progress > div,
+		.profile__progress,
+		.mistakes .review__progress,
+		.app-layout .progress-overview__bar
+	) {
+	background: #28354e;
+}
+
+:root[data-color-mode="dark"] .app-layout .progress-overview__bar > span {
+	background: var(--fantasy-gold);
+}
+
+/* Filtri v katalogu */
+:root[data-color-mode="dark"] .app-layout .catalogue-filters > div {
+	background: #151e30;
+}
+
+:root[data-color-mode="dark"]
+	.app-layout
+	.catalogue-filters
+	button[aria-pressed="true"] {
+	background: #25334e;
+	color: var(--fantasy-gold);
+	border-color: #3b4b6b;
+}
+
+:root[data-color-mode="dark"]
+	.app-layout
+	:is(.catalogue-status--current, .catalogue-status--available),
+:root[data-color-mode="dark"] .app-layout .reading .reading-question__number,
+:root[data-color-mode="dark"] .rewards__chip--shells {
+	color: #f0d7ac;
+	background: #332a1d;
+}
+
+/* Hover in aktivna stanja gumbov / možnosti */
+:root[data-color-mode="dark"]
+	:is(
+		.reading .reading__button:hover:not(:disabled),
+		.mistakes .mistakes__button:hover:not(:disabled),
+		.mistakes .review__option:hover:not(:disabled),
+		.match__item--selected,
+		.memory__card:hover:not([aria-disabled="true"]) .memory__back
+	) {
+	background: #25334e;
+	border-color: var(--fantasy-gold);
+}
+
+:root[data-color-mode="dark"]
+	.app-layout
+	.reading
+	.reading-option:has(input:checked):not(.reading-option--correct):not(
+		.reading-option--wrong
+	) {
+	border-color: var(--fantasy-gold);
+	background: #263450;
+}
+
+/* Primarni gumbi */
+:root[data-color-mode="dark"]
+	:is(
+		.app-layout .primary-button,
+		.app-layout .reading .reading__button--primary,
+		.final-test__primary,
+		.final-test__pill.is-selected,
+		.final-test__step.is-current
+	) {
+	background: var(--fantasy-copper);
+	border-color: var(--fantasy-copper);
+	color: #fff;
+}
+
+:root[data-color-mode="dark"]
+	:is(
+		.app-layout .primary-button:hover,
+		.app-layout .reading .reading__button--primary:hover
+	) {
+	background: #c8945b;
+}
+
+/* Pravilni odgovori (zelena v temnem načinu) */
+:root[data-color-mode="dark"]
+	:is(
+		.app-layout .fill__option--correct,
+		.app-layout .listening__option--correct,
+		.match__item--solved,
+		.match__item--solved:hover,
+		.memory__card--solved .memory__front,
+		.progress-activity--done,
+		.reading .reading-option.reading-option--correct,
+		.reading .reading-question__explanation--correct,
+		.mistakes .review__input--correct,
+		.mistakes .review__option--correct,
+		.mistakes .review__feedback--correct
+	) {
+	border-color: #3e8e68;
+	background: #19352a;
+	color: #9ce2bc;
+}
+
+/* Napačni odgovori in opozorila (rdeča / jantarna v temnem načinu) */
+:root[data-color-mode="dark"]
+	:is(
+		.fill__option--wrong,
+		.listening__option--wrong,
+		.match__item--wrong,
+		.auth-error,
+		.lesson__audio-error,
+		.reading .reading-option.reading-option--wrong,
+		.mistakes .review__input--wrong,
+		.mistakes .review__option--wrong
+	) {
+	border-color: #9c4a54;
+	background: #3a1f26;
+	color: #f6b3ba;
+}
+
+:root[data-color-mode="dark"]
+	:is(
+		.dashboard-load-error,
+		.reading .reading__notice--error,
+		.reading
+			.reading-question__explanation:not(
+				.reading-question__explanation--correct
+			),
+		.mistakes .mistakes__state--error,
+		.mistakes .review__feedback:not(.review__feedback--correct)
+	) {
+	border-color: #7d5b2d;
+	background: #2f2518;
+	color: #f1d4a4;
+}
+
+/* Vnosna polja in pogovorna okna */
+:root[data-color-mode="dark"] input,
+:root[data-color-mode="dark"] select,
+:root[data-color-mode="dark"] textarea {
+	background: #131c2e;
+	color: var(--ink);
+	border-color: var(--line);
+}
+
+:root[data-color-mode="dark"] .leave-dialog {
+	background: var(--paper);
+	color: var(--ink);
+	border-color: var(--line);
+}
+
+/* Berljiva besedila v branju, lekcijah, katalogu in pregledu napredka */
+:root[data-color-mode="dark"]
+	:is(
+		.reading .reading__paragraphs,
+		.word-card__definition,
+		.progress-overview__main > strong,
+		.progress-review__count
+	) {
+	color: #dde5f0;
+}
+
+:root[data-color-mode="dark"]
+	:is(
+		.reading .reading__paragraph-number,
+		.reading .reading__learning-note p,
+		.reading .reading__question-heading > p:not(.reading__eyebrow),
+		.reading .reading__score > span,
+		.reading .reading__library-stat strong span,
+		.word-card__example,
+		.lesson--advanced .word-card__sl,
+		.lesson__related-reading p:not(.lesson__eyebrow),
+		.catalogue-card__translation,
+		.catalogue-card__description,
+		.catalogue-card__meta,
+		.catalogue-card__grammar,
+		.catalogue-card__progress,
+		.catalogue-reading-note p,
+		.catalogue-status,
+		.catalogue-search__input > .study-icon,
+		.progress-welcome p,
+		.progress-lessons__table thead th,
+		.progress-lessons__table td,
+		.progress-lessons__table tbody th > span:last-child:not(:first-child),
+		.progress-lesson-status,
+		.progress-reading-summary > span,
+		.progress-reading-level,
+		.progress-reading-unstarted,
+		.progress-review p:not(.eyebrow),
+		.progress-review .progress-review__note,
+		.progress-resource-state,
+		.progress-data-note,
+		.progress-legacy-note,
+		.dashboard-data-note,
+		.dashboard-reading__content > span,
+		.listening__choice-letter,
+		.memory__card-index,
+		.memory__card-type
+	) {
+	color: var(--student-muted);
+}
+
+:root[data-color-mode="dark"]
+	:is(
+		.app-layout .eyebrow,
+		.progress-lessons__table tbody th > a,
+		.progress-reading-score,
+		.progress-lesson-status--done,
+		.progress-lesson-status--available,
+		.catalogue-status--done,
+		.catalogue-card__cefr,
+		.dashboard-module__cefr,
+		.catalogue-card__symbol,
+		.catalogue-card--available .catalogue-card__symbol,
+		.catalogue-card--current .catalogue-card__symbol
+	) {
+	color: var(--fantasy-gold);
+}
