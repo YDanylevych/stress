@@ -52,6 +52,12 @@
 	color: var(--fantasy-gold);
 }
 
+:root[data-color-mode="dark"] .student-topbar__back:hover {
+	background: var(--fantasy-copper);
+	border-color: var(--fantasy-gold);
+	color: #fff;
+}
+
 /* Glavne bele kartice in površine na vseh straneh */
 :root[data-color-mode="dark"]
 	:is(

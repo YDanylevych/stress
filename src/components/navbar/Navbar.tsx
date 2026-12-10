@@ -46,8 +46,28 @@ function Navbar() {
 	const { pathname } = useLocation();
 	const { user } = useProgress();
 	const { colorMode, toggleColorMode } = useColorMode();
-	const inLessonGame = useMatch("/lekcija/:lessonId/igra/*") !== null;
-	const inReview = useMatch("/napake/ponovi") !== null;
+	const lessonGameMatch = useMatch("/lekcija/:lessonId/igra/*");
+	const lessonMatch = useMatch("/lekcija/:lessonId");
+	const legacyLessonsMatch = useMatch("/lekcije/osnove");
+	const readingDetailMatch = useMatch("/branje/:readingId");
+	const reviewMatch = useMatch("/napake/ponovi");
+	const editProfileMatch = useMatch("/profil/uredi");
+	const inLessonGame = lessonGameMatch !== null;
+	const inReview = reviewMatch !== null;
+	const backTarget = lessonGameMatch?.params.lessonId
+		? {
+				to: `/lekcija/${lessonGameMatch.params.lessonId}`,
+				label: "Nazaj na lekcijo",
+			}
+		: lessonMatch || legacyLessonsMatch
+			? { to: "/lekcije", label: "Nazaj na lekcije" }
+			: readingDetailMatch
+				? { to: "/branje", label: "Nazaj na branje" }
+				: reviewMatch
+					? { to: "/napake", label: "Nazaj na napake" }
+					: editProfileMatch
+						? { to: "/profil", label: "Nazaj na profil" }
+						: null;
 	const [pendingPath, setPendingPath] = useState<string | null>(null);
 	const dialog = useRef<HTMLDialogElement>(null);
 	const previousFocus = useRef<HTMLElement | null>(null);
@@ -165,10 +185,36 @@ function Navbar() {
 				</NavLink>
 			</aside>
 			<header className="student-topbar">
-				<p>
-					Učni prostor <span aria-hidden="true">/</span>{" "}
-					<strong>{section}</strong>
-				</p>
+				<div className="student-topbar__left">
+					{backTarget && (
+						<NavLink
+							to={backTarget.to}
+							className="student-topbar__back"
+							onClick={(event) =>
+								handleClick(event, backTarget.to)
+							}
+						>
+							<svg
+								width="16"
+								height="16"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="2"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+								aria-hidden="true"
+							>
+								<path d="M19 12H5 M12 19l-7-7 7-7" />
+							</svg>
+							<span>{backTarget.label}</span>
+						</NavLink>
+					)}
+					<p>
+						Učni prostor <span aria-hidden="true">/</span>{" "}
+						<strong>{section}</strong>
+					</p>
+				</div>
 				<div className="student-topbar__actions">
 					<span className="student-topbar__tag">
 						Angleščina za srednjo šolo
