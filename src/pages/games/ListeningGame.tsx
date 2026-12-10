@@ -1,7 +1,5 @@
 import { useRef, useState } from "react";
 import { Navigate } from "react-router";
-import TobiBubble from "../../components/mascot/TobiBubble";
-import { useTobiReaction } from "../../game/useTobiReaction";
 import GameHeader from "../../components/game/GameHeader";
 import GameResultSave from "../../components/game/GameResultSave";
 import { openmoji } from "../../data/images";
@@ -45,7 +43,6 @@ function ListeningRound({ lesson, onReplay }: ListeningRoundProps) {
 	const [questions] = useState(() => createListeningQuestions(lesson));
 	const { play, playContext, stop, playingWordId, error } = useWordAudio();
 	const { play: playFeedback, stop: stopFeedback } = useFeedbackAudio();
-	const tobi = useTobiReaction();
 	const { resolvedCount, totalCount, result, errorItemIds, dispatch } =
 		useGameSession({
 			gameType: "listening",
@@ -89,7 +86,6 @@ function ListeningRound({ lesson, onReplay }: ListeningRoundProps) {
 		if (!question.options.some((option) => option.id === id)) return;
 		submissions.current.add(id);
 		const correct = id === question.word.id;
-		tobi.onAnswer(correct);
 		dispatch({ type: "answer", itemId: question.word.id, correct });
 		stop();
 		playFeedback(correct);
@@ -128,9 +124,6 @@ function ListeningRound({ lesson, onReplay }: ListeningRoundProps) {
 				done={resolvedCount}
 				total={totalCount}
 			/>
-			<div className="game-tobi">
-				<TobiBubble mood={tobi.mood} message={tobi.message} />
-			</div>
 
 			<p className="practice-instructions">
 				{contextual

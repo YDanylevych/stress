@@ -1,8 +1,6 @@
 import { useState } from "react";
 import GameHeader from "../../components/game/GameHeader";
 import GameResultSave from "../../components/game/GameResultSave";
-import TobiBubble from "../../components/mascot/TobiBubble";
-import { useTobiReaction } from "../../game/useTobiReaction";
 import { useGameSession } from "../../hooks/useGameSession";
 import { useFeedbackAudio } from "../../hooks/useFeedbackAudio";
 import { useRecordedAudio } from "../../hooks/useRecordedAudio";
@@ -42,8 +40,6 @@ function FillRound({ lesson, onReplay }: FillRoundProps) {
 			itemIds: questions.map((q) => q.id),
 		});
 
-	const tobi = useTobiReaction();
-
 	const [index, setIndex] = useState(0);
 	const [picked, setPicked] = useState<string | null>(null);
 	const [wrong, setWrong] = useState<string[]>([]);
@@ -51,7 +47,7 @@ function FillRound({ lesson, onReplay }: FillRoundProps) {
 	if (result !== null && index === questions.length) {
 		return (
 			<GameResultSave
-				title="Dopolni stavek"
+				title="Slovnica v kontekstu"
 				className="fill"
 				lessonId={lesson.id}
 				result={result}
@@ -69,7 +65,6 @@ function FillRound({ lesson, onReplay }: FillRoundProps) {
 		if (picked !== null || wrong.includes(option)) return;
 		const correct = option === question.correctAnswer;
 		dispatch({ type: "answer", itemId: question.id, correct });
-		tobi.onAnswer(correct);
 
 		if (correct) {
 			setPicked(option);
@@ -94,16 +89,17 @@ function FillRound({ lesson, onReplay }: FillRoundProps) {
 	return (
 		<main className="game-screen fill">
 			<GameHeader
-				title="Dopolni stavek"
+				title="Slovnica v kontekstu"
 				done={resolvedCount}
 				total={totalCount}
 			/>
 
-			<div className="game-tobi">
-				<TobiBubble mood={tobi.mood} message={tobi.message} />
-			</div>
+			<p className="practice-instructions">
+				Izberi besedo, ki pravilno dopolni angleški stavek. Za oceno
+				šteje prvi odgovor pri vsaki nalogi.
+			</p>
 
-			<p className="fill__sentence">
+			<p className="fill__sentence" lang="en">
 				{before}
 				<span
 					className={
@@ -117,7 +113,12 @@ function FillRound({ lesson, onReplay }: FillRoundProps) {
 				{after}
 			</p>
 
-			<div className="fill__options">
+			<div
+				className="fill__options"
+				role="group"
+				aria-label="Možne dopolnitve stavka"
+				lang="en"
+			>
 				{question.options.map((option) => {
 					const isWrong = wrong.includes(option);
 					const isCorrect = picked === option;
@@ -155,7 +156,18 @@ function FillRound({ lesson, onReplay }: FillRoundProps) {
 				</div>
 			)}
 
-			<div className="game-feedback">
+			<div className="game-feedback" aria-live="polite">
+				{picked === null && wrong.length > 0 && (
+					<p className="game-message game-message--wrong">
+						Ta dopolnitev ni pravilna. Preberi stavek in izberi
+						drugo možnost.
+					</p>
+				)}
+				{picked !== null && (
+					<p className="game-message game-message--correct">
+						Stavek je pravilno dopolnjen.
+					</p>
+				)}
 				{picked !== null && question.explanationSl && (
 					<p className="fill__explanation">
 						{question.explanationSl}
@@ -163,7 +175,9 @@ function FillRound({ lesson, onReplay }: FillRoundProps) {
 				)}
 				{picked !== null && (
 					<button className="game-action" onClick={handleNext}>
-						Naprej
+						{index + 1 === questions.length
+							? "Poglej rezultat"
+							: "Naslednja naloga"}
 					</button>
 				)}
 			</div>

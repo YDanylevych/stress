@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { Navigate } from "react-router";
 import GameHeader from "../../components/game/GameHeader";
 import GameResultSave from "../../components/game/GameResultSave";
-import TobiBubble from "../../components/mascot/TobiBubble";
-import { useTobiReaction } from "../../game/useTobiReaction";
 import { wordsById } from "../../data";
 import { useGameSession } from "../../hooks/useGameSession";
 import { useFeedbackAudio } from "../../hooks/useFeedbackAudio";
@@ -49,8 +47,6 @@ function MatchRound({ lesson, onReplay }: MatchRoundProps) {
 			itemIds: words.map((w) => w.id),
 		});
 
-	const tobi = useTobiReaction();
-
 	const [enWords] = useState(() => shuffle(words));
 	const [slWords] = useState(() => shuffle(words));
 
@@ -88,8 +84,6 @@ function MatchRound({ lesson, onReplay }: MatchRoundProps) {
 			setSelectedSl(sl);
 			return;
 		}
-
-		tobi.onAnswer(en === sl);
 
 		if (en === sl) {
 			dispatch({ type: "answer", itemId: en, correct: true });
@@ -140,7 +134,7 @@ function MatchRound({ lesson, onReplay }: MatchRoundProps) {
 	if (result !== null && showResult) {
 		return (
 			<GameResultSave
-				title="Poveži besede"
+				title="Povezovanje besed"
 				className="match"
 				lessonId={lesson.id}
 				result={result}
@@ -154,14 +148,10 @@ function MatchRound({ lesson, onReplay }: MatchRoundProps) {
 	return (
 		<main className="game-screen match">
 			<GameHeader
-				title="Poveži besede"
+				title="Povezovanje besed"
 				done={resolvedCount}
 				total={totalCount}
 			/>
-
-			<div className="game-tobi">
-				<TobiBubble mood={tobi.mood} message={tobi.message} />
-			</div>
 
 			{error && (
 				<div className="game-audio-error" role="alert">
@@ -179,11 +169,25 @@ function MatchRound({ lesson, onReplay }: MatchRoundProps) {
 				</div>
 			)}
 
+			<p className="practice-instructions">
+				Izberi angleško besedo in njen slovenski pomen. Povezani pari
+				ostanejo označeni.
+			</p>
+			<p className="match__status" role="status">
+				{wrong
+					? "Besedi ne tvorita para. Izberi drugo povezavo."
+					: `${solved.size} od ${words.length} parov je povezanih.`}
+			</p>
+
 			<div className="match__board">
-				<div className="match__column">
+				<div className="match__column" lang="en">
+					<p className="match__label" lang="sl">
+						ANGLEŠKO
+					</p>
 					{enWords.map((word) => renderItem(word, "en"))}
 				</div>
-				<div className="match__column">
+				<div className="match__column" lang="sl">
+					<p className="match__label">SLOVENSKO</p>
 					{slWords.map((word) => renderItem(word, "sl"))}
 				</div>
 			</div>

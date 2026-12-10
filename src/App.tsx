@@ -36,6 +36,8 @@ const MistakeReview = lazy(() => import("./pages/mistakes/MistakeReview"));
 const ReadingsPage = lazy(() => import("./pages/reading/ReadingsPage"));
 const ReadingPage = lazy(() => import("./pages/reading/ReadingPage"));
 const MemoryGame = lazy(() => import("./pages/games/MemoryGame"));
+const Dashboard = lazy(() => import("./pages/home/Dashboard"));
+const StudentProgress = lazy(() => import("./pages/progress/StudentProgress"));
 
 function App() {
 	useUiAudio();
@@ -95,13 +97,15 @@ function AuthenticatedRoutes({ authUser }: { authUser: AuthUser }) {
 	return (
 		<Routes>
 			<Route element={<AppLayout />}>
+				<Route path="/" element={<Dashboard />} />
+				<Route path="/napredek" element={<StudentProgress />} />
 				<Route
-					path="/"
+					path="/lekcije/osnove"
 					element={
 						<Roadmap
-							lessons={lessons}
+							foundation
+							lessons={legacyLessons}
 							progress={user?.lessonProgress ?? {}}
-							displayName={user?.displayName}
 							onSelectLesson={(id) => navigate(`/lekcija/${id}`)}
 						/>
 					}
@@ -111,17 +115,6 @@ function AuthenticatedRoutes({ authUser }: { authUser: AuthUser }) {
 					element={
 						<Roadmap
 							lessons={lessons}
-							progress={user?.lessonProgress ?? {}}
-							displayName={user?.displayName}
-							onSelectLesson={(id) => navigate(`/lekcija/${id}`)}
-						/>
-					}
-				/>
-				<Route
-					path="/lekcije/osnove"
-					element={
-						<Roadmap
-							lessons={legacyLessons}
 							progress={user?.lessonProgress ?? {}}
 							displayName={user?.displayName}
 							onSelectLesson={(id) => navigate(`/lekcija/${id}`)}
@@ -189,9 +182,16 @@ function AppLayout() {
 
 	return (
 		<div className="app-layout">
+			<a className="skip-link" href="#main-content">
+				Preskoči na vsebino
+			</a>
 			<Navbar />
 
-			<div className="app-layout__content">
+			<div
+				id="main-content"
+				className="app-layout__content"
+				tabIndex={-1}
+			>
 				{!user ? (
 					<main className="auth-layout">
 						<section className="auth-card">
@@ -256,7 +256,7 @@ function LessonRoute() {
 	const index = course.findIndex((entry) => entry.id === lessonId);
 
 	if (!lesson || index === -1) {
-		return <Navigate to="/" replace />;
+		return <Navigate to="/lekcije" replace />;
 	}
 
 	return (

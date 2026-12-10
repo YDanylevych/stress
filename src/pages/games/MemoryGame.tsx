@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router";
-import TobiBubble from "../../components/mascot/TobiBubble";
-import { useTobiReaction } from "../../game/useTobiReaction";
 import GameHeader from "../../components/game/GameHeader";
 import GameResultSave from "../../components/game/GameResultSave";
 import { wordsById } from "../../data";
@@ -69,7 +67,6 @@ function MemoryRound({ lesson, onReplay }: MemoryRoundProps) {
 	});
 	const { play, stop, error } = useWordAudio();
 	const { play: playFeedback, stop: stopFeedback } = useFeedbackAudio();
-	const tobi = useTobiReaction();
 	const [selected, setSelected] = useState<MemoryCard[]>([]);
 	const [solved, setSolved] = useState<Set<string>>(() => new Set());
 	const [turns, setTurns] = useState(0);
@@ -109,7 +106,6 @@ function MemoryRound({ lesson, onReplay }: MemoryRoundProps) {
 		const isMatch =
 			first.word.id === card.word.id && first.kind !== card.kind;
 		if (isMatch) {
-			tobi.onAnswer(true);
 			setSolved((previous) => new Set(previous).add(card.word.id));
 			setSelected([]);
 			dispatch({ type: "resolve-pair", itemId: card.word.id });
@@ -217,9 +213,6 @@ function MemoryRound({ lesson, onReplay }: MemoryRoundProps) {
 				done={resolvedCount}
 				total={totalCount}
 			/>
-			<div className="game-tobi">
-				<TobiBubble mood={tobi.mood} message={tobi.message} />
-			</div>
 			<p className="practice-instructions">
 				{hasDefinitions
 					? "Obrni kartici in poveži angleški izraz z njegovo razlago v angleščini. Poišči pomen, ne prevoda."

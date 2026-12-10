@@ -5,6 +5,8 @@ import App from "./App.tsx";
 import "./styles/theme.css";
 import "./styles/themes.css";
 import "./styles/frames.css";
+import "./styles/student.css";
+import "./styles/fantasy.css";
 
 createRoot(document.getElementById("root")!).render(
 	<StrictMode>

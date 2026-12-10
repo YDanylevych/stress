@@ -1,7 +1,6 @@
+import { Link } from "react-router";
 import "./Game.css";
 import type { LessonStars } from "../../models/game";
-import TobiBubble from "../mascot/TobiBubble";
-import { RewardIcon } from "../RewardIcon";
 import { plural } from "../../utils/plural";
 
 interface GameResultProps {
@@ -13,15 +12,13 @@ interface GameResultProps {
 	turns?: number;
 	onReplay: () => void;
 	onBack: () => void;
+	actionsDisabled?: boolean;
 }
-
 const MESSAGES: Record<LessonStars, string> = {
-	1: "Dobro! Z vajo bo še bolje.",
-	2: "Zelo dobro!",
-	3: "Odlično!",
+	1: "Ponovi vajo in se osredotoči na naloge, pri katerih si potreboval več poskusov.",
+	2: "Za večjo natančnost ponovno preglej besedišče ali pravila učne enote.",
+	3: "Znanje lahko utrdiš s ponovitvijo ali nadaljuješ z naslednjo vajo učne enote.",
 };
-
-// Zaslon po koncu igre
 function GameResult({
 	title,
 	stars,
@@ -31,96 +28,86 @@ function GameResult({
 	turns,
 	onReplay,
 	onBack,
+	actionsDisabled = false,
 }: GameResultProps) {
 	const isMemory = turns !== undefined;
-
 	return (
 		<section className="game-result" aria-live="polite">
 			<p className="game-result__eyebrow">{title}</p>
-			<h1 className="game-result__title">Igra končana!</h1>
-
+			<h1 className="game-result__title">Vaja je zaključena</h1>
 			{isMemory ? (
 				<dl className="game-result__turns">
-					<dt>Število potez</dt>
+					<dt>Poteze za povezavo {total} parov</dt>
 					<dd>{turns}</dd>
 				</dl>
 			) : (
 				stars !== null && (
-					<span
-						className="game-result__stars"
-						aria-label={`${stars} od 3 zvezdic`}
-					>
-						{[1, 2, 3].map((n) => (
-							<span
-								key={n}
-								className={
-									n <= stars
-										? "game-result__star"
-										: "game-result__star game-result__star--off"
-								}
-								aria-hidden="true"
-							>
-								★
-							</span>
-						))}
-					</span>
+					<dl className="game-result__turns">
+						<dt>Ocena vaje</dt>
+						<dd>
+							{stars}
+							<small> / 3</small>
+						</dd>
+					</dl>
 				)
 			)}
-
-			<div className="game-result__tobi">
-				<TobiBubble
-					mood={stars === 1 ? "happy" : "cheer"}
-					message={
-						isMemory
-							? "Našel si vse pare!"
-							: stars !== null
-								? MESSAGES[stars]
-								: "Igra končana!"
-					}
-				/>
-			</div>
-
 			{!isMemory && firstTryCorrect !== null && (
 				<p className="game-result__score">
-					Pravilni odgovori: {firstTryCorrect} / {total}
+					Pravilno v prvem poskusu:{" "}
+					<strong>
+						{firstTryCorrect} / {total}
+					</strong>
 				</p>
 			)}
-
+			<p className="game-result__recommendation">
+				{isMemory
+					? "Vsi pari so povezani. Število potez ne vpliva na oceno učne enote."
+					: stars !== null
+						? MESSAGES[stars]
+						: "Vrni se na učno enoto in izberi naslednjo vajo."}
+			</p>
+			{!isMemory &&
+				(actionsDisabled ? (
+					<span className="game-result__review" aria-disabled="true">
+						Osebni pregled napak bo na voljo po shranjevanju.
+					</span>
+				) : (
+					<Link className="game-result__review" to="/napake">
+						Odpri osebni pregled napak
+					</Link>
+				))}
 			{shellsGained !== undefined && (
 				<p className="game-result__shells">
-					<RewardIcon kind="shell" />
-					<span>
-						+
-						{plural(shellsGained, [
-							"školjka",
-							"školjki",
-							"školjke",
-							"školjk",
-						])}
-					</span>
+					Pridobljeno:{" "}
+					{plural(shellsGained, [
+						"školjka",
+						"školjki",
+						"školjke",
+						"školjk",
+					])}
 				</p>
 			)}
-
 			<div className="game-result__actions">
 				<button
 					type="button"
 					className="game-result__replay"
 					data-ui-sound
+					disabled={actionsDisabled}
 					onClick={onReplay}
 				>
-					Igraj ponovno
+					Ponovi vajo
 				</button>
 				<button
 					type="button"
 					className="game-result__back"
 					data-ui-sound
+					disabled={actionsDisabled}
 					onClick={onBack}
 				>
-					Nazaj na lekcijo
+					Nazaj na učno enoto
 				</button>
 			</div>
 		</section>
 	);
 }
-
 export default GameResult;

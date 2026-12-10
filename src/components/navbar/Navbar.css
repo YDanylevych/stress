@@ -1,183 +1,248 @@
-.navbar {
-	/* ostane na vrhu tudi med pomikanjem */
-	position: sticky;
-	top: 0;
-	z-index: 10;
+.student-sidebar {
+	position: fixed;
+	inset: 0 auto 0 0;
+	z-index: 20;
+	width: 234px;
+	display: flex;
+	flex-direction: column;
+	padding: 32px 18px 20px;
+	background: var(--paper);
+	border-right: 1px solid var(--line);
+}
+.student-brand {
 	display: flex;
 	align-items: center;
-	gap: 48px;
-	padding: 0 32px;
-	/* --nav ima le temna tema, drugje je navigacija v barvi --ink */
-	background: var(--nav, var(--ink));
-}
-
-.navbar__brand {
-	padding: 14px 0;
-	color: var(--sun);
-	font-size: 26px;
-	font-weight: bold;
+	gap: 11px;
+	padding: 0 8px;
+	color: var(--student-ink);
+	font-size: 30px;
+	font-weight: 700;
+	letter-spacing: -1px;
 	text-decoration: none;
 }
-
-/* Zavihki enakomerno razporejeni po preostali širini */
-.navbar__links {
-	flex: 1;
-	display: flex;
-	justify-content: space-evenly;
-	font-size: 20px;
-}
-
-.navbar__link {
-	padding: 18px 0 14px;
-	border-bottom: 4px solid transparent;
-	color: var(--bg);
-	font-weight: bold;
-	text-decoration: none;
-	opacity: 0.75;
-}
-
-.navbar__link:hover {
-	opacity: 1;
-}
-
-/* NavLink sam doda razred "active" */
-.navbar__link.active {
-	border-bottom-color: var(--sun);
-	color: var(--sun);
-	opacity: 1;
-}
-
-.navbar__avatar {
-	flex-shrink: 0;
-	width: 40px;
-	height: 40px;
-	border: 3px solid transparent;
-	border-radius: 50%;
-	background: var(--sea-soft);
-	box-sizing: border-box;
-}
-
-/* Okvir je znotraj kroga, zato krog ostane enako velik */
-.navbar__avatar-frame {
-	display: block;
-	width: 100%;
-	height: 100%;
-	padding: 3px;
-	border-radius: 50%;
-	box-sizing: border-box;
-}
-
-/* Okraski okvirja so za majhen krog manjši */
-.navbar__avatar .navbar__avatar-frame::before,
-.navbar__avatar .navbar__avatar-frame::after {
-	font-size: 12px;
-}
-
-.navbar__avatar img {
-	display: block;
-	width: 100%;
-	height: 100%;
-}
-
-.navbar__avatar:hover {
-	border-color: rgb(255 255 255 / 0.5);
-}
-
-.navbar__avatar.active {
-	border-color: var(--sun);
-}
-
-.navbar a:focus-visible {
-	outline: 3px solid var(--sun);
-	outline-offset: 3px;
-}
-
-.leave-dialog__backdrop {
-	position: fixed;
-	inset: 0;
+.student-brand__mark {
 	display: grid;
 	place-items: center;
-	padding: 16px;
-	background: rgb(23 48 66 / 0.5);
+	width: 42px;
+	height: 42px;
+	border-radius: 12px;
+	background: var(--student-accent);
+	color: #fff;
+	font-size: 32px;
 }
-
-.leave-dialog {
-	max-width: 400px;
-	padding: 28px;
-	border-radius: 22px;
+.student-brand__subtitle {
+	display: block;
+	font-size: 12px;
+	line-height: 1.8;
+	letter-spacing: 1.1px;
+	font-weight: 400;
+	color: var(--student-muted);
+}
+.student-sidebar__label {
+	margin: 48px 14px 14px;
+	font-size: 12px;
+	letter-spacing: 0.6px;
+	text-transform: uppercase;
+	color: var(--student-muted);
+}
+.student-nav {
+	display: grid;
+	gap: 7px;
+}
+.student-nav__link {
+	display: flex;
+	align-items: center;
+	gap: 13px;
+	padding: 13px 15px;
+	border-radius: 8px;
+	text-decoration: none;
+	color: var(--student-muted);
+	font-size: 16px;
+	white-space: nowrap;
+}
+.student-nav__link:hover {
+	background: var(--bg);
+	color: var(--student-ink);
+}
+.student-nav__link.active {
+	background: var(--student-soft);
+	color: var(--student-accent);
+	font-weight: 700;
+}
+.student-sidebar__note {
+	margin: auto 12px 30px;
+	padding-top: 40px;
+}
+.student-sidebar__note > span {
+	color: var(--student-accent);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 2px;
+}
+.student-sidebar__note p {
+	color: var(--student-muted);
+	font-size: 16px;
+	line-height: 1.6;
+	margin-bottom: 0;
+}
+.student-account {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	color: var(--student-ink);
+	text-decoration: none;
+	padding: 18px 6px 0;
+	border-top: 1px solid var(--line);
+}
+.student-initials {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	flex-shrink: 0;
+	background: var(--student-soft);
+	color: var(--student-accent);
+	border-radius: 50%;
+	font-size: 14px;
+	font-weight: 700;
+}
+.student-account > span:last-child {
+	min-width: 0;
+}
+.student-account strong {
+	display: block;
+	font-size: 14px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.student-account small {
+	display: block;
+	margin-top: 3px;
+	font-size: 12px;
+	color: var(--student-muted);
+}
+.student-topbar {
+	margin-left: 234px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 22px 40px;
+	min-height: 80px;
 	background: var(--paper);
+	border-bottom: 1px solid var(--line);
+	font-size: 14px;
+}
+.student-topbar p {
+	margin: 0;
+	color: var(--student-muted);
+}
+.student-topbar p span {
+	padding: 0 12px;
+	color: #a1b0ab;
+}
+.student-topbar strong {
+	font-weight: 400;
+	color: var(--student-ink);
+}
+.student-topbar__tag {
+	font-size: 12px;
+	color: var(--student-muted);
+}
+.student-topbar__profile {
+	display: none;
+	text-decoration: none;
+}
+.leave-dialog {
+	max-width: 440px;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	padding: 28px;
 	color: var(--ink);
-	text-align: center;
+	background: var(--paper);
 }
-
+.leave-dialog::backdrop {
+	background: rgb(21 46 52 / 0.45);
+}
 .leave-dialog h2 {
-	margin: 0 0 8px;
 	font-size: 24px;
+	margin: 0 0 12px;
 }
-
 .leave-dialog p {
-	margin: 0 0 24px;
+	line-height: 1.6;
 	color: var(--muted);
+	margin: 0 0 24px;
 }
-
 .leave-dialog__actions {
 	display: flex;
-	gap: 12px;
-	justify-content: center;
+	flex-wrap: wrap;
+	gap: 10px;
 }
-
-.leave-dialog__actions button {
-	padding: 12px 24px;
-	border-radius: 14px;
-	font-size: 18px;
-	font-weight: bold;
-	cursor: pointer;
-}
-
-/* Glavni gumb, ker je varnejša izbira */
-.leave-dialog__stay {
-	border: none;
-	background: var(--leaf);
-	color: #fff;
-}
-
-.leave-dialog__leave {
-	border: 2px solid var(--line);
-	background: var(--paper);
-	color: var(--ink);
-}
-
-.leave-dialog button:focus-visible {
-	outline: 3px solid var(--sun);
-	outline-offset: 3px;
-}
-
-@media (max-width: 620px) {
-	.navbar {
-		flex-direction: column;
-		gap: 0;
-		padding: 0 16px;
+@media (max-width: 900px) {
+	.student-topbar__profile {
+		display: inline-flex;
 	}
-
-	.navbar__brand {
-		padding: 10px 0 0;
-		font-size: 22px;
+	.student-topbar__tag {
+		margin-left: auto;
 	}
-
-	.navbar__links {
-		align-self: stretch;
-		font-size: 17px;
+	.student-sidebar {
+		position: static;
+		width: 100%;
+		padding: 16px 20px 0;
+		border-right: 0;
+		border-bottom: 1px solid var(--line);
 	}
-
-	.navbar__link {
-		padding-top: 8px;
+	.student-brand {
+		align-self: flex-start;
+		font-size: 25px;
+		padding: 0;
 	}
-
-	.navbar__avatar {
-		position: absolute;
-		top: 6px;
-		right: 16px;
-		width: 34px;
-		height: 34px;
+	.student-brand__mark {
+		width: 36px;
+		height: 36px;
+		font-size: 28px;
+	}
+	.student-brand__subtitle {
+		font-size: 12px;
+	}
+	.student-sidebar__label,
+	.student-sidebar__note,
+	.student-account {
+		display: none;
+	}
+	.student-nav {
+		display: flex;
+		overflow-x: auto;
+		padding: 15px 0 10px;
+		gap: 6px;
+	}
+	.student-nav__link {
+		padding: 10px 12px;
+		font-size: 14px;
+		gap: 7px;
+	}
+	.student-nav__link svg {
+		width: 17px;
+		height: 17px;
+	}
+	.student-topbar {
+		margin-left: 0;
+		min-height: 60px;
+		padding: 16px 24px;
+	}
+}
+@media (max-width: 550px) {
+	.student-sidebar {
+		padding: 14px 16px 0;
+	}
+	.student-topbar {
+		padding: 14px 20px;
+	}
+	.student-topbar__tag {
+		display: none;
+	}
+	.leave-dialog {
+		width: calc(100% - 32px);
 	}
 }

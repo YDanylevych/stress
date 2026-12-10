@@ -1,5 +1,5 @@
 import { useEffect, useState, type SubmitEvent } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import type { User as AuthUser } from "firebase/auth";
 import { ensureUserProfile, updateUser } from "../../auth/auth";
 import { AVATARS, isAvatarUnlocked } from "../../data/avatars";
@@ -7,8 +7,27 @@ import { getTotalStars, type UserProfile } from "../../models/user";
 import { useProgress } from "../../hooks/useProgress";
 import "./EditProfile.css";
 
-const MAX_VISIBLE_AVATARS = 5;
-
+const AVATAR_NAMES: Record<string, string> = {
+	owl: "Sova",
+	dog: "Pes",
+	cat: "Mačka",
+	fox: "Lisica",
+	panda: "Panda",
+	frog: "Žaba",
+	lion: "Lev",
+	rabbit: "Zajec",
+	chick: "Piščanec",
+	koala: "Koala",
+	otter: "Vidra",
+	bat: "Netopir",
+	parrot: "Papiga",
+	jellyfish: "Meduza",
+	peacock: "Pav",
+	orca: "Orka",
+	trex: "Tiranozaver",
+	dragon: "Zmaj",
+	unicorn: "Samorog",
+};
 function EditProfile({ user }: { user: AuthUser }) {
 	const navigate = useNavigate();
 	const { user: progressUser, refresh } = useProgress();
@@ -18,17 +37,6 @@ function EditProfile({ user }: { user: AuthUser }) {
 	const [error, setError] = useState("");
 	const [saving, setSaving] = useState(false);
 	const [selectedAvatar, setSelectedAvatar] = useState<string | null>(null);
-	const [dialogOpen, setDialogOpen] = useState(false);
-
-	useEffect(() => {
-		if (!dialogOpen) return;
-		function handleKeyDown(event: KeyboardEvent) {
-			if (event.key === "Escape") setDialogOpen(false);
-		}
-		window.addEventListener("keydown", handleKeyDown);
-		return () => window.removeEventListener("keydown", handleKeyDown);
-	}, [dialogOpen]);
-
 	useEffect(() => {
 		let active = true;
 		ensureUserProfile(user).then(
@@ -43,10 +51,9 @@ function EditProfile({ user }: { user: AuthUser }) {
 			active = false;
 		};
 	}, [user]);
-
 	async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
 		event.preventDefault();
-
+		if (saving) return;
 		const data = new FormData(event.currentTarget);
 		const newProfile: UserProfile = {
 			firstName: String(data.get("firstName") ?? "").trim(),
@@ -62,7 +69,6 @@ function EditProfile({ user }: { user: AuthUser }) {
 			setError("Izpolni ime, priimek in uporabniško ime.");
 			return;
 		}
-
 		setError("");
 		setSaving(true);
 		try {
@@ -79,51 +85,41 @@ function EditProfile({ user }: { user: AuthUser }) {
 			setSaving(false);
 		}
 	}
-
-	if (!profile) {
+	if (!profile)
 		return (
-			<section className="edit-profile">
+			<main className="edit-profile">
 				{loadError ? (
 					<p className="auth-error" role="alert">
-						Profila ni bilo mogoče naložiti. Poskusi znova.
+						Profila ni bilo mogoče naložiti. Osveži stran in poskusi
+						znova.
 					</p>
 				) : (
 					<p role="status">Nalaganje profila…</p>
 				)}
-			</section>
+				<Link className="edit-profile__back" to="/profil">
+					← Nazaj na profil
+				</Link>
+			</main>
 		);
-	}
-
 	const avatars = AVATARS.filter(
 		(avatar) =>
 			isAvatarUnlocked(avatar, totalStars) ||
 			avatar.id === profile.avatar,
 	);
 	const selected = selectedAvatar ?? profile.avatar;
-
-	let visibleAvatars = avatars;
-	if (avatars.length > MAX_VISIBLE_AVATARS) {
-		visibleAvatars = avatars.slice(0, MAX_VISIBLE_AVATARS);
-		const selectedItem = avatars.find((avatar) => avatar.id === selected);
-		if (selectedItem && !visibleAvatars.includes(selectedItem)) {
-			visibleAvatars = [
-				...avatars.slice(0, MAX_VISIBLE_AVATARS - 1),
-				selectedItem,
-			];
-		}
-	}
-	const hiddenCount = avatars.length - visibleAvatars.length;
 	const hasLocked = AVATARS.some(
 		(avatar) => !isAvatarUnlocked(avatar, totalStars),
 	);
-
 	return (
-		<section className="edit-profile">
+		<main className="edit-profile">
+			<Link className="edit-profile__back" to="/profil">
+				← Nazaj na profil
+			</Link>
+			<p className="edit-profile__eyebrow">NASTAVITVE RAČUNA</p>
 			<h1>Uredi profil</h1>
 			<p className="edit-profile__description">
-				Spremeni svoje podatke in profilno sliko.
+				Posodobi osebne podatke in uporabniško ime.
 			</p>
-
 			<form onSubmit={handleSubmit}>
 				<fieldset disabled={saving} className="edit-profile__fields">
 					<div className="edit-profile__row">
@@ -158,62 +154,57 @@ function EditProfile({ user }: { user: AuthUser }) {
 							maxLength={40}
 						/>
 					</label>
-
-					<fieldset className="edit-profile__avatars">
-						<legend>Profilna slika</legend>
-						{visibleAvatars.map((avatar) => (
-							<label
-								key={avatar.id}
-								className="edit-profile__avatar"
-							>
-								<input
-									data-ui-sound
-									type="radio"
-									name="avatar"
-									value={avatar.id}
-									checked={avatar.id === selected}
-									onChange={() =>
-										setSelectedAvatar(avatar.id)
-									}
-								/>
-								<img src={avatar.image} alt={avatar.name} />
-							</label>
-						))}
-						{hiddenCount > 0 ? (
+					<div className="edit-profile__email">
+						<span>E-pošta za prijavo</span>
+						<strong>{user.email}</strong>
+						<p>E-poštnega naslova tukaj ni mogoče spremeniti.</p>
+					</div>
+					<details className="edit-profile__optional">
+						<summary>Izbirni avatar</summary>
+						<p>
+							V učnem okolju so prikazane tvoje začetnice. Avatar
+							in kupljene prilagoditve ostanejo na voljo v tvojem
+							računu.
+						</p>
+						<fieldset className="edit-profile__avatars">
+							<legend>Izberi med odklenjenimi avatarji</legend>
+							{avatars.map((avatar) => (
+								<label
+									key={avatar.id}
+									className="edit-profile__avatar"
+								>
+									<input
+										data-ui-sound
+										type="radio"
+										name="avatar"
+										value={avatar.id}
+										checked={avatar.id === selected}
+										onChange={() =>
+											setSelectedAvatar(avatar.id)
+										}
+									/>
+									<img src={avatar.image} alt="" />
+									<span>
+										{AVATAR_NAMES[avatar.id] ?? avatar.name}
+									</span>
+								</label>
+							))}
+						</fieldset>
+						{hasLocked && (
 							<button
-								data-ui-sound
 								type="button"
 								className="edit-profile__more"
-								aria-label="Prikaži vse avatarje"
-								onClick={() => setDialogOpen(true)}
+								onClick={() => navigate("/nagrade")}
 							>
-								+{hiddenCount}
+								Poglej preostale avatarje
 							</button>
-						) : (
-							hasLocked && (
-								<button
-									data-ui-sound
-									type="button"
-									className="edit-profile__more"
-									aria-label="Odkleni več avatarjev"
-									onClick={() => navigate("/nagrade")}
-								>
-									🔒
-								</button>
-							)
 						)}
-					</fieldset>
-
-					<p className="edit-profile__email">
-						e-pošta: {user.email} (je ni mogoče spremeniti)
-					</p>
-
+					</details>
 					{error && (
 						<p className="auth-error" role="alert">
 							{error}
 						</p>
 					)}
-
 					<div className="edit-profile__actions">
 						<button
 							data-ui-sound
@@ -228,67 +219,12 @@ function EditProfile({ user }: { user: AuthUser }) {
 							type="submit"
 							className="edit-profile__save"
 						>
-							{saving ? "Shranjevanje…" : "Shrani"}
+							{saving ? "Shranjevanje…" : "Shrani spremembe"}
 						</button>
 					</div>
 				</fieldset>
 			</form>
-
-			{dialogOpen && (
-				<div className="avatar-dialog__backdrop">
-					<div
-						className="avatar-dialog"
-						role="dialog"
-						aria-modal="true"
-						aria-labelledby="avatar-dialog-title"
-					>
-						<h2 id="avatar-dialog-title">Izberi profilno sliko</h2>
-						<div className="avatar-dialog__grid">
-							{avatars.map((avatar) => (
-								<button
-									data-ui-sound
-									key={avatar.id}
-									type="button"
-									className={
-										avatar.id === selected
-											? "avatar-dialog__option avatar-dialog__option--selected"
-											: "avatar-dialog__option"
-									}
-									aria-pressed={avatar.id === selected}
-									onClick={() => {
-										setSelectedAvatar(avatar.id);
-										setDialogOpen(false);
-									}}
-								>
-									<img src={avatar.image} alt={avatar.name} />
-								</button>
-							))}
-							{hasLocked && (
-								<button
-									data-ui-sound
-									type="button"
-									className="avatar-dialog__option avatar-dialog__option--unlock"
-									onClick={() => navigate("/nagrade")}
-								>
-									<span aria-hidden="true">🔒</span>
-									Odkleni več
-								</button>
-							)}
-						</div>
-						<button
-							data-ui-sound
-							type="button"
-							className="avatar-dialog__close"
-							onClick={() => setDialogOpen(false)}
-							autoFocus
-						>
-							Zapri
-						</button>
-					</div>
-				</div>
-			)}
-		</section>
+		</main>
 	);
 }
-
 export default EditProfile;

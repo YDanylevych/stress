@@ -1,27 +1,87 @@
-import { useState, type MouseEvent } from "react";
-import { NavLink, useMatch, useNavigate } from "react-router";
-import { getAvatar } from "../../data/avatars";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { NavLink, useLocation, useMatch, useNavigate } from "react-router";
 import { useProgress } from "../../hooks/useProgress";
 import "./Navbar.css";
+import stressSigil from "../../assets/stress-sigil.svg";
 
 const LINKS = [
-	{ to: "/", label: "Učna pot" },
-	{ to: "/branje", label: "Branje" },
-	{ to: "/napake", label: "Napake" },
-	{ to: "/nagrade", label: "Nagrade" },
-];
+	{ to: "/", label: "Pregled", icon: "overview" },
+	{ to: "/lekcije", label: "Lekcije", icon: "lessons" },
+	{ to: "/branje", label: "Branje", icon: "reading" },
+	{ to: "/napake", label: "Moje napake", icon: "review" },
+	{ to: "/napredek", label: "Moj napredek", icon: "progress" },
+] as const;
+
+function NavigationIcon({ name }: { name: string }) {
+	const paths: Record<string, string> = {
+		overview: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+		lessons:
+			"M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3V3z M4 17h16 M8 7h8 M8 11h6",
+		reading:
+			"M12 5v16 M12 5C8 2 4 3 2 4v15c3-1 6-1 10 2 4-3 7-3 10-2V4c-2-1-6-2-10 1z",
+		review: "M4 7a9 9 0 1 1-1 8 M4 2v5h5 M12 7v5l3 2",
+		progress: "M4 3v18h17 M8 16v-4 M13 16V8 M18 16V5",
+	};
+	return (
+		<svg
+			width="20"
+			height="20"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="1.6"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			aria-hidden="true"
+		>
+			<path d={paths[name] ?? paths.overview} />
+		</svg>
+	);
+}
 
 function Navbar() {
 	const navigate = useNavigate();
+	const { pathname } = useLocation();
 	const { user } = useProgress();
 	const inLessonGame = useMatch("/lekcija/:lessonId/igra/*") !== null;
 	const inReview = useMatch("/napake/ponovi") !== null;
-	const inGame = inLessonGame || inReview;
-	// Kam želi uporabnik, dokler ne potrdi odhoda iz igre
 	const [pendingPath, setPendingPath] = useState<string | null>(null);
+	const dialog = useRef<HTMLDialogElement>(null);
+	const previousFocus = useRef<HTMLElement | null>(null);
+	const initials =
+		`${user?.firstName?.[0] ?? ""}${user?.lastName?.[0] ?? ""}` ||
+		user?.displayName.slice(0, 2) ||
+		"ST";
+	const section = pathname.startsWith("/lekcija/")
+		? "Lekcije"
+		: (LINKS.find((link) =>
+				link.to === "/"
+					? pathname === "/"
+					: pathname.startsWith(link.to),
+			)?.label ??
+			(pathname.startsWith("/profil") ? "Moj profil" : "Nagrade"));
 
-	function handleClick(event: MouseEvent, to: string) {
-		if (!inGame) return;
+	useEffect(() => {
+		if (pendingPath !== null) {
+			previousFocus.current =
+				document.activeElement as HTMLElement | null;
+			dialog.current?.showModal();
+		} else if (dialog.current?.open) {
+			dialog.current.close();
+			previousFocus.current?.focus();
+		}
+	}, [pendingPath]);
+
+	function handleClick(event: MouseEvent<HTMLAnchorElement>, to: string) {
+		if (
+			event.metaKey ||
+			event.ctrlKey ||
+			event.shiftKey ||
+			event.altKey ||
+			event.button !== 0 ||
+			(!inLessonGame && !inReview)
+		)
+			return;
 		event.preventDefault();
 		setPendingPath(to);
 	}
@@ -32,72 +92,107 @@ function Navbar() {
 	}
 
 	return (
-		<header className="navbar">
-			<span className="navbar__brand">Stress</span>
-			<nav className="navbar__links">
-				{LINKS.map((link) => (
-					<NavLink
-						key={link.to}
-						to={link.to}
-						// end: aktivna samo na "/", ne na vseh podstraneh
-						end={link.to === "/"}
-						className="navbar__link"
-						data-ui-sound
-						onClick={(event) => handleClick(event, link.to)}
-					>
-						{link.label}
-					</NavLink>
-				))}
-			</nav>
-			{user && (
+		<>
+			<aside className="student-sidebar">
 				<NavLink
-					to="/profil"
-					className="navbar__avatar"
-					data-ui-sound
-					aria-label="Moj profil"
-					title="Moj profil"
-					onClick={(event) => handleClick(event, "/profil")}
+					to="/"
+					className="student-brand"
+					aria-label="Stress · pregled"
+					onClick={(event) => handleClick(event, "/")}
 				>
-					{/* Okvir je na ovoju, img ne podpira ::before/::after */}
-					<span
-						className={`navbar__avatar-frame frame--${user.activeFrame}`}
-					>
-						<img src={getAvatar(user.avatar).image} alt="" />
+					<span className="student-brand__mark" aria-hidden="true">
+						<img src={stressSigil} alt="" width={42} height={42} />
+					</span>
+					<span>
+						stress
+						<span className="student-brand__subtitle">
+							ENGLISH, EVERY DAY
+						</span>
 					</span>
 				</NavLink>
-			)}
-
-			{pendingPath !== null && (
-				<div className="leave-dialog__backdrop">
-					<div
-						className="leave-dialog"
-						role="alertdialog"
-						aria-modal="true"
-						aria-labelledby="leave-title"
-					>
-						<h2 id="leave-title">Res želiš zapustiti igro?</h2>
-						<p>Tvoj napredek v tej igri se ne bo shranil</p>
-						<div className="leave-dialog__actions">
-							<button
-								className="leave-dialog__stay"
-								data-ui-sound
-								onClick={() => setPendingPath(null)}
-								autoFocus
-							>
-								Ostani
-							</button>
-							<button
-								className="leave-dialog__leave"
-								data-ui-sound
-								onClick={leaveGame}
-							>
-								Zapusti
-							</button>
-						</div>
-					</div>
+				<p className="student-sidebar__label">Tvoj učni prostor</p>
+				<nav className="student-nav" aria-label="Glavna navigacija">
+					{LINKS.map((link) => (
+						<NavLink
+							key={link.to}
+							to={link.to}
+							end={link.to === "/"}
+							className={({ isActive }) =>
+								`student-nav__link${isActive || (link.to === "/lekcije" && pathname.startsWith("/lekcija/")) ? " active" : ""}`
+							}
+							onClick={(event) => handleClick(event, link.to)}
+						>
+							<NavigationIcon name={link.icon} />
+							{link.label}
+						</NavLink>
+					))}
+				</nav>
+				<div className="student-sidebar__note">
+					<span aria-hidden="true">EN / SL</span>
+					<p>
+						Manj ugibanja.
+						<br />
+						Več razumevanja.
+					</p>
 				</div>
-			)}
-		</header>
+				<NavLink
+					to="/profil"
+					className="student-account"
+					onClick={(event) => handleClick(event, "/profil")}
+				>
+					<span className="student-initials" aria-hidden="true">
+						{initials.toUpperCase()}
+					</span>
+					<span>
+						<strong>{user?.displayName ?? "Moj profil"}</strong>
+						<small>Račun in nastavitve</small>
+					</span>
+				</NavLink>
+			</aside>
+			<header className="student-topbar">
+				<p>
+					Učni prostor <span aria-hidden="true">/</span>{" "}
+					<strong>{section}</strong>
+				</p>
+				<span className="student-topbar__tag">
+					Angleščina za srednjo šolo
+				</span>
+				<NavLink
+					to="/profil"
+					className="student-topbar__profile"
+					aria-label="Moj profil"
+					onClick={(event) => handleClick(event, "/profil")}
+				>
+					<span className="student-initials" aria-hidden="true">
+						{initials.toUpperCase()}
+					</span>
+				</NavLink>
+			</header>
+			<dialog
+				ref={dialog}
+				className="leave-dialog"
+				aria-labelledby="leave-title"
+				onCancel={() => setPendingPath(null)}
+			>
+				<h2 id="leave-title">Želiš zapustiti vajo?</h2>
+				<p>
+					Nedokončani poskus se ne shrani. Že shranjeni rezultati
+					ostanejo.
+				</p>
+				<div className="leave-dialog__actions">
+					<button
+						className="primary-button"
+						onClick={() => setPendingPath(null)}
+						autoFocus
+					>
+						Nadaljuj vajo
+					</button>
+					<button className="secondary-button" onClick={leaveGame}>
+						Zapusti vajo
+					</button>
+				</div>
+			</dialog>
+		</>
 	);
 }
 

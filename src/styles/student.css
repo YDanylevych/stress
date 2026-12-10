@@ -1,0 +1,197 @@
+/* Skupni vizualni jezik za srednješolski učni prostor. */
+:root {
+	--bg: #f6f8f7;
+	--paper: #fff;
+	--ink: #152e34;
+	--muted: #61757b;
+	--line: #dfe7e4;
+	--sea: #146b55;
+	--sea-soft: #eaf3ef;
+	--leaf: #146b55;
+	--leaf-soft: #eaf3ef;
+	--sun: #8d5f16;
+	--sun-soft: #fbf3e5;
+	--berry: #a63e47;
+	--berry-soft: #fbeef0;
+	--student-ink: #152e34;
+	--student-muted: #61757b;
+	--student-accent: #146b55;
+	--student-soft: #eaf3ef;
+}
+* {
+	box-sizing: border-box;
+}
+body {
+	font-size: 16px;
+	line-height: 1.5;
+}
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+button {
+	cursor: pointer;
+}
+button:disabled {
+	cursor: not-allowed;
+}
+a {
+	color: var(--student-accent);
+	text-underline-offset: 3px;
+}
+:where(button, a, input, select, textarea):focus-visible {
+	outline: 3px solid #27886e;
+	outline-offset: 4px;
+}
+:where(h1, h2, h3) {
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+}
+.app-layout {
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+}
+.app-layout__content {
+	flex: 1;
+	margin-left: 234px;
+	padding: 38px 40px 48px;
+	min-width: 0;
+}
+.app-layout__content:focus {
+	outline: none;
+}
+.app-layout__content > * {
+	max-width: 1180px;
+	margin-left: auto;
+	margin-right: auto;
+}
+.app-layout__content > .auth-layout {
+	min-height: 65vh;
+}
+.student-page {
+	width: 100%;
+}
+.page-heading {
+	margin-bottom: 30px;
+}
+.page-heading h1 {
+	font-size: clamp(30px, 3vw, 40px);
+	margin: 8px 0 12px;
+	font-weight: 700;
+}
+.page-heading p {
+	max-width: 680px;
+	color: var(--student-muted);
+	margin: 0;
+	line-height: 1.6;
+}
+.eyebrow {
+	color: var(--student-accent);
+	text-transform: uppercase;
+	letter-spacing: 1.3px;
+	font-size: 12px;
+	font-weight: 700;
+}
+.primary-button,
+.secondary-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	padding: 11px 18px;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.5;
+	text-decoration: none;
+	min-height: 44px;
+}
+.primary-button {
+	background: var(--student-accent);
+	color: #fff;
+}
+.primary-button:hover:not(:disabled) {
+	background: #0e5745;
+}
+.secondary-button {
+	background: var(--paper);
+	color: var(--student-ink);
+	border-color: var(--line);
+}
+.secondary-button:hover:not(:disabled) {
+	background: var(--student-soft);
+}
+.primary-button:disabled,
+.secondary-button:disabled {
+	opacity: 0.6;
+}
+.skip-link {
+	position: fixed;
+	top: -80px;
+	left: 20px;
+	z-index: 100;
+	background: var(--student-ink);
+	color: #fff;
+	padding: 12px 20px;
+	border-radius: 8px;
+}
+.skip-link:focus {
+	top: 16px;
+}
+.app-layout > .footer {
+	margin-left: 234px;
+	padding: 20px 40px;
+	background: transparent;
+	color: var(--muted);
+	font-size: 12px;
+}
+.footer__about {
+	font-size: 12px;
+}
+.footer__credits {
+	font-size: 12px;
+}
+@media (max-width: 1100px) {
+	.app-layout__content {
+		padding: 30px 28px 40px;
+	}
+	.app-layout > .footer {
+		padding: 18px 28px;
+	}
+}
+@media (max-width: 900px) {
+	.app-layout__content,
+	.app-layout > .footer {
+		margin-left: 0;
+	}
+	.app-layout__content {
+		padding: 28px 24px 40px;
+	}
+	.app-layout > .footer {
+		padding: 18px 24px;
+	}
+}
+@media (max-width: 550px) {
+	.app-layout__content {
+		padding: 24px 20px 32px;
+	}
+	.app-layout > .footer {
+		padding: 18px 20px;
+	}
+	.page-heading {
+		margin-bottom: 24px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
+}

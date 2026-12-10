@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { getGameStars } from "../../game/scoring";
 import { useGameResultSave } from "../../hooks/useGameResultSave";
@@ -29,7 +29,47 @@ function GameResultSave({
 }: GameResultSaveProps) {
 	const navigate = useNavigate();
 	const { saveGame, recordMistakes } = useProgress();
+	const [mistakeStatus, setMistakeStatus] = useState<
+		"idle" | "saving" | "saved" | "error"
+	>("idle");
 	const mistakesRecorded = useRef(false);
+	const mistakesPending = useRef(false);
+	const mounted = useRef(true);
+	const [mistakeInputs] = useState(() =>
+		mistakeKind
+			? (mistakeItemIds ?? []).map((itemId) => ({
+					kind: mistakeKind,
+					itemId,
+					lessonId,
+					game: result.gameType,
+				}))
+			: [],
+	);
+	const saveMistakes = useCallback(async () => {
+		if (
+			!mistakeInputs.length ||
+			mistakesRecorded.current ||
+			mistakesPending.current
+		)
+			return;
+		mistakesPending.current = true;
+		setMistakeStatus("saving");
+		try {
+			await recordMistakes(mistakeInputs);
+			mistakesRecorded.current = true;
+			if (mounted.current) setMistakeStatus("saved");
+		} catch {
+			if (mounted.current) setMistakeStatus("error");
+		} finally {
+			mistakesPending.current = false;
+		}
+	}, [mistakeInputs, recordMistakes]);
+	useEffect(() => {
+		mounted.current = true;
+		return () => {
+			mounted.current = false;
+		};
+	}, []);
 	const { status, savedResult, save, retry } = useGameResultSave(
 		result,
 		(attempt, attemptId) => saveGame(lessonId, attempt, attemptId),
@@ -39,28 +79,16 @@ function GameResultSave({
 		void save();
 	}, [save]);
 
-	// Napake shranimo enkrat na konec igre; neuspeh ne vpliva na rezultat igre
+	// The existing service writes the mistake list as one atomic batch.
+	// Retry only after failure; successful batches are not submitted again.
 	useEffect(() => {
-		if (mistakesRecorded.current || !mistakeKind || !mistakeItemIds?.length)
-			return;
-		mistakesRecorded.current = true;
-		recordMistakes(
-			mistakeItemIds.map((itemId) => ({
-				kind: mistakeKind,
-				itemId,
-				lessonId,
-				game: result.gameType,
-			})),
-		).catch((error: unknown) => {
-			console.warn("Napak ni bilo mogoče shraniti.", error);
-		});
-	}, [
-		mistakeKind,
-		mistakeItemIds,
-		lessonId,
-		result.gameType,
-		recordMistakes,
-	]);
+		void Promise.resolve().then(saveMistakes);
+	}, [saveMistakes]);
+	const pending =
+		status === "idle" ||
+		status === "saving" ||
+		(mistakeInputs.length > 0 &&
+			(mistakeStatus === "idle" || mistakeStatus === "saving"));
 
 	return (
 		<main className={`game-screen ${className}`}>
@@ -75,6 +103,7 @@ function GameResultSave({
 						? result.totalItems + result.memoryMismatches
 						: undefined
 				}
+				actionsDisabled={pending}
 				onReplay={onReplay}
 				onBack={() => navigate(`/lekcija/${lessonId}`)}
 			/>
@@ -83,10 +112,32 @@ function GameResultSave({
 					Shranjevanje rezultata…
 				</p>
 			)}
+			{mistakeStatus === "saving" && (
+				<p className="game-save-status" role="status">
+					Shranjevanje napak za osebno ponavljanje…
+				</p>
+			)}
+			{mistakeStatus === "error" && (
+				<div className="game-save-error">
+					<p role="alert">
+						Napak ni bilo mogoče dodati v osebni pregled. Rezultat
+						vaje se shranjuje ločeno.
+					</p>
+					<button
+						type="button"
+						className="game-retry"
+						onClick={() => void saveMistakes()}
+					>
+						Ponovi shranjevanje napak
+					</button>
+				</div>
+			)}
 			{status === "error" && (
 				<div className="game-save-error">
 					<p className="auth-error" role="alert">
-						Rezultata ni bilo mogoče shraniti.
+						Rezultata ni bilo mogoče shraniti. Pred odhodom poskusi
+						znova; sicer rezultat te vaje morda ne bo upoštevan v
+						napredku.
 					</p>
 					<button
 						type="button"
