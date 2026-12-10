@@ -156,6 +156,11 @@ function FillRound({ lesson, onReplay }: FillRoundProps) {
 			)}
 
 			<div className="game-feedback">
+				{picked !== null && question.explanationSl && (
+					<p className="fill__explanation">
+						{question.explanationSl}
+					</p>
+				)}
 				{picked !== null && (
 					<button className="game-action" onClick={handleNext}>
 						Naprej

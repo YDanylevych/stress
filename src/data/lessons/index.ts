@@ -1,4 +1,5 @@
 import type { Lesson } from "../../models/lesson";
+import { secondaryLessons } from "../secondary";
 
 import { coloursLesson } from "./colours";
 import { numbersLesson } from "./numbers";
@@ -13,7 +14,7 @@ import { mealTimesLesson } from "./meal-times";
 import { wildAnimalsLesson } from "./wild-animals";
 import { monthsAndFestivalsLesson } from "./months-and-festivals";
 
-const allLessons: Lesson[] = [
+export const legacyLessons: Lesson[] = [
 	coloursLesson,
 	numbersLesson,
 	schoolThingsLesson,
@@ -30,10 +31,13 @@ const allLessons: Lesson[] = [
 
 // Vrstni red določata level in order, ne vrstni red v zgornjem seznamu.
 // Vse strani (zemljevid, številka lekcije …) uporabljajo ta razvrščeni seznam.
-export const lessons: Lesson[] = [...allLessons].sort(
+export const lessons: Lesson[] = [...secondaryLessons].sort(
 	(a, b) => a.level - b.level || a.order - b.order,
 );
 
+// Keep historical IDs available for saved progress, old links and mistake review.
+export const allLessons: Lesson[] = [...lessons, ...legacyLessons];
+
 export const lessonsById = new Map<string, Lesson>(
-	lessons.map((lesson) => [lesson.id, lesson]),
+	allLessons.map((lesson) => [lesson.id, lesson]),
 );

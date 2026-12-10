@@ -14,7 +14,9 @@
 		"build": "tsc -b && vite build",
 		"format": "prettier --write .",
 		"check": "prettier --check . && eslint . --max-warnings 0 && npm run build",
-		"test": "vitest run"
+		"test": "vitest run",
+		"audio:secondary": "node scripts/generate-secondary-audio.mjs",
+		"audio:secondary:check": "node scripts/generate-secondary-audio.mjs --check"
 	},
 	"dependencies": {
 		"firebase": "^13.0.0",

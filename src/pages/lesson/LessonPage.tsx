@@ -70,19 +70,25 @@ function LessonPage({ lesson, number, progress }: LessonPageProps) {
 
 	// Čim manj vrst, kartice pa enakomerno razdelimo (8 → 4 + 4, 10 → 5 + 5)
 	const rows = Math.ceil(words.length / MAX_COLUMNS);
-	const columns = Math.max(1, Math.ceil(words.length / rows));
+	const columns = lesson.cefr
+		? 2
+		: Math.max(1, Math.ceil(words.length / rows));
 
 	return (
 		<main className="lesson">
 			<header className="lesson__head">
-				<img src={lesson.icon} alt="" width={64} height={64} />
+				{lesson.icon && (
+					<img src={lesson.icon} alt="" width={64} height={64} />
+				)}
 				<div>
 					<p className="lesson__eyebrow">
-						Nivo {lesson.level} · Lekcija {number}
+						{lesson.cefr ?? `Nivo ${lesson.level}`} · Lekcija{" "}
+						{number}
 					</p>
 					<h1 className="lesson__title">Lekcija: {lesson.title}</h1>
 					<p className="lesson__subtitle">
-						{lesson.titleSl} · preglej besede, nato reši vaje
+						{lesson.descriptionSl ??
+							`${lesson.titleSl} · preglej besede, nato reši vaje`}
 					</p>
 				</div>
 			</header>
@@ -104,6 +110,16 @@ function LessonPage({ lesson, number, progress }: LessonPageProps) {
 						)}
 						<span className="word-card__en">{word.en}</span>
 						<span className="word-card__sl">{word.sl}</span>
+						{word.definitionEn && (
+							<p className="word-card__definition" lang="en">
+								{word.definitionEn}
+							</p>
+						)}
+						{word.exampleEn && (
+							<p className="word-card__example" lang="en">
+								{word.exampleEn}
+							</p>
+						)}
 						<button
 							className={
 								playingWordId === word.id
@@ -196,7 +212,11 @@ function LessonPage({ lesson, number, progress }: LessonPageProps) {
 							</span>
 							<h3 className="game-card__title">{game.title}</h3>
 							<p className="game-card__description">
-								{game.description}
+								{lesson.cefr && game.id === "listening"
+									? "Poslušaj stavek in izberi angleško razlago izraza."
+									: lesson.cefr && game.id === "memory"
+										? "Poveži angleški izraz z njegovo razlago."
+										: game.description}
 							</p>
 							<div className="game-card__meta">
 								<span

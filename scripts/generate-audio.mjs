@@ -17,7 +17,15 @@ const manifestFile = path.join(projectRoot, "scripts/audio-manifest.json");
 const sourceImports = registerHooks({
 	resolve(specifier, context, nextResolve) {
 		if (specifier.startsWith(".") && !path.extname(specifier)) {
-			return nextResolve(`${specifier}.ts`, context);
+			const candidate = fileURLToPath(
+				new URL(specifier, context.parentURL),
+			);
+			return nextResolve(
+				existsSync(`${candidate}.ts`)
+					? `${specifier}.ts`
+					: `${specifier}/index.ts`,
+				context,
+			);
 		}
 		return nextResolve(specifier, context);
 	},
@@ -25,13 +33,15 @@ const sourceImports = registerHooks({
 let words, lessons;
 try {
 	({ words } = await import("../src/data/words.ts"));
-	({ lessons } = await import("../src/data/lessons/index.ts"));
+	({ legacyLessons: lessons } = await import("../src/data/lessons/index.ts"));
 } finally {
 	sourceImports.deregister();
 }
 
 const recordings = [
-	...words.map((word) => ({ id: word.id, text: word.en })),
+	...words
+		.filter((word) => !word.definitionEn)
+		.map((word) => ({ id: word.id, text: word.en })),
 	...lessons.flatMap((lesson) =>
 		lesson.content.grammar.map((question) => ({
 			id: getGrammarAudioId(lesson.id, question.id),

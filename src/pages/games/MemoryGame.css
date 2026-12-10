@@ -135,3 +135,62 @@
 		font-size: clamp(16px, 3vw, 22px);
 	}
 }
+
+.memory__board--definitions {
+	max-width: 860px;
+}
+.memory__board--definitions .memory__card {
+	aspect-ratio: auto;
+}
+.memory__board--definitions .memory__card-inner {
+	display: grid;
+	min-height: 170px;
+}
+.memory__board--definitions .memory__face {
+	position: relative;
+	inset: auto;
+	grid-area: 1 / 1;
+	padding: 18px 14px;
+}
+.memory__board--definitions .memory__back {
+	flex-direction: column;
+	gap: 9px;
+}
+.memory__card-type {
+	color: #6a8576;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+}
+.memory__definition {
+	min-width: 0;
+	color: var(--student-ink, #152e34);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.65;
+	text-align: left;
+	overflow-wrap: break-word;
+}
+.memory__board--definitions .memory__word {
+	font-size: 17px;
+	line-height: 1.4;
+}
+
+.memory__card-index {
+	font-size: 25px;
+	color: var(--paper);
+}
+.memory__card-type {
+	font-size: 12px;
+	color: inherit;
+}
+@media (max-width: 700px) {
+	.memory__board--definitions {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+@media (max-width: 480px) {
+	.memory__board--definitions {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}

@@ -135,3 +135,44 @@ describe("getLessonProgression", () => {
 		expect(getLessonAvailability(lessons, {}, "missing")).toBe("locked");
 	});
 });
+
+describe("independent secondary modules", () => {
+	it("allows every new module without A1 completions and keeps legacy locks", () => {
+		const modules = [
+			{ ...lesson("technology-b1", 1, 100), independent: true },
+			{ ...lesson("travel-b1", 1, 200), independent: true },
+			{ ...lesson("future-careers-b2", 2, 100), independent: true },
+			{ ...lesson("school-exams-b2", 2, 200), independent: true },
+		];
+		expect(
+			getLessonProgression(modules, {}).every(
+				(entry) => entry.status === "current",
+			),
+		).toBe(true);
+		expect(getLessonAvailability(modules, {}, "school-exams-b2")).toBe(
+			"current",
+		);
+		expect(
+			getLessonAvailability(
+				[lesson("a", 1, 100), lesson("b", 1, 200)],
+				{},
+				"b",
+			),
+		).toBe("locked");
+	});
+	it("uses new IDs so legacy results cannot complete B1 modules", () => {
+		const modules = [
+			{ ...lesson("technology-b1", 1, 100), independent: true },
+		];
+		expect(
+			getLessonAvailability(modules, { colours: done }, "technology-b1"),
+		).toBe("current");
+		expect(
+			getLessonAvailability(
+				modules,
+				{ "technology-b1": done },
+				"technology-b1",
+			),
+		).toBe("done");
+	});
+});

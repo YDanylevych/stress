@@ -18,7 +18,7 @@ import Footer from "./components/footer/Footer";
 import AuthPage, { type AuthFormValues } from "./pages/auth/AuthPage";
 import "./pages/auth/AuthPage.css";
 import Roadmap from "./pages/home/Roadmap";
-import { lessons } from "./data";
+import { lessons, legacyLessons, lessonsById } from "./data";
 import { DEFAULT_THEME, getShopItem } from "./data/shop";
 import { ProgressProvider } from "./progress/ProgressProvider";
 import { useProgress } from "./hooks/useProgress";
@@ -100,6 +100,28 @@ function AuthenticatedRoutes({ authUser }: { authUser: AuthUser }) {
 					element={
 						<Roadmap
 							lessons={lessons}
+							progress={user?.lessonProgress ?? {}}
+							displayName={user?.displayName}
+							onSelectLesson={(id) => navigate(`/lekcija/${id}`)}
+						/>
+					}
+				/>
+				<Route
+					path="/lekcije"
+					element={
+						<Roadmap
+							lessons={lessons}
+							progress={user?.lessonProgress ?? {}}
+							displayName={user?.displayName}
+							onSelectLesson={(id) => navigate(`/lekcija/${id}`)}
+						/>
+					}
+				/>
+				<Route
+					path="/lekcije/osnove"
+					element={
+						<Roadmap
+							lessons={legacyLessons}
 							progress={user?.lessonProgress ?? {}}
 							displayName={user?.displayName}
 							onSelectLesson={(id) => navigate(`/lekcija/${id}`)}
@@ -229,25 +251,27 @@ function AppLayout() {
 function LessonRoute() {
 	const { lessonId } = useParams();
 	const { user } = useProgress();
-	const index = lessons.findIndex((lesson) => lesson.id === lessonId);
+	const lesson = lessonId ? lessonsById.get(lessonId) : undefined;
+	const course = lesson?.cefr ? lessons : legacyLessons;
+	const index = course.findIndex((entry) => entry.id === lessonId);
 
-	if (index === -1) {
+	if (!lesson || index === -1) {
 		return <Navigate to="/" replace />;
 	}
 
 	return (
 		<LessonPage
 			key={lessonId}
-			lesson={lessons[index]}
+			lesson={lesson}
 			number={index + 1}
-			progress={user?.lessonProgress[lessons[index].id]}
+			progress={user?.lessonProgress[lesson.id]}
 		/>
 	);
 }
 
 function GameRoute() {
 	const { lessonId, gameId } = useParams();
-	const lesson = lessons.find((lesson) => lesson.id === lessonId);
+	const lesson = lessonId ? lessonsById.get(lessonId) : undefined;
 
 	if (!lesson) {
 		return <Navigate to="/" replace />;

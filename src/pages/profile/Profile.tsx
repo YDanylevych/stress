@@ -45,8 +45,18 @@ function Profile({ user, onEdit }: ProfileProps) {
 		</>
 	);
 
-	const completed = getCompletedCount(user);
-	const stars = getTotalStars(user);
+	const courseUser = {
+		...user,
+		lessonProgress: Object.fromEntries(
+			lessons.flatMap((lesson) =>
+				user.lessonProgress[lesson.id]
+					? [[lesson.id, user.lessonProgress[lesson.id]]]
+					: [],
+			),
+		),
+	};
+	const completed = getCompletedCount(courseUser);
+	const stars = getTotalStars(courseUser);
 	const percent =
 		lessons.length === 0
 			? 0

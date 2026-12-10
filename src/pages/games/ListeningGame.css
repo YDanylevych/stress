@@ -163,3 +163,48 @@
 		animation: none;
 	}
 }
+
+/* Sentence comprehension choices for modules without picture cards. */
+.listening__instruction {
+	margin: 20px 0;
+	font-size: 16px;
+	line-height: 1.6;
+	text-align: center;
+}
+.listening__options--context .listening__option {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	min-height: 110px;
+	padding: 20px 34px 20px 18px;
+	text-align: left;
+}
+.listening__choice-letter {
+	flex: 0 0 26px;
+	font-size: 14px;
+	font-weight: 700;
+}
+.listening__definition {
+	font-size: 16px;
+	line-height: 1.65;
+	overflow-wrap: break-word;
+}
+.listening__option:disabled:not(.listening__option--correct):not(
+		.listening__option--wrong
+	) {
+	opacity: 0.6;
+}
+.listening__context-feedback {
+	margin: 16px 0;
+	line-height: 1.7;
+}
+.listening__context-feedback blockquote {
+	margin: 12px 0;
+	padding: 16px;
+	background: var(--sea-soft);
+}
+@media (max-width: 480px) {
+	.listening__options--context {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

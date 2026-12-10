@@ -1,0 +1,681 @@
+{
+	"engine": "macOS speech synthesis",
+	"voice": "Daniel",
+	"locale": "en-GB",
+	"wordsPerMinute": 165,
+	"encoding": "AAC, mono, 64 kbps",
+	"recordings": [
+		{
+			"id": "tech-b1-account",
+			"text": "account",
+			"file": "audio/secondary/tech-b1-account.m4a",
+			"inputHash": "5c49357572c2ec55ac8c8833926bcd8a1ea51184688225a84fe30e8ae1e9fe16",
+			"audioHash": "b920c8747ba55d0a68ac7ba0b1d49c47cb27f9bad1d0b6343e9983bf9af6b381"
+		},
+		{
+			"id": "tech-b1-privacy",
+			"text": "privacy",
+			"file": "audio/secondary/tech-b1-privacy.m4a",
+			"inputHash": "84e9ea189d57034289dad0b0250039799616b9e604cd8c15fa474c28291bde85",
+			"audioHash": "483ba61b384f22d67c17b06e95e990ac064f8d954d6154c9ea1049cd244cd9bd"
+		},
+		{
+			"id": "tech-b1-reliable",
+			"text": "reliable",
+			"file": "audio/secondary/tech-b1-reliable.m4a",
+			"inputHash": "5ce02536eaef54c8ed2b11ad84739837a43832ce7fe3a945d7ffce0668b3a5bb",
+			"audioHash": "cd7a674a82e512cbd5e384d417ddf974ece3f9ce5146c915c94170c0eeba2a79"
+		},
+		{
+			"id": "tech-b1-source",
+			"text": "source",
+			"file": "audio/secondary/tech-b1-source.m4a",
+			"inputHash": "0b56ffa47791764a2623eb17e11899af89ea524e81e0e6c8ae7535a8c6de4819",
+			"audioHash": "96d8bd54fbda0e066650b761c239bdc8a41a7d44a8efb8d251c3c2b57766ce60"
+		},
+		{
+			"id": "tech-b1-permission",
+			"text": "permission",
+			"file": "audio/secondary/tech-b1-permission.m4a",
+			"inputHash": "0a72b9f764fb24d48e2d1a8fd28e551cf6695468db52b9fa15e5372e0e99d22a",
+			"audioHash": "faa93b0ec2a1c1e5ca648376842882f611b983b9466944958745792a28cdc8d7"
+		},
+		{
+			"id": "tech-b1-update",
+			"text": "update",
+			"file": "audio/secondary/tech-b1-update.m4a",
+			"inputHash": "b80b2d9ae5761f85a1c54c4b3ce2a12c2fbd7736595c6cf733261ac9fdb7d218",
+			"audioHash": "2f6c37fd2902347406cb2110907a57f2b609be8b2ef835e215c6689a0f8c13e9"
+		},
+		{
+			"id": "tech-b1-backup",
+			"text": "backup",
+			"file": "audio/secondary/tech-b1-backup.m4a",
+			"inputHash": "29a1929b86c2505881ff9d70e02d8c4fd26f5b7de65e23384cb3bb2ccfb6b47a",
+			"audioHash": "92d5d8965ecac7d80ccceba1327c9f6a3fcf5913bbcdaa76ad97c2c0015545a2"
+		},
+		{
+			"id": "tech-b1-digital-footprint",
+			"text": "digital footprint",
+			"file": "audio/secondary/tech-b1-digital-footprint.m4a",
+			"inputHash": "587b0592ed6d9f9a3171c2ddd0161347b295daf9ce5fbd58476b69d9495941e8",
+			"audioHash": "75eb3b08aafc179d46a9c674f40d2b35f219031b19af195e9003dff529a10586"
+		},
+		{
+			"id": "travel-b1-accommodation",
+			"text": "accommodation",
+			"file": "audio/secondary/travel-b1-accommodation.m4a",
+			"inputHash": "ade8cca2162736229b575b834c660d8261577b7f7b83b1bc1c711cdd00913e25",
+			"audioHash": "144dc60b5e784e08167e0033384c9d7e51df6fd8cd48f920d9efaf7fe379b3bc"
+		},
+		{
+			"id": "travel-b1-destination",
+			"text": "destination",
+			"file": "audio/secondary/travel-b1-destination.m4a",
+			"inputHash": "7f70600f373647a56a62a4abfeb45b80bdac4c3a5cc8323908c30fd999ccc9bb",
+			"audioHash": "cf2ad3f384076689ed9bb12409c70cc78704700dbbc2f3fd2caac842ecf5bf73"
+		},
+		{
+			"id": "travel-b1-reservation",
+			"text": "reservation",
+			"file": "audio/secondary/travel-b1-reservation.m4a",
+			"inputHash": "1534a31132610e89cc049aaf3f18929a0cb1de1ea8f425e4f821fd590a0e70fc",
+			"audioHash": "e86f0e9a1705969431a8a85028b00983309d1bd6d944f2164e99b0c6cbecb4ca"
+		},
+		{
+			"id": "travel-b1-departure",
+			"text": "departure",
+			"file": "audio/secondary/travel-b1-departure.m4a",
+			"inputHash": "cf9a222859e309beda6a3cc2242121814dc29f5e840170eabff10b44e9f96ad7",
+			"audioHash": "d6b1d05cec41098ec42d559e1c31419a1b0c232a942b3c800ccd189c409bd976"
+		},
+		{
+			"id": "travel-b1-delay",
+			"text": "delay",
+			"file": "audio/secondary/travel-b1-delay.m4a",
+			"inputHash": "62ba3e97ddb5977cb62b7acef5f1f3dae04784a2cd6f168beefbb8371c795479",
+			"audioHash": "03358276722b254087d504e016be53dbc8ae1dad0cacd0411e1def5665260459"
+		},
+		{
+			"id": "travel-b1-local-customs",
+			"text": "local customs",
+			"file": "audio/secondary/travel-b1-local-customs.m4a",
+			"inputHash": "314811a9e1a5d4b23fc895ae95267d3aafd1198347e1d83e47d6ac81c5fec806",
+			"audioHash": "d58c11e5baf3494a9467198d97421f902dc0502d11e25034230909087166eb2b"
+		},
+		{
+			"id": "travel-b1-budget",
+			"text": "budget",
+			"file": "audio/secondary/travel-b1-budget.m4a",
+			"inputHash": "4ee1f485dd2a9897830964f0654d7ecaf4914b048b4e030b95ab3644ebded503",
+			"audioHash": "c6ea3d156a48b007fc7de8275d3847bc80f2b1a8894e13d538955bba9199387a"
+		},
+		{
+			"id": "travel-b1-public-transport",
+			"text": "public transport",
+			"file": "audio/secondary/travel-b1-public-transport.m4a",
+			"inputHash": "25c84eb71a4b1da783daadc96632e565682c8015d69d1a148c8ee968d6473705",
+			"audioHash": "42fca82f654c7d553ecb9de89f6c1ffdb731ffffd1067f349efd1840ab83c6bc"
+		},
+		{
+			"id": "career-b2-transferable-skills",
+			"text": "transferable skills",
+			"file": "audio/secondary/career-b2-transferable-skills.m4a",
+			"inputHash": "633cd714852104ce4de96260ee94bc593a2b1b36621f40a411da8cc78461eaa3",
+			"audioHash": "ad8aee85c81801360a23dac283e5bb602a4aea5ad60a389de608a3c8374be7b0"
+		},
+		{
+			"id": "career-b2-qualification",
+			"text": "qualification",
+			"file": "audio/secondary/career-b2-qualification.m4a",
+			"inputHash": "0c26adce13588a182db95a52c3a84ce92ff4cb2426643f43cf7fc726099a4d5c",
+			"audioHash": "ef62646717f9e4a33d1bcb9e1b31fb5b55cdcbdf5003aaf507539dcda6144733"
+		},
+		{
+			"id": "career-b2-application",
+			"text": "application",
+			"file": "audio/secondary/career-b2-application.m4a",
+			"inputHash": "32a14233cc12e51a0fabf27f41793d7fbb88fe4f02f5d41f9b2958791439dfed",
+			"audioHash": "440ebba1f83a363866e0b518d237b38f5b4dacff9614224938a4c8cccfc1a402"
+		},
+		{
+			"id": "career-b2-internship",
+			"text": "internship",
+			"file": "audio/secondary/career-b2-internship.m4a",
+			"inputHash": "d471093347ce0dd2511288fbbaf8a903b92543f9f9deffdde33233af54cc843c",
+			"audioHash": "3f0305ea9b5f9205b5db4ddd98f5f731ff5e99968a0b7ca096275035a69ac06a"
+		},
+		{
+			"id": "career-b2-responsibility",
+			"text": "responsibility",
+			"file": "audio/secondary/career-b2-responsibility.m4a",
+			"inputHash": "f0f13f161da283c603d1408838da1cc0a20fe172f1eaccff179c0c81c879eddc",
+			"audioHash": "5b58393877b74e117ef683726d821c5458aa80dc40a3aaf885fb263e1df1a9f4"
+		},
+		{
+			"id": "career-b2-initiative",
+			"text": "initiative",
+			"file": "audio/secondary/career-b2-initiative.m4a",
+			"inputHash": "484f3cd8639d8648c9057a726aa5f3101b45725f3b1044800e5542e03e8cfcdf",
+			"audioHash": "2d510d0bb490a4cc8024ee6435cf9c2ada52f5401441d9e06ff96f42d4aa88ef"
+		},
+		{
+			"id": "career-b2-feedback",
+			"text": "feedback",
+			"file": "audio/secondary/career-b2-feedback.m4a",
+			"inputHash": "1da25f5823766bd76c3666237456a03e9b6ccbce44c7736357be1ab95f2f1097",
+			"audioHash": "746e0bd456fa2c15a9c34dacb34f8fa33232975fc021864e0af584b39daccee6"
+		},
+		{
+			"id": "career-b2-career-prospects",
+			"text": "career prospects",
+			"file": "audio/secondary/career-b2-career-prospects.m4a",
+			"inputHash": "f4004a313082e22f68b530cc8cd768f76d10672256ab8126cadf00731e77ff85",
+			"audioHash": "c5b2a9dd24ea3b62ab5a0b13388d11a9c084506dfa4cbcd34c4cd8104f8c6905"
+		},
+		{
+			"id": "exams-b2-revision",
+			"text": "revision",
+			"file": "audio/secondary/exams-b2-revision.m4a",
+			"inputHash": "5f7d244058c510426d9f037d61a29595f81de6fc28655413338280657ce07754",
+			"audioHash": "03c2c91a5a464c5cd6f3f0a24da741f0b97a3bef35f16ef8e76aa8b9e35e2b95"
+		},
+		{
+			"id": "exams-b2-distraction",
+			"text": "distraction",
+			"file": "audio/secondary/exams-b2-distraction.m4a",
+			"inputHash": "6e6c237fe07ca98037520428543fd4bdf4de17d25ee3847ce5de437bbeabc6f6",
+			"audioHash": "3d84d62bb8a6a051f7796059d8d0c33ea1fb60e7092baf64b12f96ee51006513"
+		},
+		{
+			"id": "exams-b2-priority",
+			"text": "priority",
+			"file": "audio/secondary/exams-b2-priority.m4a",
+			"inputHash": "907859f28d775ca7ca099df7e0f1b906d9a4fd11529d09e56695a575a9c4911a",
+			"audioHash": "65c439536742061c03bf28c94daff8a2e72bb6533f23efbf84450553ae0e19b2"
+		},
+		{
+			"id": "exams-b2-concentration",
+			"text": "concentration",
+			"file": "audio/secondary/exams-b2-concentration.m4a",
+			"inputHash": "309fa896f2c49f37b62ba121fe14aaebc02eda60f46732e6815b2df95beff3a6",
+			"audioHash": "9e7093bd174694c5a69e03d1e02db51a84a300e97db881c8fab5ca042bf77bae"
+		},
+		{
+			"id": "exams-b2-assessment",
+			"text": "assessment",
+			"file": "audio/secondary/exams-b2-assessment.m4a",
+			"inputHash": "cea30d33742aac19ed7984e1c0f17c21ecb7166fade2be71a4e0912751bb8aa0",
+			"audioHash": "28b126a04991344337847c8c29727a70d32149bb62fd2454cc91b5d0c11c8d80"
+		},
+		{
+			"id": "exams-b2-deadline",
+			"text": "deadline",
+			"file": "audio/secondary/exams-b2-deadline.m4a",
+			"inputHash": "2de7c477cb1669e2332f602ac31891338936a3f4afe02970017964f0c0f551fd",
+			"audioHash": "77fd7fb9a5cdea1da02f2aca56de765b91828f5140660306138d2501739d9a80"
+		},
+		{
+			"id": "exams-b2-confidence",
+			"text": "confidence",
+			"file": "audio/secondary/exams-b2-confidence.m4a",
+			"inputHash": "b3ba568bda0f1347e1339b680e839a5d9f3592d737db0f2eae40e8f29ff408ec",
+			"audioHash": "ccb3b511d3f57b4ba508cbdb67fae3ef4ec673a355a2f263b2ba9bb394a29ac8"
+		},
+		{
+			"id": "exams-b2-study-strategy",
+			"text": "study strategy",
+			"file": "audio/secondary/exams-b2-study-strategy.m4a",
+			"inputHash": "4e6e68bb4f07ba3d4b3a0c806c7a90f167265ba90ad1d334e3d4a317416fb5f5",
+			"audioHash": "0896f13a18c9fa3c8df0aa61c5ff6098ae49a60d4b686a73d4655acb4b493db0"
+		},
+		{
+			"id": "context/tech-b1-account",
+			"text": "You need an account to use the online library.",
+			"file": "audio/secondary/context/tech-b1-account.m4a",
+			"inputHash": "7a3ee58b352e9051e2bd33eca3445716cf6674ebdc624d30212ab55acc80c325",
+			"audioHash": "a2832c68e0e924e56f145fec88ef6794efbfe71c5b4ed7b68ae29eb028bf2cad"
+		},
+		{
+			"id": "context/tech-b1-privacy",
+			"text": "Sharing your home address in a public post can affect your privacy.",
+			"file": "audio/secondary/context/tech-b1-privacy.m4a",
+			"inputHash": "a64e5b35f7124b95ec0578df94835673268a4aee39afe865ea109525b186007e",
+			"audioHash": "7d80bb10a931996d465f00e7a483dfa3d0efcea638a1311ed9c101ba2f04cb44"
+		},
+		{
+			"id": "context/tech-b1-reliable",
+			"text": "The school website is reliable because teachers check its information.",
+			"file": "audio/secondary/context/tech-b1-reliable.m4a",
+			"inputHash": "d96394cff8441cd2b3cc77be6cfe1fe69c1b37d93af5b92d125ff7e9747638fc",
+			"audioHash": "6e6faa4fdac74bf86d8222596f24782f0e02f506b5283f9034bcfcc35671cc1e"
+		},
+		{
+			"id": "context/tech-b1-source",
+			"text": "Before sharing the story, find its original source.",
+			"file": "audio/secondary/context/tech-b1-source.m4a",
+			"inputHash": "e1baa570fdce259edbb64ac815b52001ec1cfbbda99174a431dd49bc3d0c5ea5",
+			"audioHash": "8e6f1a8333ad6d1b27198c621baadc5394f5b415fee2a75d4df8cd560fa04866"
+		},
+		{
+			"id": "context/tech-b1-permission",
+			"text": "The app asks for permission to use your camera.",
+			"file": "audio/secondary/context/tech-b1-permission.m4a",
+			"inputHash": "e3b206e9a28cba9673b797786ec211d4693ea39a5baf23fc8621cf59c658db83",
+			"audioHash": "a16911cb2cf25461e3f59f5e131975e6a690350a38987f3d8643615b80ec50a9"
+		},
+		{
+			"id": "context/tech-b1-update",
+			"text": "Install the update to fix the problem with your browser.",
+			"file": "audio/secondary/context/tech-b1-update.m4a",
+			"inputHash": "d6fc2083b83a1eba3ccbb997133e831164378ab12c2c1281b986771c4a8fae27",
+			"audioHash": "66b743001e8c56a8dea4f5515d8175d1c713b62667e9889865c8de51b99fc21c"
+		},
+		{
+			"id": "context/tech-b1-backup",
+			"text": "I restored my homework from a backup after my laptop stopped working.",
+			"file": "audio/secondary/context/tech-b1-backup.m4a",
+			"inputHash": "1dc2ce00888ae6f3948e0b457aa4364399484d139c489a54ccb80179491945b1",
+			"audioHash": "9bbdb703a1fe552c195671a0caa752ba839e3a4a185fbc9d628036da03d04730"
+		},
+		{
+			"id": "context/tech-b1-digital-footprint",
+			"text": "Your digital footprint can include comments you posted several years ago.",
+			"file": "audio/secondary/context/tech-b1-digital-footprint.m4a",
+			"inputHash": "c29c38019c72a276c9bc4ac8a24931bea742c77d4335600b3e4f8f80b64219bf",
+			"audioHash": "455bac81fb9cee1dbf54cfdd7f7abfd5bb7a9d4af05a60eecbb9507b507614f5"
+		},
+		{
+			"id": "context/travel-b1-accommodation",
+			"text": "Our accommodation was a small hostel in the city centre.",
+			"file": "audio/secondary/context/travel-b1-accommodation.m4a",
+			"inputHash": "8921da7a211f71f98579661ae0f569e25cbf5be13d631103cd2cc691f11bc5e4",
+			"audioHash": "fda10e115731ac93d7b834f156a819af0351d7c52efb827b5cf007ac8fb1bedf"
+		},
+		{
+			"id": "context/travel-b1-destination",
+			"text": "Our final destination is a coastal town in Italy.",
+			"file": "audio/secondary/context/travel-b1-destination.m4a",
+			"inputHash": "f6b1ea1eae693b9421471c6916f260f0c50ff33ded9707ebff05025483d6ff3c",
+			"audioHash": "e8af233891c17c4ebc182d9ec34d311691604915497a11419b8abfb5fa42b979"
+		},
+		{
+			"id": "context/travel-b1-reservation",
+			"text": "I showed the receptionist the reservation for our room.",
+			"file": "audio/secondary/context/travel-b1-reservation.m4a",
+			"inputHash": "70441fed1f308c973d5a5170b389b4b20ab7519d2c7a83ac2723c80335b8ee55",
+			"audioHash": "2b2355935d07347f438f91c04f65348e7595d177247ef7c5b1d2f868d5d4686c"
+		},
+		{
+			"id": "context/travel-b1-departure",
+			"text": "Please arrive at the airport two hours before departure.",
+			"file": "audio/secondary/context/travel-b1-departure.m4a",
+			"inputHash": "a55b734fac4c40c128f953355f46c634d8b3a4b8ed4a3a0f0ec1b351f4f0542a",
+			"audioHash": "5c6e235a2d7246a4ff8903a650f45029744531c14960a918e42c3ea4dd8916b7"
+		},
+		{
+			"id": "context/travel-b1-delay",
+			"text": "A signal problem caused a long delay on our train journey.",
+			"file": "audio/secondary/context/travel-b1-delay.m4a",
+			"inputHash": "d57b415dd827af240abe86b7673a090c6921577118da78c2ad8195707d83e07d",
+			"audioHash": "e52f0e8600f6e6804188056da70f51f8a1f25c36c9b8a107a09590cf05668609"
+		},
+		{
+			"id": "context/travel-b1-local-customs",
+			"text": "Our guide explained local customs before we visited the village.",
+			"file": "audio/secondary/context/travel-b1-local-customs.m4a",
+			"inputHash": "ea190f1f103fed86468d57db45ffad601c825cf4119245eed57cf3bb5b8fdf26",
+			"audioHash": "c548a701a3f59618ce13fd0f47076b526aff2ee9c6d8acdddc4a3d6583f2eb56"
+		},
+		{
+			"id": "context/travel-b1-budget",
+			"text": "We planned a daily budget of forty euros for food and activities.",
+			"file": "audio/secondary/context/travel-b1-budget.m4a",
+			"inputHash": "43a8bc429a1489154507ae394b9d8b47f7123c6ef84e33d2c95c01f4f238ca60",
+			"audioHash": "132923d2b3d1f8b1ea1bbbb6a6b32f346738683383eea32676e4da5385025ff1"
+		},
+		{
+			"id": "context/travel-b1-public-transport",
+			"text": "Using public transport lets us explore the city without a car.",
+			"file": "audio/secondary/context/travel-b1-public-transport.m4a",
+			"inputHash": "ed71df1603ab34353efc71f892cd167797f3c02f01e1d5b313d5035ce8e0feff",
+			"audioHash": "dc54ecfc8133fe5eadf9952bde564742696c469a652b92e885069665e31e262a"
+		},
+		{
+			"id": "context/career-b2-transferable-skills",
+			"text": "Communication and problem-solving are transferable skills used in many jobs.",
+			"file": "audio/secondary/context/career-b2-transferable-skills.m4a",
+			"inputHash": "6a8808422b0008a020145ed2b05d70de6e789ec07bd6124e1cd522e86f77be70",
+			"audioHash": "4783538dbdbc0a54630eb97f705dfae0ab858765089dcead4e258c23117f0451"
+		},
+		{
+			"id": "context/career-b2-qualification",
+			"text": "A teaching qualification shows that a person has completed professional training.",
+			"file": "audio/secondary/context/career-b2-qualification.m4a",
+			"inputHash": "c4102f253e6824becb279fa438afd9016c286f292eb73b7cb9312d2fe60313a3",
+			"audioHash": "dc7cac8e31cf4bdca758edceb7921d620ac4fd54686e5633f2708a3b11b5ccd0"
+		},
+		{
+			"id": "context/career-b2-application",
+			"text": "Submit your application through the company's website by Friday.",
+			"file": "audio/secondary/context/career-b2-application.m4a",
+			"inputHash": "9e74096a6470995ea6f8d7c278a3940b7dfd39fd19d41850c0cc340d57fcd2b0",
+			"audioHash": "539ac7b8a2dd32b02b714c84e3b5a136c80486772ab296f991592b64df2b6a8c"
+		},
+		{
+			"id": "context/career-b2-internship",
+			"text": "Her summer internship gave her a first experience of working in a laboratory.",
+			"file": "audio/secondary/context/career-b2-internship.m4a",
+			"inputHash": "2bfd93306b88721fb551d048f78d849be1fa8df372c7e51910dd21a9f2d69837",
+			"audioHash": "2d30b1ae78d48139e8c273424ec98332e0baa48db6b78eb588235af6a3234a06"
+		},
+		{
+			"id": "context/career-b2-responsibility",
+			"text": "Checking the equipment before each event is my responsibility.",
+			"file": "audio/secondary/context/career-b2-responsibility.m4a",
+			"inputHash": "ad1d6bc02511704e93df20257715d901db61854bea589874124315fe8534ed0c",
+			"audioHash": "a9fe93fb99bec7cf0eb0eed1532dd91ac5d70fc1c29424bf62809d7852183355"
+		},
+		{
+			"id": "context/career-b2-initiative",
+			"text": "He showed initiative when he offered to organise the workshop himself.",
+			"file": "audio/secondary/context/career-b2-initiative.m4a",
+			"inputHash": "79fd67afdbab283ada52829169b8938fe11dab8e42b8b12d6cb22750155d2c4f",
+			"audioHash": "249beb0c284e208a41e6d5ed4856e0c9d33239bfa365862542d6fdf3566bc052"
+		},
+		{
+			"id": "context/career-b2-feedback",
+			"text": "My supervisor gave me feedback on the strengths and weaknesses of my presentation.",
+			"file": "audio/secondary/context/career-b2-feedback.m4a",
+			"inputHash": "db6f4e4a1c141d5a24000fc24a07275842731a8eab5ca1befd3b199c76e47be1",
+			"audioHash": "2145e7b184564dac98f0851daa3776b102aaacf4f593d5e7acd2fb02d7cefb57"
+		},
+		{
+			"id": "context/career-b2-career-prospects",
+			"text": "The careers adviser discussed how different courses could affect my career prospects.",
+			"file": "audio/secondary/context/career-b2-career-prospects.m4a",
+			"inputHash": "a323968f9bb287379386d32de8313c732d5e017957db01989000acf82038b2a6",
+			"audioHash": "a9c521657188fda70a1badcddb44883746a04f9a01029f4040bffd15f1566b04"
+		},
+		{
+			"id": "context/exams-b2-revision",
+			"text": "I started my revision three weeks before the final examination.",
+			"file": "audio/secondary/context/exams-b2-revision.m4a",
+			"inputHash": "3a1e6cdfe4f8645b86be798d899b9bbf8eeeb682758ac48fe68b27460e78196d",
+			"audioHash": "0b0072baef5dbe6806611417b4efeeafe1fe1745385a8373fb4ac0f86af76e73"
+		},
+		{
+			"id": "context/exams-b2-distraction",
+			"text": "I put my phone in another room to remove a distraction while studying.",
+			"file": "audio/secondary/context/exams-b2-distraction.m4a",
+			"inputHash": "3d6ac07cd2c729d856e1296a32796f8c734eede33d5a4d572699f626008187a5",
+			"audioHash": "ecad94d926dcd1f059fe1c0378ee669e4a90c2f5c501f5166d96cb581da4dc5a"
+		},
+		{
+			"id": "context/exams-b2-priority",
+			"text": "My first priority tonight is finishing the essay that is due tomorrow.",
+			"file": "audio/secondary/context/exams-b2-priority.m4a",
+			"inputHash": "0e26b1f74a2727ba81b151bad34ba67200d1821cfbac5269c3ed59ebda6f06e3",
+			"audioHash": "67f81525fd4e466474d8d58adb4287291124c83d1952505011e721881568b884"
+		},
+		{
+			"id": "context/exams-b2-concentration",
+			"text": "The noise outside made it difficult to maintain my concentration.",
+			"file": "audio/secondary/context/exams-b2-concentration.m4a",
+			"inputHash": "3ae62da589e9ec82b47c476267deba543222563750bdf05a283ab527640a8fe6",
+			"audioHash": "b98b10b67c7a12348dd467ac15c8a1ca37206d4f3fd31a453fc42cd378962576"
+		},
+		{
+			"id": "context/exams-b2-assessment",
+			"text": "The final assessment includes a written task and a short interview.",
+			"file": "audio/secondary/context/exams-b2-assessment.m4a",
+			"inputHash": "ae927d9e34e90330664ffc9de94b4cdd5bb055f0bfeebefbb0b5f4e84a959855",
+			"audioHash": "ec2cdcd421c78d222a0ee8b48a03d4e0bfae7600de43f67ad66cfe592f18ed38"
+		},
+		{
+			"id": "context/exams-b2-deadline",
+			"text": "The deadline for submitting the project is Friday at two o'clock.",
+			"file": "audio/secondary/context/exams-b2-deadline.m4a",
+			"inputHash": "012bac139b81098b44737e860c06ae487c67c9aac9bd7326125a0f3dc776ba17",
+			"audioHash": "ac53f0da9c502700894c1a67e9e114766b535bcc68f513db938ce50b11280626"
+		},
+		{
+			"id": "context/exams-b2-confidence",
+			"text": "After practising her presentation, she had the confidence to speak without notes.",
+			"file": "audio/secondary/context/exams-b2-confidence.m4a",
+			"inputHash": "e63801cc631a157ff3194afef8a8358218619f6aa2f3f935680e528f950b3f15",
+			"audioHash": "a34815155670d10e4f8ef3b1e0316954e553430d66eb86a10f53b727cbb13901"
+		},
+		{
+			"id": "context/exams-b2-study-strategy",
+			"text": "Testing myself before opening the textbook is an important part of my study strategy.",
+			"file": "audio/secondary/context/exams-b2-study-strategy.m4a",
+			"inputHash": "49b76974d246ab05cb6757a957817a739af80794753936df7555cbd7df2fe2b6",
+			"audioHash": "8ed04b1d91b6ae2425800a7c38b7dc68a11818ddd50c449d0f8594090490f076"
+		},
+		{
+			"id": "grammar/technology-b1/tech-b1-grammar-1",
+			"text": "I changed my password yesterday after receiving a security warning.",
+			"file": "audio/secondary/grammar/technology-b1/tech-b1-grammar-1.m4a",
+			"inputHash": "86d3d31097d203ddb7d5b8614ae29aca3d66a1df275bb0023fb6067a9f36f33f",
+			"audioHash": "b560fd256a63c425e39ad8978da1fa2df22e15cdaed8ca12d6301baf519114ca"
+		},
+		{
+			"id": "grammar/technology-b1/tech-b1-grammar-2",
+			"text": "Have you ever checked the original source of a story before sharing it?",
+			"file": "audio/secondary/grammar/technology-b1/tech-b1-grammar-2.m4a",
+			"inputHash": "a9bbefe07117db83b87a50a389137fbadd353984f5fa17eb4929979413072d17",
+			"audioHash": "11a7611500d88c2a9ba675c9f8d2a3fbb0fa7a61cb8768f6f00d26e1d6acb69f"
+		},
+		{
+			"id": "grammar/technology-b1/tech-b1-grammar-3",
+			"text": "We have used this online library since September.",
+			"file": "audio/secondary/grammar/technology-b1/tech-b1-grammar-3.m4a",
+			"inputHash": "c4e4463c20d73ad64b0df26112a488e2f779292e07e2d9d2996d7546fdcead62",
+			"audioHash": "ee3b013bfcb38b172caf902baf1d988ea4a842324017887ee03f39c25fc0f9f4"
+		},
+		{
+			"id": "grammar/technology-b1/tech-b1-grammar-4",
+			"text": "I have kept a separate backup for three months.",
+			"file": "audio/secondary/grammar/technology-b1/tech-b1-grammar-4.m4a",
+			"inputHash": "29c2a1c5a02048761826a9cb2d2f009632abd54e6d0f0bf6faeecb89d6f20afa",
+			"audioHash": "c9cdb9cb4ebbc1d20a489e68ecfa90e008458b837943ce91213de5d212b380e8"
+		},
+		{
+			"id": "grammar/technology-b1/tech-b1-grammar-5",
+			"text": "If you install this update, the browser will work more reliably.",
+			"file": "audio/secondary/grammar/technology-b1/tech-b1-grammar-5.m4a",
+			"inputHash": "1a0ed067abe8c00536f6e13992f79d447c1e63412c83a3344b6e06a164f3baaf",
+			"audioHash": "a81ef52657f67bb0312fa3aef08562a15c3e8231752f623225aba2ad2059e12b"
+		},
+		{
+			"id": "grammar/technology-b1/tech-b1-grammar-6",
+			"text": "Your personal information is stored on a secure server.",
+			"file": "audio/secondary/grammar/technology-b1/tech-b1-grammar-6.m4a",
+			"inputHash": "9e92e11916f3bab90343a6caf0e1fd8b4e24c4810108a745d87e0652ba1ad3ee",
+			"audioHash": "26a2ba5db871cd3a3dc2f8ae231c450533c21bc7f275d9efef9c6c2f0861ec81"
+		},
+		{
+			"id": "grammar/technology-b1/tech-b1-grammar-7",
+			"text": "Sharing passwords is forbidden here, so you mustn't send yours to a classmate.",
+			"file": "audio/secondary/grammar/technology-b1/tech-b1-grammar-7.m4a",
+			"inputHash": "e1b47d65ffdc817f3188c37d997c645c732d3be43e4e3800119b31fa64e6bc0d",
+			"audioHash": "f3a40d0ae058091b067f85736af80cfa7bda8ecafef5c43cf79c620749773ffb"
+		},
+		{
+			"id": "grammar/technology-b1/tech-b1-grammar-8",
+			"text": "Choose a source which explains where its information comes from.",
+			"file": "audio/secondary/grammar/technology-b1/tech-b1-grammar-8.m4a",
+			"inputHash": "3eaf9fdb6cb3b6eee65490cc5a3e24a515c40d436c2378ac058ebd4e9e0cee3e",
+			"audioHash": "66c558854264af8f3833152946075c50fe0a75a8f88f2d358dde8a9b049ce38a"
+		},
+		{
+			"id": "grammar/travel-b1/travel-b1-grammar-1",
+			"text": "We have already decided that we are going to travel by train next summer.",
+			"file": "audio/secondary/grammar/travel-b1/travel-b1-grammar-1.m4a",
+			"inputHash": "2b3da76f5cc8e762ad91fbde3f83dd1b57d2583675a5ef14cff7ae04683b3adf",
+			"audioHash": "7b20687579973a504ca821b3fe9e2d83004bab89a4c522efa646fec5c3a2f677"
+		},
+		{
+			"id": "grammar/travel-b1/travel-b1-grammar-2",
+			"text": "The receptionist needs our booking number. I will find the email for her now.",
+			"file": "audio/secondary/grammar/travel-b1/travel-b1-grammar-2.m4a",
+			"inputHash": "4d6840d4d75ccf8b141c0c3858d603c38b8c7b3da96e9bca726401869a35cefc",
+			"audioHash": "6219e0bb628db3a53b32c1827433d8e9dbaed17f44ebeb734cfb2d3e1a969363"
+		},
+		{
+			"id": "grammar/travel-b1/travel-b1-grammar-3",
+			"text": "We were waiting for the bus when the guide phoned us.",
+			"file": "audio/secondary/grammar/travel-b1/travel-b1-grammar-3.m4a",
+			"inputHash": "6af74473ff96d183065595d44d49b152d25675f3cd7304330f9917ef84c1828a",
+			"audioHash": "9aa3c03e7fca954f8405a6f86219311af568674483bd7caf3689d278f18affa9"
+		},
+		{
+			"id": "grammar/travel-b1/travel-b1-grammar-4",
+			"text": "My family used to drive everywhere, but now we usually take public transport.",
+			"file": "audio/secondary/grammar/travel-b1/travel-b1-grammar-4.m4a",
+			"inputHash": "cc5923246ecd9e2306e25cf57dab212b372de8210f3b1d53b13c9865a3fc6df0",
+			"audioHash": "3066d8175a76777f0697da95b0b0c9e411901cadff316a744673593de5c8cf38"
+		},
+		{
+			"id": "grammar/travel-b1/travel-b1-grammar-5",
+			"text": "Could you tell us where the departure platform is?",
+			"file": "audio/secondary/grammar/travel-b1/travel-b1-grammar-5.m4a",
+			"inputHash": "f1f79245845a789ae8d8919bdd721b4d46f0782e5bbba3cc7b92197d32db13d6",
+			"audioHash": "f73cfe4e180127906ad9c83f3575892e56b51fc6f0d157f4e9c1a1d694cc4343"
+		},
+		{
+			"id": "grammar/travel-b1/travel-b1-grammar-6",
+			"text": "This hostel costs less, so it is more affordable than the hotel.",
+			"file": "audio/secondary/grammar/travel-b1/travel-b1-grammar-6.m4a",
+			"inputHash": "8d4baab554d40a5e34b825137ac65f3d15c1b107b5dff78459501e6fca1094e7",
+			"audioHash": "1292d50bc01258240285434ccd46c55f92726ef8e13b3fcbd26d8f22f0bbffbe"
+		},
+		{
+			"id": "grammar/travel-b1/travel-b1-grammar-7",
+			"text": "If our train is delayed, we will call the hostel to explain.",
+			"file": "audio/secondary/grammar/travel-b1/travel-b1-grammar-7.m4a",
+			"inputHash": "e0a1c717e1ce82de0214ca2f72f956ae940babaf8550ab6228d9494711e5723c",
+			"audioHash": "49e5331b2b0e8e2a851887c4abca737013b4369f22633e3bf7a77d7ce3eafcb2"
+		},
+		{
+			"id": "grammar/travel-b1/travel-b1-grammar-8",
+			"text": "We reduced the cost of the trip by sharing a room.",
+			"file": "audio/secondary/grammar/travel-b1/travel-b1-grammar-8.m4a",
+			"inputHash": "8435e54fac4a3f3542a10d89d9cca034a808931c9017aeab642cbad7396274d9",
+			"audioHash": "d9e79be56a8a48ad8449f040e2cbd44d97be040db69c3b11fe661fa1ef5fb1a0"
+		},
+		{
+			"id": "grammar/future-careers-b2/career-b2-grammar-1",
+			"text": "I have been volunteering at the library every weekend since September, and I still enjoy it.",
+			"file": "audio/secondary/grammar/future-careers-b2/career-b2-grammar-1.m4a",
+			"inputHash": "36e3045fd0ba29e229f0a69167929eadd7232c88b6f3bf5204ccf6dfb0aaca3d",
+			"audioHash": "107bef1d586eeb67fa4c791ad5af05058f52978e60b597b0c776d85f2eeb6382"
+		},
+		{
+			"id": "grammar/future-careers-b2/career-b2-grammar-2",
+			"text": "By the time the interview began, Sara had prepared three examples of her experience.",
+			"file": "audio/secondary/grammar/future-careers-b2/career-b2-grammar-2.m4a",
+			"inputHash": "3eee20e361d0a755be65f92c2f57145958f21cbbf8097f3556723e3cf5bc11c6",
+			"audioHash": "7e47d4b49470eea3dbb9c2a789353dacf3e9d86a1e29f33544453897cd2a301e"
+		},
+		{
+			"id": "grammar/future-careers-b2/career-b2-grammar-3",
+			"text": "If I had more practical experience, I would apply for that technical role.",
+			"file": "audio/secondary/grammar/future-careers-b2/career-b2-grammar-3.m4a",
+			"inputHash": "28445275a1c20a5013bf26385262ece61b85622eff9a03d91e50091ca0793ed3",
+			"audioHash": "0bafdbe3cb4a83c418d476417a2973d2a405cfdfdde3e718c163805e62494457"
+		},
+		{
+			"id": "grammar/future-careers-b2/career-b2-grammar-4",
+			"text": "Your application will be reviewed by the internship coordinator.",
+			"file": "audio/secondary/grammar/future-careers-b2/career-b2-grammar-4.m4a",
+			"inputHash": "157b3df0a2a4bd31ced5a52927876e2672b7d2e4d8e2730a463219877c0b96ba",
+			"audioHash": "a03eb54d4644e98166b13101f4244f133f3f385d970a88b5dd0a68879d67affe"
+		},
+		{
+			"id": "grammar/future-careers-b2/career-b2-grammar-5",
+			"text": "I met a student whose internship involved organising community events.",
+			"file": "audio/secondary/grammar/future-careers-b2/career-b2-grammar-5.m4a",
+			"inputHash": "caa30a621103bbf9a33c17ce94e6ca3de35269e616d6382c3666808ec090edc9",
+			"audioHash": "3607aafbf8d4e5ad8da9af365c4c21954a030d4840029ee873487def36ea2c83"
+		},
+		{
+			"id": "grammar/future-careers-b2/career-b2-grammar-6",
+			"text": "At yesterday's meeting, Ana said that she wanted to work abroad the following summer.",
+			"file": "audio/secondary/grammar/future-careers-b2/career-b2-grammar-6.m4a",
+			"inputHash": "4da2c37f42ab428691c0e4125c185c76b4eeed582e4d7ccb9eff38d4be65ca0a",
+			"audioHash": "fca3a8f8bd65d6de9d3b9d0f54000c19a07a1627c031b0cea5d933f237e8dacf"
+		},
+		{
+			"id": "grammar/future-careers-b2/career-b2-grammar-7",
+			"text": "I look forward to learning more about the responsibilities of the role.",
+			"file": "audio/secondary/grammar/future-careers-b2/career-b2-grammar-7.m4a",
+			"inputHash": "29cd54a0010bbcbcdc7ce45b1a8c6cfe1b533781f08a9062fbaeabae377f22c8",
+			"audioHash": "de68fee137210b144f6219b13c44364fe21549e6b6fb5d6d11c4723b97cb1c75"
+		},
+		{
+			"id": "grammar/future-careers-b2/career-b2-grammar-8",
+			"text": "You should include specific evidence of teamwork instead of only listing adjectives.",
+			"file": "audio/secondary/grammar/future-careers-b2/career-b2-grammar-8.m4a",
+			"inputHash": "fbb7b36892b8a642aaa0aec522792061aba898b60d713cf3e5de26e05d3cdd35",
+			"audioHash": "9a06f582e34a3d60ec535e36e5d1a1ecafe101bae4e42b842f23e7bf8a3e3aec"
+		},
+		{
+			"id": "grammar/school-exams-b2/exams-b2-grammar-1",
+			"text": "If I had checked the instructions, I wouldn't have made that mistake in yesterday's test.",
+			"file": "audio/secondary/grammar/school-exams-b2/exams-b2-grammar-1.m4a",
+			"inputHash": "8ba1ba157aa5879c7b616a5f0bb2ebd321ef6cccce46c78b677c732486bc5e00",
+			"audioHash": "d2d82c66aa8ca7fcd0aa0b366ea3ffeaeab8519c0fd5ff3821bfe7faec54d78f"
+		},
+		{
+			"id": "grammar/school-exams-b2/exams-b2-grammar-2",
+			"text": "I wish I had started my revision earlier last week.",
+			"file": "audio/secondary/grammar/school-exams-b2/exams-b2-grammar-2.m4a",
+			"inputHash": "6c9ccf55918c29b609e5cc8a041385759d65803a262d35f45d7dd17280922bcd",
+			"audioHash": "3e78cd703d4d0068b2f05ea7dc51a51282c35af19544b855d7af088971bec6d7"
+		},
+		{
+			"id": "grammar/school-exams-b2/exams-b2-grammar-3",
+			"text": "By this time next Friday, I will have completed all four practice papers.",
+			"file": "audio/secondary/grammar/school-exams-b2/exams-b2-grammar-3.m4a",
+			"inputHash": "752f7e188a66769f52f0c2e6ca998ecb740149463fc5b511d606ad7558d939d9",
+			"audioHash": "1aa5f1aaed2fd624e268c9d64868cccb1605cd3c7fd070b8b165ff74d3aa7fa8"
+		},
+		{
+			"id": "grammar/school-exams-b2/exams-b2-grammar-4",
+			"text": "Despite her initial nerves, Mia completed the practice presentation.",
+			"file": "audio/secondary/grammar/school-exams-b2/exams-b2-grammar-4.m4a",
+			"inputHash": "a7874fa1b8c0d7e360033a026dee77a91192e1b9b6af7c007178c1bddf6b1fef",
+			"audioHash": "60a38c35ecce29b3743e18d5e6364806943be62f30d201705a9fc4705d9cc1c1"
+		},
+		{
+			"id": "grammar/school-exams-b2/exams-b2-grammar-5",
+			"text": "You will miss the deadline unless you submit your work tonight.",
+			"file": "audio/secondary/grammar/school-exams-b2/exams-b2-grammar-5.m4a",
+			"inputHash": "c63df3703d53b2f9e9d03e2f2f7bb8b5b0723b47a026f4adf368c8f804dad653",
+			"audioHash": "3731c1588ab64766c7817812b38a83a5b9e60b94ec389ff5f0eaad86ab1fe3b2"
+		},
+		{
+			"id": "grammar/school-exams-b2/exams-b2-grammar-6",
+			"text": "The more carefully you review your errors, the better you understand the pattern.",
+			"file": "audio/secondary/grammar/school-exams-b2/exams-b2-grammar-6.m4a",
+			"inputHash": "703ee7a8e42870a7de975f2d2b5efe124d6103cdf6dcb4cce462a6533f69add9",
+			"audioHash": "738ffa63b7942a56a8edbdadb590f690292640d8666b328cfb1e6dd22af719f4"
+		},
+		{
+			"id": "grammar/school-exams-b2/exams-b2-grammar-7",
+			"text": "The teacher asked me why I had left the first question blank in the previous lesson.",
+			"file": "audio/secondary/grammar/school-exams-b2/exams-b2-grammar-7.m4a",
+			"inputHash": "0b064c3c6c9953bd9b20cf2264beff9b6f25d2db0142007a9b7481d4f5fce193",
+			"audioHash": "efb2f83838a2b8bb949ef01d28e3790401ae3a501f64bf8a0b64fb5709d01f36"
+		},
+		{
+			"id": "grammar/school-exams-b2/exams-b2-grammar-8",
+			"text": "His notes are still on the desk, so he must have left them behind when he left.",
+			"file": "audio/secondary/grammar/school-exams-b2/exams-b2-grammar-8.m4a",
+			"inputHash": "6baeb5b9e5af642c4df8c9bb07afaab60dd37ce6020d6c5fedc42dacc9bc0097",
+			"audioHash": "57b2bf6c7f88b551c1ac7415292f27bae04764a7ea49955e2afe39aaf051d4e7"
+		}
+	]
+}

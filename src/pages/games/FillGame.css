@@ -68,3 +68,15 @@
 	color: var(--berry);
 	box-shadow: 0 4px 0 var(--berry);
 }
+
+.fill__explanation {
+	padding: 16px;
+	margin: 16px 0;
+	border-left: 3px solid var(--sea);
+	text-align: left;
+	font-size: 16px;
+	line-height: 1.6;
+}
+.fill__sentence {
+	overflow-wrap: anywhere;
+}

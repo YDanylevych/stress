@@ -19,4 +19,5 @@ export interface GrammarPractice {
 	sentence: string; // with exactly one ___ marker
 	options: string[]; // words to choose from
 	correctAnswer: string; // must match exactly one of the words
+	explanationSl?: string; // feedback for secondary-school grammar practice
 }

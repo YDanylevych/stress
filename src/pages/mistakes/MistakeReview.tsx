@@ -360,6 +360,10 @@ function ReviewRound({ items, onReplay }: ReviewRoundProps) {
 								</>
 							)}
 						</p>
+						{item.kind === "grammar" &&
+							item.question.explanationSl && (
+								<p>{item.question.explanationSl}</p>
+							)}
 						{item.kind === "reading" && (
 							<p className="review__explanation">
 								{item.question.explanationSl}
