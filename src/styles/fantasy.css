@@ -82,6 +82,17 @@ body {
 .app-layout .student-sidebar__note p {
 	color: #c5ccda;
 }
+.app-layout .student-sidebar__test-btn {
+	background: #2b3650;
+	border-color: #d1ad7d;
+	color: #f1dfbf;
+}
+.app-layout .student-sidebar__test-btn:hover,
+.app-layout .student-sidebar__test-btn.active {
+	background: var(--fantasy-copper);
+	border-color: var(--fantasy-gold);
+	color: #fff;
+}
 .app-layout .student-account {
 	color: #f5f3ed;
 	border-color: #46506a;

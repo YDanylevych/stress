@@ -70,8 +70,32 @@
 	font-weight: 700;
 }
 .student-sidebar__note {
-	margin: auto 12px 30px;
-	padding-top: 40px;
+	margin: auto 12px 18px;
+	padding-top: 28px;
+}
+.student-sidebar__test-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	margin: 0 6px 18px;
+	padding: 12px 14px;
+	border-radius: 10px;
+	border: 1px solid var(--student-accent);
+	background: var(--student-soft);
+	color: var(--student-accent);
+	font-size: 15px;
+	font-weight: 700;
+	text-decoration: none;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		color 0.15s ease;
+}
+.student-sidebar__test-btn:hover,
+.student-sidebar__test-btn.active {
+	background: var(--student-accent);
+	color: #fff;
 }
 .student-sidebar__note > span {
 	color: var(--student-accent);
@@ -134,6 +158,47 @@
 	border-bottom: 1px solid var(--line);
 	font-size: 14px;
 }
+.student-topbar__left {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 14px;
+	min-width: 0;
+}
+.student-topbar__back {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 15px 8px 12px;
+	border-radius: 999px;
+	border: 1px solid color-mix(in srgb, var(--student-accent) 28%, var(--line));
+	background: var(--student-soft);
+	color: var(--student-accent);
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	text-decoration: none;
+	white-space: nowrap;
+	box-shadow: 0 1px 2px #0000000d;
+	transition:
+		background-color 0.16s ease,
+		border-color 0.16s ease,
+		color 0.16s ease,
+		transform 0.16s ease,
+		box-shadow 0.16s ease;
+}
+.student-topbar__back svg {
+	transition: transform 0.16s ease;
+}
+.student-topbar__back:hover {
+	background: var(--student-accent);
+	border-color: var(--student-accent);
+	color: #fff;
+	box-shadow: 0 4px 12px #0000001a;
+}
+.student-topbar__back:hover svg {
+	transform: translateX(-3px);
+}
 .student-topbar p {
 	margin: 0;
 	color: var(--student-muted);
@@ -146,9 +211,34 @@
 	font-weight: 400;
 	color: var(--student-ink);
 }
+.student-topbar__actions {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
 .student-topbar__tag {
 	font-size: 12px;
 	color: var(--student-muted);
+}
+.student-topbar__theme-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 7px 12px;
+	border-radius: 999px;
+	border: 1px solid var(--line);
+	background: var(--bg);
+	color: var(--student-ink);
+	font-size: 13px;
+	font-weight: 600;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		color 0.15s ease;
+}
+.student-topbar__theme-btn:hover {
+	border-color: var(--student-accent);
+	color: var(--student-accent);
 }
 .student-topbar__profile {
 	display: none;

@@ -111,9 +111,6 @@ function ReadingAttempt({
 	return (
 		<main className="reading reading--detail">
 			<div className="reading__detail-top">
-				<Link className="reading__back" to="/branje">
-					Vsa besedila
-				</Link>
 				<span>
 					Bralno razumevanje <span aria-hidden="true">·</span>{" "}
 					{reading.questions.length} vprašanj
