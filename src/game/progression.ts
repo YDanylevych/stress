@@ -44,6 +44,7 @@ export function getLessonProgression(
 		if (isLessonCompleted(progress[lesson.id])) {
 			status = "done";
 		} else if (
+			lesson.independent === true ||
 			index === 0 ||
 			isLessonCompleted(progress[ordered[index - 1].id])
 		) {

@@ -1,258 +1,387 @@
 .lesson {
-	max-width: 1000px;
+	max-width: 1080px;
 	margin: 0 auto;
-	padding: 20px 16px 40px;
+	padding: 28px 24px 48px;
+	color: var(--student-ink, #152e34);
 }
-
-/* ---------- Glava ---------- */
+.lesson__back {
+	display: inline-block;
+	margin-bottom: 24px;
+	color: var(--student-muted, #61757b);
+	font-size: 14px;
+	text-decoration: none;
+}
+.lesson__back:hover {
+	color: var(--student-accent, #146b55);
+}
 .lesson__head {
 	display: flex;
-	gap: 16px;
-	align-items: center;
-	margin-bottom: 20px;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 28px;
+	padding: 28px;
+	background: var(--student-soft, #eaf3ef);
+	border: 1px solid #dfe7e4;
+	border-radius: 14px;
 }
-
 .lesson__eyebrow {
-	margin: 0;
-	color: var(--muted);
-	font-size: 14px;
+	margin: 0 0 10px;
+	color: var(--student-accent, #146b55);
+	font-size: 13px;
 	font-weight: 700;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 }
-
 .lesson__title {
-	margin: 2px 0;
-	font-size: 34px;
+	margin: 0 0 10px;
+	font-size: clamp(26px, 3vw, 36px);
+	letter-spacing: -0.025em;
+	line-height: 1.15;
 }
-
 .lesson__subtitle {
+	max-width: 600px;
 	margin: 0;
-	color: var(--muted);
+	color: var(--student-muted, #61757b);
+	line-height: 1.65;
 }
-
-/* ---------- Besede ---------- */
-/* Število stolpcev izračuna LessonPage.tsx glede na število besed */
-.lesson__words {
+.lesson__summary {
+	flex-shrink: 0;
 	display: grid;
-	grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr));
-	gap: 14px;
+	gap: 6px;
+	min-width: 165px;
+	padding-left: 24px;
+	border-left: 1px solid #ceded5;
+	font-size: 14px;
+	color: var(--student-muted, #61757b);
 }
-
-.word-card {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 2px;
-	padding: 14px;
-	border: 2px solid var(--line);
-	border-radius: 20px;
-	background: var(--paper);
-	text-align: center;
+.lesson__summary strong {
+	font-size: 32px;
+	color: var(--student-ink, #152e34);
+	font-variant-numeric: tabular-nums;
 }
-
-.word-card__en {
-	color: var(--sea);
-	font-size: 24px;
-	font-weight: 700;
+.lesson__summary small {
+	font-size: 18px;
+	font-weight: 400;
+	color: var(--student-muted, #61757b);
 }
-
-.word-card__sl {
-	color: var(--muted);
-	font-size: 15px;
-}
-
-.word-card__say {
-	display: grid;
-	place-items: center;
-	width: 44px;
-	height: 44px;
-	margin-top: 6px;
-	padding: 0;
-	border: 2px solid var(--line);
-	border-radius: 50%;
-	background: var(--sea-soft);
-	cursor: pointer;
-}
-
-.word-card__say--playing {
-	border-color: var(--sea);
-	background: var(--sea);
-}
-
-.word-card__say--playing img {
-	animation: word-card__say-pulse 1s ease-in-out infinite;
-}
-
-@keyframes word-card__say-pulse {
-	50% {
-		opacity: 0.4;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.word-card__say--playing img {
-		animation: none;
-	}
-}
-
-.lesson__audio-error {
-	margin: 14px 0 0;
-	padding: 12px;
-	border: 1px solid #efc4bd;
-	border-radius: 12px;
-	background: #fff0ed;
-	color: #942c27;
-}
-
-/* ---------- Pravilo ---------- */
-.lesson__rule {
-	display: grid;
-	grid-template-columns: auto minmax(0, 1fr);
-	gap: 16px;
-	align-items: start;
-	margin-top: 20px;
-	padding: 18px 20px;
-	border-radius: 20px;
-	background: var(--sun-soft);
-}
-
-.lesson__rule-title {
-	margin: 0;
-	font-size: 22px;
-}
-
-.lesson__rule-text {
-	margin: 0;
-	color: var(--muted);
-}
-
-.lesson__rule-table {
-	margin-top: 8px;
-	border-collapse: collapse;
-	font-size: 17px;
-}
-
-.lesson__rule-table td {
-	padding: 4px 14px 4px 0;
-}
-
-.lesson__rule-table b {
-	color: var(--sea);
-}
-
-.lesson__rule-example {
-	color: var(--muted);
-}
-
-/* ---------- Vaje ---------- */
 .lesson__section-title {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: space-between;
 	align-items: baseline;
-	gap: 12px;
-	margin-top: 30px;
+	justify-content: space-between;
+	gap: 8px 20px;
+	margin: 32px 0 16px;
 }
-
 .lesson__section-title h2 {
 	margin: 0;
-	font-size: 26px;
+	font-size: 21px;
+	letter-spacing: -0.015em;
 }
-
 .lesson__section-title span {
-	color: var(--muted);
+	font-size: 14px;
+	color: var(--student-muted, #61757b);
 }
-
-.lesson__games {
+.lesson__words {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 16px;
-	margin-top: 14px;
+	gap: 12px;
 }
-
+.word-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	min-width: 0;
+	padding: 18px 16px;
+	border: 1px solid #dfe7e4;
+	border-radius: 14px;
+	background: #fff;
+}
+.word-card > div {
+	min-width: 0;
+}
+.word-card__en,
+.word-card__sl {
+	display: block;
+	overflow-wrap: anywhere;
+}
+.word-card__en {
+	margin-bottom: 4px;
+	font-size: 17px;
+	font-weight: 650;
+	color: var(--student-ink, #152e34);
+}
+.word-card__sl {
+	color: var(--student-muted, #61757b);
+	font-size: 14px;
+}
+.word-card__say {
+	flex-shrink: 0;
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	padding: 8px;
+	border: 1px solid #dfe7e4;
+	border-radius: 10px;
+	background: #fff;
+	color: var(--student-accent, #146b55);
+	cursor: pointer;
+}
+.word-card__say svg {
+	width: 19px;
+	height: 19px;
+	stroke: currentColor;
+	stroke-width: 1.7;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.word-card__say:hover,
+.word-card__say--playing {
+	background: var(--student-soft, #eaf3ef);
+	border-color: var(--student-accent, #146b55);
+}
+.lesson__audio-error {
+	margin: 14px 0 0;
+	padding: 12px;
+	border: 1px solid #ecc7c2;
+	border-radius: 10px;
+	background: #fff5f3;
+	color: #983d35;
+}
+.lesson__rule {
+	margin-top: 12px;
+	padding: 24px;
+	border: 1px solid #dfe7e4;
+	border-radius: 14px;
+	background: #fff;
+}
+.lesson__rule-title {
+	margin: 0 0 10px;
+	font-size: 18px;
+}
+.lesson__rule-text {
+	margin: 0;
+	color: var(--student-muted, #61757b);
+	line-height: 1.7;
+}
+.lesson__table-wrap {
+	overflow-x: auto;
+	margin-top: 18px;
+}
+.lesson__rule-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 15px;
+	text-align: left;
+}
+.lesson__rule-table th,
+.lesson__rule-table td {
+	padding: 12px 16px 12px 0;
+	border-top: 1px solid #edf1ef;
+	vertical-align: top;
+}
+.lesson__rule-table th {
+	font-weight: 500;
+	color: var(--student-muted, #61757b);
+}
+.lesson__rule-table strong {
+	color: var(--student-accent, #146b55);
+	font-weight: 600;
+}
+.lesson__rule-example {
+	color: var(--student-muted, #61757b);
+}
+.lesson__games {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
 .game-card {
 	display: flex;
 	flex-direction: column;
+	min-width: 0;
+	gap: 12px;
+	padding: 24px;
+	border: 1px solid #dfe7e4;
+	border-radius: 14px;
+	background: #fff;
+}
+.game-card__top {
+	display: flex;
+	align-items: center;
 	gap: 10px;
-	padding: 18px;
-	border: 2px solid var(--line);
-	border-radius: 22px;
-	background: var(--paper);
+	margin-bottom: 4px;
 }
-
-.game-card:hover {
-	border-color: var(--sea);
-}
-
-.game-card__icon {
+.game-card__number {
 	display: grid;
 	place-items: center;
-	width: 56px;
-	height: 56px;
-	border-radius: 16px;
+	width: 32px;
+	height: 32px;
+	border-radius: 9px;
+	background: var(--student-soft, #eaf3ef);
+	color: var(--student-accent, #146b55);
+	font-size: 13px;
+	font-weight: 700;
 }
-
+.game-card__skill {
+	color: var(--student-muted, #61757b);
+	font-size: 12px;
+	letter-spacing: 0.06em;
+	font-weight: 600;
+}
 .game-card__title {
 	margin: 0;
-	font-size: 22px;
+	font-size: 19px;
 }
-
 .game-card__description {
-	margin: 0;
-	color: var(--muted);
+	margin: 0 0 8px;
+	color: var(--student-muted, #61757b);
+	line-height: 1.6;
 }
-
 .game-card__meta {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
 	margin-top: auto;
+	padding-top: 14px;
+	border-top: 1px solid #edf1ef;
 }
-
-.game-card__stars {
-	color: var(--line);
-	font-size: 20px;
+.game-card__meta > span {
+	font-size: 13px;
+	color: var(--student-muted, #61757b);
 }
-
-.game-card__star--earned {
-	color: var(--sun);
-}
-
 .game-card__play {
-	padding: 6px 16px;
-	border: 2px solid var(--line);
-	border-radius: 999px;
-	background: var(--paper);
-	font-weight: 700;
+	min-height: 40px;
+	padding: 8px 12px;
+	border: 1px solid #dfe7e4;
+	border-radius: 9px;
+	background: #fff;
+	color: var(--student-accent, #146b55);
+	font: inherit;
+	font-size: 14px;
+	font-weight: 600;
 	cursor: pointer;
 }
-
 .game-card__play:hover {
-	border-color: var(--sea);
+	border-color: var(--student-accent, #146b55);
+	background: var(--student-soft, #eaf3ef);
 }
-
-@media (max-width: 820px) {
-	.lesson__games {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
+.lesson__grading-note {
+	margin: 20px 0 0;
+	font-size: 14px;
+	line-height: 1.7;
+	color: var(--student-muted, #61757b);
 }
-
-/* Pri ožjem oknu bi bilo 4–5 kartic v vrsti preozkih, zato 2 v vrsti */
-@media (max-width: 720px) {
+.lesson :is(button, a):focus-visible {
+	outline: 3px solid #69ad97;
+	outline-offset: 3px;
+}
+@media (max-width: 1000px) {
 	.lesson__words {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
-
-@media (max-width: 520px) {
-	.lesson__rule,
+@media (max-width: 650px) {
+	.lesson {
+		padding: 20px 16px 36px;
+	}
+	.lesson__head {
+		flex-direction: column;
+		padding: 22px;
+		gap: 20px;
+	}
+	.lesson__summary {
+		padding: 16px 0 0;
+		border-left: 0;
+		border-top: 1px solid #ceded5;
+		width: 100%;
+	}
 	.lesson__games {
 		grid-template-columns: 1fr;
 	}
+	.lesson__rule {
+		padding: 18px;
+	}
+}
+@media (max-width: 380px) {
+	.lesson__words {
+		grid-template-columns: 1fr;
+	}
+}
 
-	.lesson__title {
-		font-size: 28px;
+.lesson--advanced .lesson__words {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+.lesson--advanced .word-card {
+	align-items: flex-start;
+	padding: 23px;
+	gap: 16px;
+}
+.lesson--advanced .word-card__en {
+	font-size: 20px;
+	margin-bottom: 10px;
+}
+.word-card__definition {
+	color: #425f52;
+	font-size: 16px;
+	line-height: 1.7;
+	margin: 0 0 10px;
+}
+.word-card__example {
+	color: #6b8176;
+	font-size: 15px;
+	line-height: 1.7;
+	margin: 16px 0 0;
+	padding-top: 13px;
+	border-top: 1px solid #e8eee9;
+	font-style: italic;
+}
+.lesson--advanced .word-card__sl {
+	color: #809187;
+	font-size: 14px;
+}
+.lesson__related-reading {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	justify-content: space-between;
+	padding: 25px;
+	border: 1px solid #dfe7ee;
+	border-radius: 12px;
+	background: #f0f5f8;
+	margin-top: 28px;
+}
+.lesson__related-reading > div {
+	min-width: 0;
+}
+.lesson__related-reading h2 {
+	font-size: 22px;
+	line-height: 1.4;
+	margin: 0 0 10px;
+}
+.lesson__related-reading p:not(.lesson__eyebrow) {
+	font-size: 14px;
+	line-height: 1.8;
+	color: #6b8190;
+	margin: 0;
+}
+.lesson__related-reading > a {
+	flex-shrink: 0;
+}
+@media (max-width: 650px) {
+	.lesson--advanced .lesson__words {
+		grid-template-columns: 1fr;
+	}
+	.lesson__related-reading {
+		flex-direction: column;
+		align-items: flex-start;
+		padding: 22px;
+	}
+	.lesson--advanced .word-card {
+		padding: 21px;
 	}
 }

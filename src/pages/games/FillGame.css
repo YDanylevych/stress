@@ -1,70 +1,79 @@
 .fill__sentence {
-	margin: 32px 0 24px;
+	margin: 28px 0;
+	padding: 28px 20px;
+	border-radius: 12px;
+	background: #f6f8f7;
 	text-align: center;
-	color: var(--ink);
-	font-size: 28px;
-	font-weight: 700;
-	line-height: 1.6;
+	color: var(--student-ink, #152e34);
+	font-size: clamp(22px, 3vw, 28px);
+	font-weight: 550;
+	line-height: 1.9;
 	overflow-wrap: anywhere;
 }
-
 .fill__blank {
 	display: inline-block;
-	min-width: 3em;
+	min-width: 2.8em;
 	margin: 0 6px;
 	padding: 0 8px;
-	border-bottom: 3px solid var(--line);
-	color: var(--muted);
+	border-bottom: 2px solid #becbc5;
+	color: var(--student-muted, #61757b);
 }
-
 .fill__blank--done {
-	border-color: var(--leaf);
-	border-radius: 8px 8px 0 0;
-	color: var(--leaf);
+	border-color: var(--student-accent, #146b55);
+	color: var(--student-accent, #146b55);
 }
-
 .fill__options {
-	margin: 32px 0;
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: 12px;
+	margin: 24px 0 0;
 }
-
 .fill__option {
 	min-width: 120px;
-	padding: 18px 26px;
-	border: 2px solid var(--line);
-	border-radius: 14px;
-	background: var(--paper);
-	color: var(--ink);
-	font-size: 20px;
-	font-weight: 700;
+	min-height: 48px;
+	padding: 12px 20px;
+	border: 1px solid #dfe7e4;
+	border-radius: 10px;
+	background: #fff;
+	color: var(--student-ink, #152e34);
+	font-size: 17px;
+	font-weight: 550;
 	cursor: pointer;
-	box-shadow: 0 4px 0 var(--line);
-	transition:
-		transform 0.1s,
-		box-shadow 0.1s;
 }
-
 .fill__option:hover:not(:disabled) {
-	border-color: var(--sea);
+	border-color: var(--student-accent, #146b55);
+	background: var(--student-soft, #eaf3ef);
 }
-
 .fill__option:disabled {
 	cursor: default;
 }
-
 .fill__option--correct {
-	border-color: var(--leaf);
-	background: var(--leaf-soft);
-	color: var(--leaf);
-	box-shadow: 0 4px 0 var(--leaf);
+	border-color: var(--student-accent, #146b55);
+	background: var(--student-soft, #eaf3ef);
+	color: var(--student-accent, #146b55);
 }
-
 .fill__option--wrong {
-	border-color: var(--berry);
-	background: var(--berry-soft);
-	color: var(--berry);
-	box-shadow: 0 4px 0 var(--berry);
+	border-color: #cf8b80;
+	background: #fff4f1;
+	color: #9c423b;
+}
+.fill__explanation {
+	max-width: 640px;
+	margin: 12px auto 20px;
+	padding: 16px 18px;
+	border-left: 3px solid var(--student-accent, #146b55);
+	background: var(--student-soft, #eaf3ef);
+	color: var(--student-ink, #152e34);
+	font-size: 16px;
+	line-height: 1.65;
+	text-align: left;
+}
+@media (max-width: 480px) {
+	.fill__options {
+		flex-direction: column;
+	}
+	.fill__sentence {
+		padding: 24px 14px;
+	}
 }

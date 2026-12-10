@@ -1,7 +1,8 @@
 import type { Word } from "../models/word";
 import { openmoji } from "./images";
+import { secondaryWords } from "./secondary/words";
 
-export const words: Word[] = [
+export const legacyWords: Word[] = [
 	// Colours
 	{
 		id: "red",
@@ -614,6 +615,8 @@ export const words: Word[] = [
 		imageSrc: openmoji("1F407"),
 	},
 ];
+
+export const words: Word[] = [...legacyWords, ...secondaryWords];
 
 export const wordsById = new Map<string, Word>(
 	words.map((word) => [word.id, word]),

@@ -9,7 +9,7 @@ export interface Level {
 }
 
 export interface LessonContent {
-	wordIds: string[]; // list of eight words
+	wordIds: string[]; // vocabulary IDs used by the lesson's practice activities
 	grammarHints: GrammarHint[]; // short explanation before the lesson, can be empty
 	grammar: GrammarPractice[]; // one or more grammar exercises
 }
@@ -21,6 +21,9 @@ export interface Lesson {
 
 	title: string;
 	titleSl: string;
+	cefr?: "B1" | "B2";
+	descriptionSl?: string;
+	independent?: boolean;
 
 	icon: string;
 	content: LessonContent;

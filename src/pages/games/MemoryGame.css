@@ -1,47 +1,36 @@
 .memory__turns {
 	margin: 16px 0 20px;
-	color: var(--ink);
-	text-align: center;
-	font-size: 22px;
-	font-weight: 700;
+	color: var(--student-muted, #61757b);
+	font-size: 14px;
 	font-variant-numeric: tabular-nums;
 }
-
-/* 16 kartic: na velikem zaslonu štiri vrste po štiri */
 .memory__board {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	width: 100%;
-	max-width: 520px;
+	max-width: 620px;
 	margin: 0 auto;
 	gap: 12px;
 }
-
-/* Zunanji gumb poskrbi za pritisk in perspektivo */
 .memory__card {
 	display: block;
 	position: relative;
 	width: 100%;
 	min-width: 0;
-	aspect-ratio: 1;
+	aspect-ratio: 1.12;
 	padding: 0;
 	border: 0;
-	border-radius: 18px;
+	border-radius: 11px;
 	background: transparent;
-	color: var(--ink);
+	color: var(--student-ink, #152e34);
 	font: inherit;
 	cursor: pointer;
 	perspective: 900px;
-	-webkit-tap-highlight-color: transparent;
 	touch-action: manipulation;
-	transition: transform 100ms ease;
 }
-
 .memory__card[aria-disabled="true"] {
 	cursor: default;
 }
-
-/* Notranji element se obrne neodvisno od pritiska gumba */
 .memory__card-inner {
 	display: block;
 	position: relative;
@@ -49,13 +38,11 @@
 	height: 100%;
 	border-radius: inherit;
 	transform-style: preserve-3d;
-	transition: transform 420ms ease;
+	transition: transform 0.3s ease;
 }
-
 .memory__card--open .memory__card-inner {
 	transform: rotateY(180deg);
 }
-
 .memory__face {
 	position: absolute;
 	inset: 0;
@@ -64,74 +51,126 @@
 	justify-content: center;
 	box-sizing: border-box;
 	padding: 10px;
-	border: 2px solid var(--line);
+	border: 1px solid #dfe7e4;
 	border-radius: inherit;
-	box-shadow: 0 4px 0 var(--line);
 	-webkit-backface-visibility: hidden;
 	backface-visibility: hidden;
 	user-select: none;
-	transition:
-		background-color 180ms ease,
-		border-color 180ms ease,
-		box-shadow 100ms ease;
 }
-
 .memory__back {
-	background: var(--night);
+	background: #f1f5f2;
 }
-
-.memory__back img {
-	width: 65%;
-	max-width: 80px;
-	height: auto;
-	pointer-events: none;
+.memory__card-index {
+	color: #6a8576;
+	font-size: 25px;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
 }
-
 .memory__front {
-	background: var(--paper);
+	background: #fff;
 	transform: rotateY(180deg);
 }
-
-.memory__card:active:not([aria-disabled="true"]) .memory__face {
-	box-shadow: none;
-}
-
 .memory__card--solved .memory__front {
-	border-color: var(--leaf);
-	background: var(--leaf-soft);
-	box-shadow: 0 4px 0 var(--leaf);
+	border-color: #accfbd;
+	background: #eaf3ef;
 }
-
 .memory__word {
 	min-width: 0;
 	max-width: 100%;
-	color: var(--ink);
-	font-size: clamp(16px, 1.8vw, 22px);
-	font-weight: 700;
-	line-height: 1.2;
+	color: var(--student-ink, #152e34);
+	font-size: clamp(14px, 1.6vw, 19px);
+	font-weight: 600;
+	line-height: 1.25;
 	text-align: center;
 	overflow-wrap: anywhere;
 }
-
 .memory__image {
 	display: block;
-	width: 80px;
+	width: 64px;
 	max-width: 100%;
 	height: auto;
 	max-height: 100%;
 	object-fit: contain;
 	pointer-events: none;
 }
-
+.memory__board--definitions {
+	max-width: 860px;
+}
+.memory__board--definitions .memory__card {
+	aspect-ratio: auto;
+}
+.memory__board--definitions .memory__card-inner {
+	display: grid;
+	min-height: 170px;
+}
+.memory__board--definitions .memory__face {
+	position: relative;
+	inset: auto;
+	grid-area: 1 / 1;
+	padding: 18px 14px;
+}
+.memory__board--definitions .memory__back {
+	flex-direction: column;
+	gap: 9px;
+}
+.memory__card-type {
+	color: #6a8576;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+}
+.memory__definition {
+	min-width: 0;
+	color: var(--student-ink, #152e34);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.65;
+	text-align: left;
+	overflow-wrap: break-word;
+}
+.memory__board--definitions .memory__word {
+	font-size: 17px;
+	line-height: 1.4;
+}
 @media (hover: hover) {
 	.memory__card:hover:not([aria-disabled="true"]) .memory__back {
-		border-color: var(--night-soft);
-		box-shadow: 0 4px 0 var(--night-soft);
+		border-color: var(--student-accent, #146b55);
+		background: #eaf3ef;
 	}
 }
-
-@media (max-width: 900px) {
-	.memory__word {
-		font-size: clamp(16px, 3vw, 22px);
+@media (max-width: 480px) {
+	.memory__board {
+		gap: 8px;
+	}
+	.memory__face {
+		padding: 6px;
+	}
+	.memory__card {
+		aspect-ratio: 0.95;
+	}
+	.memory__card-index {
+		font-size: 21px;
+	}
+	.memory__board--definitions {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.memory__board--definitions .memory__card-inner {
+		min-height: 160px;
+	}
+	.memory__board--definitions .memory__face {
+		padding: 16px 12px;
+	}
+	.memory__board--definitions .memory__word {
+		font-size: 16px;
+	}
+}
+@media (min-width: 481px) and (max-width: 700px) {
+	.memory__board--definitions {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.memory__card-inner {
+		transition: none;
 	}
 }

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { secondaryAudioFiles } from "../data/secondary-audio";
 
 export function useRecordedAudio() {
 	const currentAudio = useRef<HTMLAudioElement | null>(null);
@@ -22,7 +23,7 @@ export function useRecordedAudio() {
 		finishTimer.current = undefined;
 		currentAudio.current?.pause();
 		const audio = new Audio(
-			`${import.meta.env.BASE_URL}audio/${recordingId}.mp3`,
+			`${import.meta.env.BASE_URL}${secondaryAudioFiles[recordingId] ?? `audio/${recordingId}.mp3`}`,
 		);
 		currentAudio.current = audio;
 		setPlayingId(recordingId);

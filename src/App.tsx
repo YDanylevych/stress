@@ -18,7 +18,7 @@ import Footer from "./components/footer/Footer";
 import AuthPage, { type AuthFormValues } from "./pages/auth/AuthPage";
 import "./pages/auth/AuthPage.css";
 import Roadmap from "./pages/home/Roadmap";
-import { lessons } from "./data";
+import { lessons, legacyLessons, lessonsById } from "./data";
 import { DEFAULT_THEME, getShopItem } from "./data/shop";
 import { ProgressProvider } from "./progress/ProgressProvider";
 import { useProgress } from "./hooks/useProgress";
@@ -36,6 +36,8 @@ const MistakeReview = lazy(() => import("./pages/mistakes/MistakeReview"));
 const ReadingsPage = lazy(() => import("./pages/reading/ReadingsPage"));
 const ReadingPage = lazy(() => import("./pages/reading/ReadingPage"));
 const MemoryGame = lazy(() => import("./pages/games/MemoryGame"));
+const Dashboard = lazy(() => import("./pages/home/Dashboard"));
+const StudentProgress = lazy(() => import("./pages/progress/StudentProgress"));
 
 function App() {
 	useUiAudio();
@@ -95,8 +97,21 @@ function AuthenticatedRoutes({ authUser }: { authUser: AuthUser }) {
 	return (
 		<Routes>
 			<Route element={<AppLayout />}>
+				<Route path="/" element={<Dashboard />} />
+				<Route path="/napredek" element={<StudentProgress />} />
 				<Route
-					path="/"
+					path="/lekcije/osnove"
+					element={
+						<Roadmap
+							foundation
+							lessons={legacyLessons}
+							progress={user?.lessonProgress ?? {}}
+							onSelectLesson={(id) => navigate(`/lekcija/${id}`)}
+						/>
+					}
+				/>
+				<Route
+					path="/lekcije"
 					element={
 						<Roadmap
 							lessons={lessons}
@@ -167,9 +182,16 @@ function AppLayout() {
 
 	return (
 		<div className="app-layout">
+			<a className="skip-link" href="#main-content">
+				Preskoči na vsebino
+			</a>
 			<Navbar />
 
-			<div className="app-layout__content">
+			<div
+				id="main-content"
+				className="app-layout__content"
+				tabIndex={-1}
+			>
 				{!user ? (
 					<main className="auth-layout">
 						<section className="auth-card">
@@ -229,25 +251,27 @@ function AppLayout() {
 function LessonRoute() {
 	const { lessonId } = useParams();
 	const { user } = useProgress();
-	const index = lessons.findIndex((lesson) => lesson.id === lessonId);
+	const lesson = lessonId ? lessonsById.get(lessonId) : undefined;
+	const course = lesson?.cefr ? lessons : legacyLessons;
+	const index = course.findIndex((entry) => entry.id === lessonId);
 
-	if (index === -1) {
-		return <Navigate to="/" replace />;
+	if (!lesson || index === -1) {
+		return <Navigate to="/lekcije" replace />;
 	}
 
 	return (
 		<LessonPage
 			key={lessonId}
-			lesson={lessons[index]}
+			lesson={lesson}
 			number={index + 1}
-			progress={user?.lessonProgress[lessons[index].id]}
+			progress={user?.lessonProgress[lesson.id]}
 		/>
 	);
 }
 
 function GameRoute() {
 	const { lessonId, gameId } = useParams();
-	const lesson = lessons.find((lesson) => lesson.id === lessonId);
+	const lesson = lessonId ? lessonsById.get(lessonId) : undefined;
 
 	if (!lesson) {
 		return <Navigate to="/" replace />;

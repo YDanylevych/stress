@@ -2,10 +2,7 @@ import { useEffect, useState } from "react";
 import { Navigate } from "react-router";
 import GameHeader from "../../components/game/GameHeader";
 import GameResultSave from "../../components/game/GameResultSave";
-import TobiBubble from "../../components/mascot/TobiBubble";
-import { useTobiReaction } from "../../game/useTobiReaction";
 import { wordsById } from "../../data";
-import { openmoji } from "../../data/images";
 import { useFeedbackAudio } from "../../hooks/useFeedbackAudio";
 import { useGameSession } from "../../hooks/useGameSession";
 import { useWordAudio } from "../../hooks/useWordAudio";
@@ -24,12 +21,11 @@ interface MemoryRoundProps extends MemoryGameProps {
 
 interface MemoryCard {
 	id: string;
-	kind: "en" | "image";
+	kind: "en" | "definition" | "image";
 	word: Word;
 }
 
 const MISMATCH_DELAY = 1000;
-const CARD_BACK_IMAGE = openmoji("2754");
 
 function MemoryGame({ lesson }: MemoryGameProps) {
 	const [round, setRound] = useState(0);
@@ -57,7 +53,11 @@ function MemoryRound({ lesson, onReplay }: MemoryRoundProps) {
 		shuffle(
 			words.flatMap<MemoryCard>((word) => [
 				{ id: `${word.id}:en`, kind: "en", word },
-				{ id: `${word.id}:image`, kind: "image", word },
+				{
+					id: `${word.id}:meaning`,
+					kind: word.definitionEn?.trim() ? "definition" : "image",
+					word,
+				},
 			]),
 		),
 	);
@@ -65,7 +65,6 @@ function MemoryRound({ lesson, onReplay }: MemoryRoundProps) {
 		gameType: "memory",
 		itemIds: words.map((word) => word.id),
 	});
-	const tobi = useTobiReaction();
 	const { play, stop, error } = useWordAudio();
 	const { play: playFeedback, stop: stopFeedback } = useFeedbackAudio();
 	const [selected, setSelected] = useState<MemoryCard[]>([]);
@@ -74,6 +73,7 @@ function MemoryRound({ lesson, onReplay }: MemoryRoundProps) {
 	const [showResult, setShowResult] = useState(false);
 	const [lastWord, setLastWord] = useState<Word>();
 	const isWaiting = selected.length === 2;
+	const hasDefinitions = words.some((word) => word.definitionEn?.trim());
 
 	useEffect(() => {
 		if (!isWaiting) return;
@@ -109,13 +109,10 @@ function MemoryRound({ lesson, onReplay }: MemoryRoundProps) {
 			setSolved((previous) => new Set(previous).add(card.word.id));
 			setSelected([]);
 			dispatch({ type: "resolve-pair", itemId: card.word.id });
-			// Tobi se odzove samo na najden par: zgrešen par je običajen del spomina
-			tobi.onAnswer(true);
 			setLastWord(card.word);
 			const isLastPair = solved.size + 1 === words.length;
-			playFeedback(true, () =>
-				play(card.word, isLastPair ? finishRound : undefined),
-			);
+			if (isLastPair) finishRound();
+			else playFeedback(true, () => play(card.word));
 		} else {
 			setSelected([first, card]);
 			dispatch({ type: "memory-mismatch" });
@@ -131,7 +128,7 @@ function MemoryRound({ lesson, onReplay }: MemoryRoundProps) {
 	if (showResult && result?.gameType === "memory") {
 		return (
 			<GameResultSave
-				title="Spomin"
+				title="Utrjevanje s pari"
 				className="memory"
 				lessonId={lesson.id}
 				result={result}
@@ -150,8 +147,10 @@ function MemoryRound({ lesson, onReplay }: MemoryRoundProps) {
 		const label = isOpen
 			? card.kind === "en"
 				? card.word.en
-				: `Slika: ${card.word.sl}`
-			: `Obrni kartico ${index + 1}`;
+				: card.kind === "definition"
+					? `Razlaga: ${card.word.definitionEn}`
+					: `Slika: ${card.word.sl}`
+			: `Obrni kartico ${index + 1}${card.kind === "definition" ? ": razlaga" : card.kind === "en" && hasDefinitions ? ": izraz" : ""}`;
 
 		return (
 			<button
@@ -165,20 +164,29 @@ function MemoryRound({ lesson, onReplay }: MemoryRoundProps) {
 			>
 				<span className="memory__card-inner" aria-hidden="true">
 					<span className="memory__face memory__back">
-						<img
-							src={CARD_BACK_IMAGE}
-							alt=""
-							width={72}
-							height={72}
-							draggable={false}
-						/>
+						<span className="memory__card-index">
+							{String(index + 1).padStart(2, "0")}
+						</span>
+						{hasDefinitions && (
+							<span className="memory__card-type">
+								{card.kind === "en"
+									? "IZRAZ"
+									: card.kind === "definition"
+										? "POMEN"
+										: "SLIKA"}
+							</span>
+						)}
 					</span>
 					<span className="memory__face memory__front">
 						{card.kind === "en" ? (
 							<span className="memory__word" lang="en">
 								{card.word.en}
 							</span>
-						) : (
+						) : card.kind === "definition" ? (
+							<span className="memory__definition" lang="en">
+								{card.word.definitionEn}
+							</span>
+						) : card.word.imageSrc ? (
 							<img
 								className="memory__image"
 								src={card.word.imageSrc}
@@ -187,6 +195,10 @@ function MemoryRound({ lesson, onReplay }: MemoryRoundProps) {
 								height={80}
 								draggable={false}
 							/>
+						) : (
+							<span className="memory__word" lang="sl">
+								{card.word.sl}
+							</span>
 						)}
 					</span>
 				</span>
@@ -197,14 +209,20 @@ function MemoryRound({ lesson, onReplay }: MemoryRoundProps) {
 	return (
 		<main className="game-screen memory">
 			<GameHeader
-				title="Spomin"
+				title="Utrjevanje s pari"
 				done={resolvedCount}
 				total={totalCount}
 			/>
-			<div className="game-tobi">
-				<TobiBubble mood={tobi.mood} message={tobi.message} />
-			</div>
-			<p className="memory__turns">Število potez: {turns}</p>
+			<p className="practice-instructions">
+				{hasDefinitions
+					? "Obrni kartici in poveži angleški izraz z njegovo razlago v angleščini. Poišči pomen, ne prevoda."
+					: "Obrni kartici in poveži angleško besedo z ustrezno sliko."}{" "}
+				Ta vaja se ne ocenjuje z zvezdicami.
+			</p>
+			<p className="memory__turns" role="status">
+				Število potez: {turns} · Povezani pari: {solved.size}/
+				{words.length}
+			</p>
 			{error && (
 				<div className="game-audio-error" role="alert">
 					<p>{error}</p>
@@ -221,9 +239,13 @@ function MemoryRound({ lesson, onReplay }: MemoryRoundProps) {
 				</div>
 			)}
 			<div
-				className="memory__board"
+				className={`memory__board${hasDefinitions ? " memory__board--definitions" : ""}`}
 				role="group"
-				aria-label="Kartice za igro spomin"
+				aria-label={
+					hasDefinitions
+						? "Pari angleških izrazov in razlag"
+						: "Kartice za igro spomin"
+				}
 			>
 				{cards.map(renderCard)}
 			</div>

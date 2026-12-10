@@ -1,7 +1,6 @@
-import type { CSSProperties } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { wordsById } from "../../data";
-import { openmoji } from "../../data/images";
+import { readingsById } from "../../data/readings";
 import { getGameStars } from "../../game/scoring";
 import { useWordAudio } from "../../hooks/useWordAudio";
 import type { GameType } from "../../models/game";
@@ -12,215 +11,227 @@ import "./LessonPage.css";
 
 interface LessonPageProps {
 	lesson: Lesson;
-	number: number; // zaporedna številka lekcije na poti
+	number: number;
 	progress?: LessonProgress;
 }
 
-// Štiri igre, ki so enake za vse lekcije
 const GAMES: {
 	id: GameType;
 	title: string;
 	description: string;
-	icon: string;
-	color: string;
+	skill: string;
 }[] = [
 	{
 		id: "matching",
-		title: "Poveži besede",
-		description: "Slovenska beseda ↔ angleška beseda",
-		icon: openmoji("1F517"),
-		color: "var(--sea-soft)",
+		title: "Povezovanje besed",
+		description: "Poveži angleške besede z njihovimi slovenskimi pomeni.",
+		skill: "BESEDIŠČE",
 	},
 	{
 		id: "grammar",
-		title: "Dopolni stavek",
-		description: "Izberi pravo besedo v stavku",
-		icon: openmoji("270F"),
-		color: "var(--leaf-soft)",
+		title: "Slovnica v kontekstu",
+		description: "Preberi stavek in izberi ustrezno dopolnitev.",
+		skill: "SLOVNICA",
 	},
 	{
 		id: "listening",
-		title: "Poslušaj",
-		description: "Poslušaj besedo in izberi pravo sliko",
-		icon: openmoji("1F442"),
-		color: "var(--sea-soft)",
+		title: "Slušno razumevanje",
+		description: "Poslušaj angleško besedo in prepoznaj ustrezno sliko.",
+		skill: "POSLUŠANJE",
 	},
 	{
 		id: "memory",
-		title: "Spomin",
-		description: "Poišči par: slika + angleška beseda",
-		icon: openmoji("1F0CF"),
-		color: "var(--sun-soft)",
+		title: "Utrjevanje s pari",
+		description:
+			"Poveži slike in angleške besede ter spremljaj število potez.",
+		skill: "PRIKLIC",
 	},
 ];
 
-// Največ kartic besed v eni vrsti
-const MAX_COLUMNS = 5;
-
-// Prva stran lekcije: besede, pravila in izbira igre
 function LessonPage({ lesson, number, progress }: LessonPageProps) {
 	const navigate = useNavigate();
-
-	// Besede poiščemo po id-ju, neznane id-je izpustimo
 	const words = lesson.content.wordIds
 		.map((id) => wordsById.get(id))
 		.filter((word): word is Word => word !== undefined);
-
 	const { play, playingWordId, error } = useWordAudio();
-
-	// Čim manj vrst, kartice pa enakomerno razdelimo (8 → 4 + 4, 10 → 5 + 5)
-	const rows = Math.ceil(words.length / MAX_COLUMNS);
-	const columns = Math.max(1, Math.ceil(words.length / rows));
-
+	const completed = GAMES.filter((game) => progress?.games?.[game.id]).length;
+	const advanced = Boolean(lesson.cefr);
+	const relatedReadingId: Record<string, string> = {
+		"technology-b1": "screen-time",
+		"travel-b1": "interrail",
+		"future-careers-b2": "future-jobs",
+		"school-exams-b2": "matura-stress",
+	};
+	const relatedReading = readingsById.get(relatedReadingId[lesson.id] ?? "");
+	const activityDescriptions: Partial<Record<GameType, string>> = advanced
+		? {
+				matching:
+					"Poveži angleške izraze z njihovimi slovenskimi pomeni. Preveri razumevanje besedišča svoje teme.",
+				grammar:
+					"Preberi resnično situacijo in izberi ustrezno slovnično obliko. Uporabi pravila modula v kontekstu.",
+				listening:
+					"Poslušaj celotno angleško poved in izberi angleško razlago ciljnega izraza. Razumi pomen v kontekstu.",
+				memory: "Poveži angleški izraz z njegovo angleško razlago. Utrjuj priklic pomena, ne prepoznavanja slik.",
+			}
+		: {};
 	return (
-		<main className="lesson">
+		<main className={`lesson${advanced ? " lesson--advanced" : ""}`}>
+			<Link
+				className="lesson__back"
+				to={advanced ? "/lekcije" : "/lekcije/osnove"}
+			>
+				{advanced ? "Moduli B1–B2" : "Ponovitev osnov A1"}
+			</Link>
 			<header className="lesson__head">
-				<img src={lesson.icon} alt="" width={64} height={64} />
 				<div>
 					<p className="lesson__eyebrow">
-						Nivo {lesson.level} · Lekcija {number}
+						{lesson.cefr ?? "A1"} ·{" "}
+						{advanced ? "Tematski modul" : "Osnovna lekcija"}{" "}
+						{String(number).padStart(2, "0")}
 					</p>
-					<h1 className="lesson__title">Lekcija: {lesson.title}</h1>
+					<h1 className="lesson__title" lang="en">
+						{lesson.title}
+					</h1>
 					<p className="lesson__subtitle">
-						{lesson.titleSl} · preglej besede, nato reši vaje
+						{lesson.descriptionSl ??
+							`${lesson.titleSl}. Preglej besedišče in pravila, nato preveri znanje z vajami.`}
 					</p>
 				</div>
+				<div className="lesson__summary">
+					<span>Opravljene vaje</span>
+					<strong>
+						{completed}
+						<small> / {GAMES.length}</small>
+					</strong>
+					<span>
+						{words.length} besed · {lesson.content.grammar.length}{" "}
+						slovničnih nalog
+					</span>
+				</div>
 			</header>
-
+			<div className="lesson__section-title">
+				<h2>Besedišče</h2>
+				<span>
+					{advanced
+						? "Angleške razlage in primeri rabe · slovenski pomeni"
+						: "Angleško / slovensko · poslušaj izgovarjavo"}
+				</span>
+			</div>
 			<section
 				className="lesson__words"
-				aria-label="Besede"
-				style={{ "--columns": columns } as CSSProperties}
+				aria-label="Besedišče učne enote"
 			>
 				{words.map((word) => (
-					<div key={word.id} className="word-card">
-						{word.imageSrc && (
-							<img
-								src={word.imageSrc}
-								alt=""
-								width={64}
-								height={64}
-							/>
-						)}
-						<span className="word-card__en">{word.en}</span>
-						<span className="word-card__sl">{word.sl}</span>
+					<article key={word.id} className="word-card">
+						<div>
+							<strong className="word-card__en" lang="en">
+								{word.en}
+							</strong>
+							{word.definitionEn && (
+								<p className="word-card__definition" lang="en">
+									{word.definitionEn}
+								</p>
+							)}
+							<span className="word-card__sl" lang="sl">
+								{word.sl}
+							</span>
+							{word.exampleEn && (
+								<p className="word-card__example" lang="en">
+									{word.exampleEn}
+								</p>
+							)}
+						</div>
 						<button
-							className={
-								playingWordId === word.id
-									? "word-card__say word-card__say--playing"
-									: "word-card__say"
-							}
+							className={`word-card__say${playingWordId === word.id ? " word-card__say--playing" : ""}`}
 							onClick={() => play(word)}
-							aria-label={`Poslušaj: ${word.en}`}
+							aria-label={`Poslušaj izgovarjavo: ${word.en}`}
+							aria-pressed={playingWordId === word.id}
 						>
-							<img
-								src={openmoji("1F50A")}
-								alt=""
-								width={28}
-								height={28}
-							/>
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								aria-hidden="true"
+							>
+								<path d="m11 5-6 4H2v6h3l6 4V5ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+							</svg>
 						</button>
-					</div>
+					</article>
 				))}
 			</section>
-
 			{error && (
 				<p className="lesson__audio-error" role="alert">
 					{error}
 				</p>
 			)}
-
-			{/* Nekatere lekcije nimajo pravil */}
+			{lesson.content.grammarHints.length > 0 && (
+				<div className="lesson__section-title">
+					<h2>Jezikovna pravila</h2>
+					<span>Razlaga in primeri uporabe</span>
+				</div>
+			)}
 			{lesson.content.grammarHints.map((hint) => (
 				<section key={hint.id} className="lesson__rule">
-					<img
-						src={openmoji("1F4A1")}
-						alt=""
-						width={48}
-						height={48}
-					/>
-					<div>
-						<h2 className="lesson__rule-title">
-							Pravilo lekcije: {hint.titleSl}
-						</h2>
-						<p className="lesson__rule-text">
-							{hint.explanationSl}
-						</p>
-						{hint.rows && (
+					<h3 className="lesson__rule-title">{hint.titleSl}</h3>
+					<p className="lesson__rule-text">{hint.explanationSl}</p>
+					{hint.rows && (
+						<div className="lesson__table-wrap">
 							<table className="lesson__rule-table">
 								<tbody>
 									{hint.rows.map((row) => (
 										<tr key={row.pattern}>
-											<td>{row.label}</td>
+											<th scope="row">{row.label}</th>
 											<td>
-												<b>{row.pattern}</b>
+												<strong lang="en">
+													{row.pattern}
+												</strong>
 											</td>
-											<td className="lesson__rule-example">
+											<td
+												className="lesson__rule-example"
+												lang="en"
+											>
 												{row.example}
 											</td>
 										</tr>
 									))}
 								</tbody>
 							</table>
-						)}
-					</div>
+						</div>
+					)}
 				</section>
 			))}
-
 			<div className="lesson__section-title">
-				<h2>Vaje</h2>
-				<span>Pri vajah z ocenjevanjem dobiš do 3 zvezdice</span>
+				<h2>Preveri in utrdi znanje</h2>
+				<span>Za zaključek učne enote opravi vse štiri vaje.</span>
 			</div>
-
-			<section className="lesson__games">
-				{GAMES.map((game) => {
+			<section className="lesson__games" aria-label="Vaje učne enote">
+				{GAMES.map((game, index) => {
 					const result = progress?.games?.[game.id];
 					const stars =
-						game.id === "memory"
-							? null
-							: result
-								? getGameStars(result)
-								: 0;
+						result && game.id !== "memory"
+							? getGameStars(result)
+							: null;
 					return (
-						<div key={game.id} className="game-card">
-							<span
-								className="game-card__icon"
-								style={{ background: game.color }}
-							>
-								<img
-									src={game.icon}
-									alt=""
-									width={40}
-									height={40}
-								/>
-							</span>
+						<article key={game.id} className="game-card">
+							<div className="game-card__top">
+								<span className="game-card__number">
+									{String(index + 1).padStart(2, "0")}
+								</span>
+								<span className="game-card__skill">
+									{game.skill}
+								</span>
+							</div>
 							<h3 className="game-card__title">{game.title}</h3>
 							<p className="game-card__description">
-								{game.description}
+								{activityDescriptions[game.id] ??
+									game.description}
 							</p>
 							<div className="game-card__meta">
-								<span
-									className="game-card__stars"
-									aria-label={
-										stars === null
-											? undefined
-											: `${stars} od 3 zvezdic`
-									}
-								>
-									{stars !== null &&
-										[1, 2, 3].map((n) => (
-											<span
-												key={n}
-												aria-hidden="true"
-												className={
-													n <= stars
-														? "game-card__star--earned"
-														: undefined
-												}
-											>
-												★
-											</span>
-										))}
+								<span>
+									{result
+										? stars === null
+											? "Opravljeno · brez ocenjevanja"
+											: `Opravljeno · ${stars}/3 zvezdic`
+										: "Še ni opravljeno"}
 								</span>
 								<button
 									className="game-card__play"
@@ -231,15 +242,38 @@ function LessonPage({ lesson, number, progress }: LessonPageProps) {
 										)
 									}
 								>
-									Igraj
+									{result ? "Ponovi vajo" : "Začni vajo"}
 								</button>
 							</div>
-						</div>
+						</article>
 					);
 				})}
 			</section>
+			{relatedReading && (
+				<aside className="lesson__related-reading">
+					<div>
+						<p className="lesson__eyebrow">BRANJE V KONTEKSTU</p>
+						<h2 lang="en">{relatedReading.title}</h2>
+						<p>
+							{relatedReading.titleSl} · {relatedReading.level} ·{" "}
+							{relatedReading.questions.length} vprašanj. Poveži
+							učno temo z daljšim besedilom in razlago odgovorov.
+						</p>
+					</div>
+					<Link
+						className="secondary-button"
+						to={`/branje/${relatedReading.id}`}
+					>
+						Odpri povezano branje
+					</Link>
+				</aside>
+			)}
+			<p className="lesson__grading-note">
+				Ocena učne enote temelji na povprečni natančnosti prvih
+				odgovorov pri povezovanju, slovnici in poslušanju. Vaja s pari
+				je potrebna za zaključek, vendar ne vpliva na oceno.
+			</p>
 		</main>
 	);
 }
-
 export default LessonPage;

@@ -1,35 +1,34 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
+import { Link } from "react-router";
 import { getMistakeDetails, type MistakeDetails } from "../../game/mistakes";
 import { useProgress } from "../../hooks/useProgress";
 import "./Mistakes.css";
 
 type Filter = "all" | "word" | "grammar" | "reading";
-
 const FILTERS: { id: Filter; label: string }[] = [
-	{ id: "all", label: "Vse" },
-	{ id: "word", label: "Besede" },
+	{ id: "all", label: "Vse napake" },
+	{ id: "word", label: "Besedišče" },
 	{ id: "grammar", label: "Slovnica" },
 	{ id: "reading", label: "Branje" },
 ];
 
 function formatDate(iso: string | null): string {
-	if (!iso) return "";
+	if (!iso) return "Datum še ni na voljo";
 	return new Date(iso).toLocaleDateString("sl-SI", {
 		day: "numeric",
-		month: "numeric",
+		month: "short",
+		year: "numeric",
 	});
 }
 
-function renderMistake(item: MistakeDetails) {
-	if (item.kind === "word") {
+function MistakeContent({ item }: { item: MistakeDetails }) {
+	if (item.kind === "word")
 		return (
 			<>
-				<strong lang="en">{item.word.en}</strong>{" "}
-				<span className="mistakes__muted">{item.word.sl}</span>
+				<strong lang="en">{item.word.en}</strong>
+				<span className="mistakes__meaning">{item.word.sl}</span>
 			</>
 		);
-	}
 	const sentence =
 		item.kind === "grammar"
 			? item.question.sentence.replace("___", "…")
@@ -40,30 +39,27 @@ function renderMistake(item: MistakeDetails) {
 			: item.question.options[item.question.correctIndex];
 	return (
 		<>
-			<span lang="en">{sentence}</span>{" "}
-			<span className="mistakes__muted">
-				pravilno: <strong lang="en">{answer}</strong>
+			<span lang="en">{sentence}</span>
+			<span className="mistakes__meaning">
+				Pravilni odgovor: <strong lang="en">{answer}</strong>
 			</span>
 		</>
 	);
 }
 
-// Seznam besed in vaj, pri katerih se je učenec zmotil
-function MistakesPage() {
-	const navigate = useNavigate();
+export default function MistakesPage() {
 	const { loadMistakes } = useProgress();
 	const [items, setItems] = useState<MistakeDetails[] | null>(null);
-	const [error, setError] = useState(false);
+	const [status, setStatus] = useState<"loading" | "ready" | "error">(
+		"loading",
+	);
 	const [filter, setFilter] = useState<Filter>("all");
-
 	const [attempt, setAttempt] = useState(0);
-
 	useEffect(() => {
 		let active = true;
 		loadMistakes()
 			.then((mistakes) => {
 				if (!active) return;
-				setError(false);
 				setItems(
 					mistakes
 						.map(getMistakeDetails)
@@ -72,137 +68,233 @@ function MistakesPage() {
 								details !== null,
 						),
 				);
+				setStatus("ready");
 			})
 			.catch(() => {
-				if (active) setError(true);
+				if (active) setStatus("error");
 			});
 		return () => {
 			active = false;
 		};
 	}, [loadMistakes, attempt]);
-
-	if (error) {
-		return (
-			<main className="mistakes">
-				<p className="auth-error" role="alert">
-					Napak ni bilo mogoče naložiti.
-				</p>
-				<button
-					type="button"
-					className="mistakes__button"
-					onClick={() => setAttempt((n) => n + 1)}
-				>
-					Poskusi znova
-				</button>
-			</main>
-		);
-	}
-
-	if (items === null) {
-		return (
-			<main className="mistakes">
-				<p role="status">Nalaganje napak…</p>
-			</main>
-		);
-	}
-
 	const countOf = (kind: Filter) =>
-		items.filter((item) => item.kind === kind).length;
+		items?.filter((item) => item.kind === kind).length ?? 0;
 	const visible =
-		filter === "all" ? items : items.filter((item) => item.kind === filter);
-
+		items?.filter((item) => filter === "all" || item.kind === filter) ?? [];
 	return (
 		<main className="mistakes">
 			<header className="mistakes__header">
 				<div>
-					<h1 className="mistakes__title">Moje napake</h1>
+					<p className="mistakes__eyebrow">OSEBNO PONAVLJANJE</p>
+					<h1 className="mistakes__title">
+						Napake pokažejo, kaj je naslednje.
+					</h1>
 					<p className="mistakes__lead">
-						Besede in stavki, pri katerih je bil tvoj odgovor
-						napačen. Ko jih pri ponavljanju rešiš pravilno, izginejo
-						s seznama.
+						Tvoje besede, slovnica in vprašanja iz branja, ki
+						potrebujejo še en poskus. Ko nalogo pri ponavljanju
+						rešiš pravilno, se odstrani s seznama.
 					</p>
 				</div>
-				<button
-					type="button"
-					className="mistakes__button mistakes__button--primary"
-					disabled={items.length === 0}
-					onClick={() => navigate("/napake/ponovi")}
-				>
-					Ponovi napake
-				</button>
+				{status === "ready" && items && items.length > 0 && (
+					<Link
+						className="mistakes__button mistakes__button--primary"
+						to="/napake/ponovi"
+					>
+						Začni ponavljanje
+					</Link>
+				)}
 			</header>
-
-			<dl className="mistakes__stats">
-				<div>
-					<dt>Skupaj</dt>
-					<dd>{items.length}</dd>
+			{status === "loading" ? (
+				<div className="mistakes__state" role="status">
+					<h2>Nalaganje osebnega pregleda …</h2>
+					<p>Preverjamo tvoje shranjene napake.</p>
 				</div>
-				<div>
-					<dt>Besede</dt>
-					<dd>{countOf("word")}</dd>
+			) : status === "error" ? (
+				<div
+					className="mistakes__state mistakes__state--error"
+					role="alert"
+				>
+					<h2>Napak trenutno ni mogoče naložiti.</h2>
+					<p>
+						Preveri povezavo in poskusi znova. Tvoji shranjeni
+						podatki niso izbrisani.
+					</p>
+					<button
+						className="mistakes__button"
+						onClick={() => {
+							setStatus("loading");
+							setAttempt((n) => n + 1);
+						}}
+					>
+						Poskusi znova
+					</button>
 				</div>
-				<div>
-					<dt>Slovnica</dt>
-					<dd>{countOf("grammar")}</dd>
-				</div>
-				<div>
-					<dt>Branje</dt>
-					<dd>{countOf("reading")}</dd>
-				</div>
-			</dl>
-
-			{items.length === 0 ? (
-				<p className="mistakes__empty">
-					Trenutno nimaš napak. Napačni odgovori iz iger Poveži
-					besede, Poslušaj, Dopolni stavek in iz bralnih nalog se bodo
-					prikazali tukaj.
-				</p>
 			) : (
 				<>
-					<div
-						className="mistakes__filters"
-						role="group"
-						aria-label="Prikaži"
-					>
-						{FILTERS.map((option) => (
-							<button
-								key={option.id}
-								type="button"
-								className="mistakes__filter"
-								aria-pressed={filter === option.id}
-								onClick={() => setFilter(option.id)}
-							>
-								{option.label}
-							</button>
-						))}
-					</div>
-
-					<table className="mistakes__table">
-						<thead>
-							<tr>
-								<th scope="col">Napaka</th>
-								<th scope="col">Vir</th>
-								<th scope="col">Napačno</th>
-								<th scope="col">Zadnjič</th>
-							</tr>
-						</thead>
-						<tbody>
-							{visible.map((item) => (
-								<tr key={item.mistake.id}>
-									<td>{renderMistake(item)}</td>
-									<td>{item.sourceTitleSl}</td>
-									<td>{item.mistake.count}×</td>
-									<td>
-										{formatDate(item.mistake.lastWrongAt)}
-									</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
+					<dl className="mistakes__stats">
+						<div>
+							<dt>Za ponavljanje</dt>
+							<dd>{items?.length ?? 0}</dd>
+						</div>
+						<div>
+							<dt>Besedišče</dt>
+							<dd>{countOf("word")}</dd>
+						</div>
+						<div>
+							<dt>Slovnica</dt>
+							<dd>{countOf("grammar")}</dd>
+						</div>
+						<div>
+							<dt>Branje</dt>
+							<dd>{countOf("reading")}</dd>
+						</div>
+					</dl>
+					{items?.length === 0 ? (
+						<section className="mistakes__state">
+							<p className="mistakes__eyebrow">
+								PREGLED JE PRAZEN
+							</p>
+							<h2>Prostor za naslednji korak.</h2>
+							<p>
+								Tu se shranijo napake iz povezovanja besed,
+								poslušanja, slovnice in bralnih nalog. Izberi
+								temo, vadi in se nato vrni k vprašanjem, ki so
+								ti povzročala težave.
+							</p>
+							<div className="mistakes__empty-actions">
+								<Link
+									className="mistakes__button mistakes__button--primary"
+									to="/lekcije"
+								>
+									Odpri lekcije
+								</Link>
+								<Link className="mistakes__button" to="/branje">
+									Izberi besedilo
+								</Link>
+							</div>
+						</section>
+					) : (
+						<>
+							<div className="mistakes__toolbar">
+								<h2>Tvoj seznam</h2>
+								<div
+									className="mistakes__filters"
+									role="group"
+									aria-label="Filtriraj napake po vrsti"
+								>
+									{FILTERS.map((option) => (
+										<button
+											key={option.id}
+											className="mistakes__filter"
+											aria-pressed={filter === option.id}
+											aria-controls="mistake-list"
+											onClick={() => setFilter(option.id)}
+										>
+											{option.label}
+										</button>
+									))}
+								</div>
+							</div>
+							<p className="mistakes__count" role="status">
+								Prikazanih: {visible.length} od{" "}
+								{items?.length ?? 0}
+							</p>
+							{visible.length === 0 ? (
+								<div
+									id="mistake-list"
+									className="mistakes__state"
+								>
+									<h2>V tej skupini ni napak.</h2>
+									<button
+										className="mistakes__button"
+										onClick={() => setFilter("all")}
+									>
+										Prikaži vse napake
+									</button>
+								</div>
+							) : (
+								<div
+									className="mistakes__table-wrap"
+									role="region"
+									aria-label="Tabela napak; na ozkem zaslonu se pomakni vodoravno"
+									tabIndex={0}
+								>
+									<table
+										className="mistakes__table"
+										id="mistake-list"
+									>
+										<caption className="mistakes__sr-only">
+											Seznam shranjenih napak z virom,
+											številom napak in datumom
+										</caption>
+										<thead>
+											<tr>
+												<th scope="col">
+													Naloga in odgovor
+												</th>
+												<th scope="col">Vir</th>
+												<th scope="col">
+													Ponavljanja napake
+												</th>
+												<th scope="col">
+													Zadnja napaka
+												</th>
+											</tr>
+										</thead>
+										<tbody>
+											{visible.map((item) => (
+												<tr key={item.mistake.id}>
+													<td>
+														<span
+															className={`mistakes__kind mistakes__kind--${item.kind}`}
+														>
+															{item.kind ===
+															"word"
+																? "BESEDIŠČE"
+																: item.kind ===
+																	  "grammar"
+																	? "SLOVNICA"
+																	: "BRANJE"}
+														</span>
+														<MistakeContent
+															item={item}
+														/>
+													</td>
+													<td>
+														{item.sourceTitleSl}
+													</td>
+													<td>
+														{item.mistake.count}×
+													</td>
+													<td>
+														<time
+															dateTime={
+																item.mistake
+																	.lastWrongAt ??
+																undefined
+															}
+														>
+															{formatDate(
+																item.mistake
+																	.lastWrongAt,
+															)}
+														</time>
+													</td>
+												</tr>
+											))}
+										</tbody>
+									</table>
+								</div>
+							)}
+							<p className="mistakes__note">
+								En krog vključuje največ 10 nalog. Napačno
+								rešene naloge ostanejo na seznamu; število napak
+								ni ocena znanja.
+							</p>
+						</>
+					)}
 				</>
 			)}
 		</main>
 	);
 }
-
-export default MistakesPage;

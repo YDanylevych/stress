@@ -1,3 +1,13 @@
-export { levels } from "./levels";
-export { words, wordsById } from "./words";
-export { lessons, lessonsById } from "./lessons/index";
+export { levels, legacyLevels } from "./levels";
+export { words, wordsById, legacyWords } from "./words";
+export {
+	lessons,
+	lessonsById,
+	legacyLessons,
+	allLessons,
+} from "./lessons/index";
+export {
+	secondaryLessons,
+	secondaryWords,
+	secondaryLevelNoteSl,
+} from "./secondary";

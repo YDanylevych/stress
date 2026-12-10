@@ -29,7 +29,7 @@ function Footer() {
 				</li>
 
 				<li>
-					Glasovni posnetki:{" "}
+					Izvirni glasovni posnetki:{" "}
 					<a
 						href="https://elevenlabs.io/"
 						target="_blank"
@@ -38,6 +38,7 @@ function Footer() {
 						ElevenLabs
 					</a>
 				</li>
+				<li>Novi učni posnetki: sintetizirani glas Daniel (en-GB).</li>
 
 				<li>
 					Pisava:{" "}
