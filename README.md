@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/tobi.svg" alt="Tobi the turtle" width="140">
+  <img src="src/assets/stress-sigil.svg" alt="Stress logo" width="84">
 </p>
 
 # Stress — Secondary-School Adaptation
@@ -15,9 +15,10 @@ students while keeping its React, TypeScript, Vite, and Firebase stack.
 - **Original project:** [filipotocnik/stress](https://github.com/filipotocnik/stress).
 - **This fork:** [YDanylevych/stress](https://github.com/YDanylevych/stress).
 - **Starting point:** upstream commit `b044614`.
-- **Current status:** in development. Docker setup, personal mistake review,
-  and reading comprehension are implemented and merged into `main`. The new
-  interface and the four new learning modules are in progress.
+- **Current status:** completed and merged into `main`. Docker setup, personal
+  mistake review, reading comprehension, redesigned interface, four B1–B2
+  learning modules, B1–B2 final test, dark mode, and unified back navigation
+  are implemented.
 
 The original project provides reusable lessons, game components, authentication,
 and saved learning progress. These make it a useful foundation for extending the
@@ -25,14 +26,20 @@ learning content and adapting the experience to a different age group.
 
 ## Improvements
 
-| Improvement                     | Status      | Owner            |
-| ------------------------------- | ----------- | ---------------- |
-| Docker development environment  | Done        | Illia Komolov    |
-| Personal mistake review         | Done        | Illia Komolov    |
-| Reading comprehension           | Done        | Illia Komolov    |
-| Faster loading (code splitting) | Done        | Illia Komolov    |
-| Interface for older students    | In progress | Yurii Danylevych |
-| Four new learning modules       | In progress | Yurii Hryshkin   |
+<p align="center">
+  <img src="images/secondary-dashboard.png" alt="Stress secondary-school dashboard" width="700">
+</p>
+
+| Improvement                        | Status | Owner            |
+| ---------------------------------- | ------ | ---------------- |
+| Docker development environment     | Done   | Illia Komolov    |
+| Personal mistake review            | Done   | Illia Komolov    |
+| Reading comprehension              | Done   | Illia Komolov    |
+| Faster loading (code splitting)    | Done   | Illia Komolov    |
+| Interface for older students       | Done   | Yurii Danylevych |
+| Four new learning modules          | Done   | Yurii Danylevych |
+| B1–B2 final test                   | Done   | Yurii Hryshkin   |
+| Dark mode, back navigation & tests | Done   | Yurii Hryshkin   |
 
 ### 📝 Personal mistake review (`/napake`)
 
@@ -53,6 +60,13 @@ learning content and adapting the experience to a different age group.
   the relevant part of the text.
 - The best result is saved; a weaker attempt does not overwrite it.
 
+### 🧪 B1–B2 final test & UX (`/preizkus`)
+
+- Randomized 10, 12, or 15 vocabulary and grammar questions across the four
+  B1–B2 modules with a timer, delayed grading, and Slovene error explanations.
+- Dark mode toggle (`localStorage`) and a unified `← Nazaj` back button in the
+  topbar across subpages.
+
 ### 🔒 Data and security
 
 - New Firestore collections: `users/{uid}/mistakes` and `users/{uid}/readings`.
@@ -68,14 +82,14 @@ the change of audience affects learner motivation and UI/UX decisions.
 
 ## Milestones
 
-| Date              | Deliverable                                                                       | Status      |
-| ----------------- | --------------------------------------------------------------------------------- | ----------- |
-| 2 December 2026   | Establish the fork and document the scope in this README.                         | Done        |
-| 3–4 December 2026 | Run the original application and document its architecture and functionality.     | Done        |
-| 5–7 December 2026 | Implement the interface changes and four new learning modules.                    | In progress |
-| 8–9 December 2026 | Implement reading comprehension and personal mistake review.                      | Done        |
-| 10 December 2026  | Verify the changes and prepare the group report and individual technical reports. | Planned     |
-| 11 December 2026  | Complete the final review and submit by 14:00, Europe/Ljubljana.                  | Planned     |
+| Date               | Deliverable                                                                                | Status  |
+| ------------------ | ------------------------------------------------------------------------------------------ | ------- |
+| 2 December 2026    | Establish the fork and document the scope in this README.                                  | Done    |
+| 3–4 December 2026  | Run the original application and document its architecture and functionality.              | Done    |
+| 5–10 December 2026 | Implement the secondary-school interface, search/filters, and four B1–B2 learning modules. | Done    |
+| 8–9 December 2026  | Implement reading comprehension, personal mistake review, tests, CI, and security rules.   | Done    |
+| 10 December 2026   | Implement B1–B2 final test, dark mode, unified back navigation, and additional unit tests. | Done    |
+| 11 December 2026   | Finalize documentation and reports and submit by 14:00, Europe/Ljubljana.                  | Planned |
 
 The group report tracks shared decisions and milestones; each individual
 technical report describes that member's actual contribution.
@@ -194,7 +208,9 @@ The settings for each recording are saved in `scripts/audio-manifest.json`.
 ### ✅ Checks
 
 - `npm run check` - formatting, linting, and build.
+- `npm test` - Vitest unit tests (11 test files, 78 tests).
 - `npm run format` - format files.
+- `npm run audio:secondary:check` - verify B1–B2 secondary audio files.
 
 ## 🔗 Sources and acknowledgements
 
